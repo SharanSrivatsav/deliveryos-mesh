@@ -107,6 +107,23 @@ Add one row per reply, newest first. Quote the reply. Do not paraphrase away con
 | --- | --- | --- | --- | --- | --- |
 | (none yet) | | | | | |
 
+## Independence declaration
+
+**Dated:** 2026-12-15
+
+**Status: entrant's declaration. Not verified.** The assistant cannot check who owns or pays for any account or device, and has no evidence either way. It is recorded as given.
+
+> All accounts and equipment used for this project are personally owned and paid for by the entrant: the GitHub account, Kiro, the laptop, hosting and model-provider accounts. Nothing was provided or paid for by the entrant's employer. The only credits used are Otari credits provided to all entrants on registration.
+
+**Why it is recorded.** It bears on question Q3 and on the Employee Entrant rows E1 and E2 in `docs/compliance-matrix.md`. Rules section 4: "Employee Entrants may not submit a Project developed as part of their job duties or using Sponsor or Partner resources that are not available to all Entrants."
+
+**Notes for the entrant (the assistant's notes, not part of the declaration)**
+
+1. **Otari credits wording.** The declaration says the credits are "provided to all entrants on registration". The official README says: "Hackathon registrants get free Otari credits (limited to the first 100 registrants)." The rules say: "Entrants will receive information on accessing Otari credits upon registration" (section 4). These do not say the same thing. Please check the declaration's wording against what you actually received. Q5 asks about limits on the credits and is UNANSWERED. The repository records no use of Otari credits so far.
+2. **Accounts not yet created.** No hosting or model-provider account is recorded in this repository yet, because `docs/hosting-plan.md` and `docs/inference-plan.md` are not written. The declaration is read as covering accounts created later. Each plan will record, per account, who owns it and that it is personal.
+3. **Kiro.** To my knowledge Kiro is made by Amazon Web Services, which the rules list as a Partner (section 2). That is UNVERIFIED here. The declaration says the Kiro account is personally owned and paid for, which is the relevant fact.
+4. **If asked to prove it.** Rules section 8 makes any prize subject to verification of "the identity, qualifications and role of the potential winner". The entrant should be able to show personal ownership and payment for these accounts if asked. Keep those records privately. **Do not store them in this repository.**
+
 ## How to update this file
 
 - When a reply arrives, add a row to the reply log, change the item's status to ANSWERED or PARTIALLY ANSWERED, and note the effect on the design.
