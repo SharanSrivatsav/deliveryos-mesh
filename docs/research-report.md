@@ -169,6 +169,8 @@ Rules §4 Intellectual Property requires open-source use to "comply with applica
 
 ## k. Conflicts and gray areas — "Needs clarification from organizers"
 
+> **Note added 2026-12-15.** The question wording quoted in this section is the Phase 0 **draft**. It is not what was posted. The questions were posted on 2026-12-15 in one forum topic, and the verbatim text is in `docs/organizer-qa.md`. The posted text is narrower in places: it does not ask about disclosing AI use, and it does not mention the inference proxy.
+
 1. **Q1 — One URL, four sites.** *Question:* "Our submission is one public URL (DeliveryOS DevOps) that conforms to the spec on its own and optionally calls three peer agentic websites we also publish. Is a multi-site mesh under a single submission URL acceptable for Stage One, and are the peer sites judged for conformance individually or only the submitted URL?" (Also Q4.)
 2. **Q3 — Employee eligibility / resources.** *Question:* "As a Cognizant (Sponsor) employee building entirely on personal time using only resources available to all entrants (public repo, own hardware, own or BYOK keys, public free-tier hosting), do we correctly fall under the Employee Prize, and does this satisfy the §4 Financial/Preferential Support restriction?"
 3. **Q5 — Publisher-funded inference proxy.** *Question:* "To let judges use the site with no key, we plan a small entrant-controlled proxy that injects our provider key server-side while all agents still execute in the browser. Does this conflict with the 'no server-side agent runtime' model or any judging rule?"

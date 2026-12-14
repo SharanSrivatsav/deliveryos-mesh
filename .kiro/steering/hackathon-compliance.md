@@ -51,7 +51,7 @@ In practice:
 
 ## Questions waiting on organizers (all UNANSWERED)
 
-Posted on the Devpost discussion board as four posts. Logged in `docs/organizer-qa.md`. Until a reply exists, we design for the safe option.
+Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Logged in `docs/organizer-qa.md`. Until a reply exists, we design for the safe option.
 
 | Q | Post | Topic | Safe option we build to meanwhile |
 | --- | --- | --- | --- |
