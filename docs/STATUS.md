@@ -1,12 +1,12 @@
 # DeliveryOS Mesh: project status
 
-Rebuilt from the files on 2026-12-15 (context recovery). If this file disagrees with the rules or a source file, the source file wins. Update this file at the end of every pass.
+Accurate as of commit `3dd6bee` (pushed to `origin/main`). If this file disagrees with the rules or a source file, the source file wins. Update this file at the end of every pass.
 
 ## Phase and pass
 
-- **Phase 1 (Foundation), pass 1 is done. Pass 2 is NOT started and waits for the user.**
+- **Phase 1 (Foundation), Pass 1 is DONE and pushed. Pass 2 is NOT started and waits for the user's go-ahead.**
 - No application code exists. `sites/deliveryos-*/` hold only `.gitkeep`.
-- HEAD is `1f9eb55`. Nothing has been pushed (`origin/main` is `1dc32f8`).
+- The independence declaration is committed in `3dd6bee`. It is the entrant's declaration, not verified.
 
 ## Done, with commits
 
@@ -18,13 +18,13 @@ Rebuilt from the files on 2026-12-15 (context recovery). If this file disagrees 
 | `b4ac45a` | Phase 1 pass 1: 8 steering files, evidence contract (schema and doc), validation evidence, Phase 0 logs, `docs/decisions.md` (TOOL-1), matrix sections J and K, internal deadline January 4 |
 | `8d0a931` | Organizer forum topic link |
 | `1f9eb55` | Posted organizer questions (verbatim, dated 2026-12-15), matrix Q rows, research-report section k note, `hackathon-compliance.md` link |
+| `3dd6bee` | Independence declaration (`organizer-qa.md`, matrix E1 and E2), `docs/STATUS.md`, `.kiro/steering/project-state.md`. Pushed. |
 
 ## In progress and exact next step
 
-- **Uncommitted, in the git index only:** the independence declaration (`docs/organizer-qa.md` +17 lines, `docs/compliance-matrix.md` 2 lines). The user reverted both working-tree files, so the working tree equals HEAD and `git status` shows `MM`. A plain `git commit` would still commit the index. Ask the user: unstage it, or re-apply and commit it.
-- Uncommitted new files from this recovery: `docs/STATUS.md`, `.kiro/steering/project-state.md`.
-- **Next step:** wait for the user to approve Pass 2.
-- Pass 2 scope, not started: C `docs/architecture.md`, `sequence-diagrams.md` (8 Mermaid), `hosting-plan.md`, `inference-plan.md`, `data-model.md`, `delivery-health-model.md`. D Kiro specs under `.kiro/specs/` (mesh-foundation, testing-site, devops-site, repo-site, tasks-site, cross-site-integration, demo-and-release). E proposed hooks list. F.2 matrix update, F.3 full `docs/decisions.md`. Gate report with the first three testing-site tasks.
+- Nothing is in progress. The working tree was clean after `3dd6bee`.
+- **Next step: Phase 1 Pass 2, deliverable C.** Write these six files in `docs/`, then stop for review: `architecture.md`, `sequence-diagrams.md` (8 Mermaid diagrams), `hosting-plan.md`, `inference-plan.md`, `data-model.md`, `delivery-health-model.md`. Do not start until the user says so.
+- Later in Pass 2, not started: D Kiro specs under `.kiro/specs/` (mesh-foundation, testing-site, devops-site, repo-site, tasks-site, cross-site-integration, demo-and-release). E proposed hooks list. F.2 matrix update, F.3 full `docs/decisions.md`. Gate report with the first three testing-site tasks.
 
 ## Decision IDs
 
