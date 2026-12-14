@@ -129,7 +129,7 @@ Evidence files exist for the claims below. Nothing here says a site conforms: no
 
 ## Gray areas requiring organizer clarification
 
-Posted on the Devpost discussion board as four posts. The log, with reply tracking, is `docs/organizer-qa.md`. All are UNANSWERED. Q2 was withdrawn (the rules answer it).
+Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). The log, with reply tracking, is `docs/organizer-qa.md`. All are UNANSWERED. Q2 was withdrawn (the rules answer it).
 
 | ID | Post | Question | Status |
 | --- | --- | --- | --- |

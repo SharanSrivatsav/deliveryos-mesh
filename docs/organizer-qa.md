@@ -1,13 +1,13 @@
 # Organizer Q&A log
 
-Questions posted to the organizers on the Devpost discussion board, and what came back. Until a reply exists, an item is **UNANSWERED** and we design for the safe option listed with it. Silence is not permission.
+Questions posted to the organizers on the Devpost discussion board, and what came back. All four questions are in **one forum topic**: [forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference). Its title, as it appears in the URL, is "Questions on eligibility, multi-site submissions, AI tools and default inference". Until a reply exists, an item is **UNANSWERED** and we design for the safe option listed with it. Silence is not permission.
 
-The Q numbers are the ones used in `docs/compliance-matrix.md` and `docs/research-report.md` section k. They map to the four posts like this:
+The Q numbers are the ones used in `docs/compliance-matrix.md` and `docs/research-report.md` section k. They map to the four questions in that topic like this (P1 to P4 are the four questions, not four separate topics, so they share one link and one posting date):
 
 | Post | Topic as posted | Q numbers |
 | --- | --- | --- |
 | P1 | Employee eligibility, building on own time | **Q3** |
-| P2 | One URL for a multi-site network. Are peers assessed separately for Stage One? | **Q1** and **Q4** (one post, two questions) |
+| P2 | One URL for a multi-site network. Are peers assessed separately for Stage One? | **Q1** and **Q4** (one question in the topic that covers both) |
 | P3 | Are AI coding tools allowed? | **Q6** (new) |
 | P4 | Default inference: scripted mode or a publisher-funded router, and limits on Otari credits | **Q5** |
 
@@ -17,13 +17,15 @@ The Q numbers are the ones used in `docs/compliance-matrix.md` and `docs/researc
 
 | Post | Q | Date posted | Link | Status | Safe option in force |
 | --- | --- | --- | --- | --- | --- |
-| P1 | Q3 | UNKNOWN: not supplied | UNKNOWN: not supplied | **UNANSWERED** | Employee Prize only. No employer resources. No Sponsor or Partner resource that is not public. |
-| P2 | Q1 | UNKNOWN: not supplied | UNKNOWN: not supplied | **UNANSWERED** | DevOps passes Stage One alone. Peers are optional. DevOps works with every peer down. |
-| P2 | Q4 | UNKNOWN: not supplied | UNKNOWN: not supplied | **UNANSWERED** | All four sites are built and checked to the same standard. |
-| P3 | Q6 | UNKNOWN: not supplied | UNKNOWN: not supplied | **UNANSWERED** | Disclose AI-assisted development in the submission. The entrant reviews, understands and owns every file. |
-| P4 | Q5 | UNKNOWN: not supplied | UNKNOWN: not supplied | **UNANSWERED** | The labelled scripted mode is the default no-key path. A publisher-funded router is an optional add-on that nothing depends on. BYOK is always available. No design depends on Otari credits. |
+| P1 | Q3 | UNKNOWN: not supplied | [forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference) | **UNANSWERED** | Employee Prize only. No employer resources. No Sponsor or Partner resource that is not public. |
+| P2 | Q1 | UNKNOWN: not supplied | [forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference) | **UNANSWERED** | DevOps passes Stage One alone. Peers are optional. DevOps works with every peer down. |
+| P2 | Q4 | UNKNOWN: not supplied | [forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference) | **UNANSWERED** | All four sites are built and checked to the same standard. |
+| P3 | Q6 | UNKNOWN: not supplied | [forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference) | **UNANSWERED** | Disclose AI-assisted development in the submission. The entrant reviews, understands and owns every file. |
+| P4 | Q5 | UNKNOWN: not supplied | [forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference) | **UNANSWERED** | The labelled scripted mode is the default no-key path. A publisher-funded router is an optional add-on that nothing depends on. BYOK is always available. No design depends on Otari credits. |
 
-**Still needed from the entrant (requested twice).** The date and link of each post, and the exact wording posted. Both replies returned the unfilled template (`[DATE]`, `[LINK]` and `[PASTE THE EXACT TEXT YOU POSTED, or write "I posted the draft unchanged"]`). Neither "UNKNOWN" nor "I posted the draft unchanged" was written, so **it is not established that the wording below is what was posted.** It is draft wording from this repository, kept for context. If the posted text differs, the posted text governs. Do not infer the missing values.
+**Link: recorded.** One topic covers all four questions, so the link and the posting date are the same for every row.
+
+**Still needed from the entrant.** The **date posted**, and the **exact wording** of the four questions. Two earlier requests for them returned unfilled templates (`[DATE]`, `[LINK]` and `[PASTE THE EXACT TEXT YOU POSTED, or write "I posted the draft unchanged"]`), and neither "UNKNOWN" nor "I posted the draft unchanged" was written. I also tried to read the topic myself on 2026-12-14 (UTC): an automated fetch returned **HTTP 403 (Forbidden)**, so I could not read the wording, the date or any replies. **It is therefore not established that the wording below is what was posted.** It is draft wording from this repository, kept for context. If the posted text differs, the posted text governs. Do not infer the missing values.
 
 ## Questions
 
@@ -88,6 +90,8 @@ Draft wording (this was the proxy-only question before. The post also covers the
 ## Reply log
 
 Add one row per reply, newest first. Quote the reply. Do not paraphrase away conditions.
+
+**Replies have not been checked by the assistant.** The topic returned HTTP 403 to an automated fetch on 2026-12-14 (UTC). "UNANSWERED" in this file is the entrant's report, not something the assistant observed. Check the topic and add any reply here.
 
 | Date of reply | Q | Author | Link | Quoted reply | Effect on the design |
 | --- | --- | --- | --- | --- | --- |
