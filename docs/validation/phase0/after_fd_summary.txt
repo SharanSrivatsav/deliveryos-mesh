@@ -1,0 +1,224 @@
+count of commits fd872b9..HEAD: 449
+non-merge commits touching skills/ tests/ examples/:
+0d81292 2026-12-13 Remove the visitor's key from a provider's error reply
+2921976 2026-12-12 Let site actions keep private values from the model
+ade9a9a 2026-12-12 Apply neuro-san's to_upstream and from_downstream sly_data rules
+552dea4 2026-12-12 Read sly_data allow rules the way neuro-san does
+7c2644a 2026-12-11 Keep website actions for network files built before toolbox agents
+f3ee9d0 2026-12-09 Stop with a parse error at a "}" inside an array
+446cce4 2026-12-09 Find a partner network whose name needs URL encoding
+f355a96 2026-12-09 Report a partner that fails while it runs as a failed tool call
+635ddf5 2026-12-09 Keep confirmation and link-prompt time out of the 90 s limit
+0815344 2026-12-08 Share the partner network key between the engine and the cycle check
+f954687 2026-12-08 Show a provider's HTTP error as a short message
+0a8dbcc 2026-12-08 Don't ask for a key on a publisher-funded site
+89a03ab 2026-12-07 Find a partner network served from a subfolder in the cycle check
+a54a1bb 2026-12-06 Keep consent-card time out of the 90 s limit, and check the limits before the card
+892bcb8 2026-12-05 Give each agent its own website actions
+d3ddbdc 2026-12-04 Accept AQ. Google keys and keep more tool-call streams apart
+fc39da8 2026-11-28 fix(runtime): send "{}" for a tool call streamed with no arguments
+eb7a098 2026-11-25 Parse pages through the Trusted Types policy in bridge and site code
+20d0a2e 2026-11-25 Fill a fetched form inside the parsed page
+2e539e9 2026-11-25 Keep the chat working on pages that turn on Trusted Types
+7f6ad1a 2026-11-25 Say that a site's copy of the runtime is the owner's to change
+020d37a 2026-11-24 Remove the old pizza example and build the Quickstart with the skill
+cd44d19 2026-11-24 Say in SKILL.md that an unsure owner keeps exact origins
+e67e306 2026-11-24 Check that a shared write never lists "*"
+08daf7d 2026-11-25 Share a read with every site only through EVERY_SITE, on reads the owner confirmed
+023109f 2026-11-25 Ask the site owner whether each shared read is public before suggesting "*"
+e634a0a 2026-11-24 Keep the IME's confirming Enter from sending the chat
+6f1c8e1 2026-11-24 Read the network template with LF line endings
+57aa9f2 2026-11-23 Restyle the Marrow Point pizza site like the other examples
+9fb36d3 2026-11-23 Refuse a publisher-funded base_url that is also byok_router
+ca7da75 2026-11-23 Explain how a site pays for visitors' model calls
+3a97d43 2026-11-21 Address review: publisher_funded rename, panel key leak, full suite
+eb1555a 2026-11-20 Let a site pay for its default router: llm_router.sponsored
+f3b6d82 2026-11-19 Offer Connect with Otari on this computer's own address too
+0d921cd 2026-11-19 Add a Connect with Otari sign-in to the AI model settings
+1f7f44b 2026-11-19 Say writes, not bookings, in the skill, and add bridge templates
+e550376 2026-11-18 List the page's actions under website actions connected
+103a9cd 2026-11-18 Show each partner's address in Agents working for you
+e1acacd 2026-11-18 Say where each agent gets its website tools in the build summary
+41e24ab 2026-11-18 Let the guesthouse book a tour and order pizza through partner windows
+b96c308 2026-11-18 Let partner sites answer with their own shared reads
+15f6649 2026-11-18 Copy the updated runtime into the Marrow Point pizza site
+5aa6617 2026-11-18 Restyle the example sites and drop the chat box
+997c4fb 2026-11-17 Put Connect with OpenRouter next to Save and start
+7ee54a3 2026-11-17 Send Otari EU keys to the EU gateway
+f682f7e 2026-11-14 Link the guesthouse, tour and pizza sites to each other
+7b596bd 2026-11-17 Update the guesthouse's call size in the network guide
+a65aa2f 2026-11-13 Move each tool's rules into its action description
+44e756b 2026-11-16 Add a Connect with OpenRouter sign-in to the AI model settings
+63a1b15 2026-11-16 Fix Gemini tool calls in the browser runtime
+d955a64 2026-11-13 Switch the default model to alibaba/qwen3.8-flash
+0fadd44 2026-11-13 Add hosted Otari to the AI model settings panel
+4679721 2026-11-12 Update the agentified pizza example to nsdeploy 53a787c's runtime
+ccb98da 2026-11-12 Update the skill's runtime to nsdeploy 53a787c
+45349a0 2026-11-12 Use hosted Otari in the tours example and add a linking how-to
+1fc5267 2026-11-12 Let agentified sites call each other's agent networks
+04f600a 2026-11-12 Default the agentified examples and the skill to hosted Otari
+a0ce046 2026-11-12 Rebuild the pizza static example with hosted Otari as the default
+e39f141 2026-11-12 Document hosted Otari working from the browser
+3119a8d 2026-11-11 Fix CRUSE for pizza restaurant
+0b3204c 2026-11-11 Remove unnecessary WebMCP references from pizza restaurant agentified
+65a89a7 2026-11-11 Simplify pizza restaurant agent instructions
+d4905e6 2026-11-11 Explain why the skill's runtime is an edited copy of nsdeploy's
+0a8aceb 2026-11-11 Add the guesthouse site agentified with the skill
+043b7eb 2026-11-11 Add a plain guesthouse booking site
+efa0458 2026-11-11 Improve the agentify-website skill from three test runs
+006674b 2026-11-11 Refresh the skill's runtime and stop Enter from confirming actions
+c866511 2026-11-10 Generate discovery files and explain how others find the site
+4000e0a 2026-11-10 Remove unused nsdeploy files from the agentify-website skill
+9a30e03 2026-11-10 Bundle the browser runtime in the agentify-website skill
+1a206ad 2026-11-10 Make agentic pizza ordering widget nicer
+cc4a4ea 2026-11-10 Add agentify-website skill
+6c0f620 2026-11-10 Refresh example runtime from nsdeploy main
+
+--- aggregate diffstat fd872b9..HEAD for skills/ (dirstat + files):
+ skills/agentify-website/SKILL.md                                 |  273 +++++++++++++++++++
+ skills/agentify-website/references/bundle_and_hosting.md         |  409 ++++++++++++++++++++++++++++
+ skills/agentify-website/references/linking.md                    |  389 ++++++++++++++++++++++++++
+ skills/agentify-website/references/live_url_mode.md              |   94 +++++++
+ skills/agentify-website/references/network_design.md             |  285 +++++++++++++++++++
+ skills/agentify-website/references/site_actions.md               |  284 +++++++++++++++++++
+ skills/agentify-website/runtime/LICENSE.txt                      |  176 ++++++++++++
+ skills/agentify-website/runtime/README.md                        |  221 +++++++++++++++
+ skills/agentify-website/runtime/action-bridge.js                 |    2 +
+ skills/agentify-website/runtime/action-transport.js              |  243 +++++++++++++++++
+ skills/agentify-website/runtime/actions.js                       |  196 +++++++++++++
+ skills/agentify-website/runtime/byok.js                          |  243 +++++++++++++++++
+ skills/agentify-website/runtime/cruse-render.js                  |  209 ++++++++++++++
+ skills/agentify-website/runtime/cruse.js                         |  166 +++++++++++
+ skills/agentify-website/runtime/discovered-actions.js            |  134 +++++++++
+ skills/agentify-website/runtime/engine.js                        |  694 ++++++++++++++++++++++++++++++++++++++++++++++
+ skills/agentify-website/runtime/enter-key.js                     |   30 ++
+ skills/agentify-website/runtime/execution-stream.js              |  205 ++++++++++++++
+ skills/agentify-website/runtime/form-actions.js                  |  244 +++++++++++++++++
+ skills/agentify-website/runtime/generated/agent-runner.bundle.js |  344 +++++++++++++++++++++++
+ skills/agentify-website/runtime/generated/graph.gen.mjs          |   83 ++++++
+ skills/agentify-website/runtime/generated/sly_data.gen.mjs       |   42 +++
+ skills/agentify-website/runtime/generated/validation.gen.mjs     |   70 +++++
+ skills/agentify-website/runtime/hocon.js                         |  266 ++++++++++++++++++
+ skills/agentify-website/runtime/in-use-line.js                   |  104 +++++++
+ skills/agentify-website/runtime/index.js                         |  122 +++++++++
+ skills/agentify-website/runtime/kernel.js                        |  271 ++++++++++++++++++
+ skills/agentify-website/runtime/langchain-runner.mjs             |  148 ++++++++++
+ skills/agentify-website/runtime/llm.js                           |  291 ++++++++++++++++++++
+ skills/agentify-website/runtime/mcp.js                           |  185 +++++++++++++
+ skills/agentify-website/runtime/model.js                         |   70 +++++
+ skills/agentify-website/runtime/openrouter-connect.js            |  441 ++++++++++++++++++++++++++++++
+ skills/agentify-website/runtime/otari-connect.js                 |  432 +++++++++++++++++++++++++++++
+ skills/agentify-website/runtime/provider-error.js                |   92 +++++++
+ skills/agentify-website/runtime/provider-http-error.js           |  198 ++++++++++++++
+ skills/agentify-website/runtime/remote.js                        |  112 ++++++++
+ skills/agentify-website/runtime/runner.js                        |  776 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ skills/agentify-website/runtime/sandbox-worker.js                |  125 +++++++++
+ skills/agentify-website/runtime/sandbox.js                       |  129 +++++++++
+ skills/agentify-website/runtime/trace.js                         |   68 +++++
+ skills/agentify-website/runtime/trusted-types.js                 |   50 ++++
+ skills/agentify-website/runtime/turn-control.js                  |  128 +++++++++
+ skills/agentify-website/runtime/turn-status.js                   |   68 +++++
+ skills/agentify-website/runtime/ui.js                            | 1890 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ skills/agentify-website/runtime/web-crypto.js                    |   69 +++++
+ skills/agentify-website/scripts/build_network.mjs                | 1330 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ skills/agentify-website/scripts/check_partner.mjs                |  909 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ skills/agentify-website/scripts/serve_site.mjs                   |  441 ++++++++++++++++++++++++++++++
+ skills/agentify-website/templates/agent-manifest.json            |   74 +++++
+ skills/agentify-website/templates/assistant-section.html         |   22 ++
+ skills/agentify-website/templates/assistant.css                  |   95 +++++++
+ skills/agentify-website/templates/bridge/action-bridge.html      |   18 ++
+ skills/agentify-website/templates/bridge/bridge-actions.js       |  125 +++++++++
+ skills/agentify-website/templates/bridge/write-window.js         |  421 ++++++++++++++++++++++++++++
+ skills/agentify-website/templates/content-actions.js             |  245 +++++++++++++++++
+ skills/agentify-website/templates/links.json                     |    6 +
+ skills/agentify-website/templates/network.hocon                  |  148 ++++++++++
+ skills/agentify-website/templates/site-actions.js                |  153 +++++++++++
+ skills/agentify-website/templates/site.js                        |  314 +++++++++++++++++++++
+ skills/agentify-website/templates/standalone-index.html          |   24 ++
+ skills/agentify-website/templates/tests/agentified.test.mjs      |  970 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ skills/agentify-website/templates/tests/scripted_model.mjs       |   85 ++++++
+ skills/agentify-website/templates/tests/stub_dialog.mjs          |   69 +++++
+ skills/agentify-website/templates/tests/stub_document.mjs        |  208 ++++++++++++++
+ skills/agentify-website/templates/tests/stub_element.mjs         |  302 ++++++++++++++++++++
+ skills/agentify-website/templates/tests/stub_option.mjs          |   21 ++
+ 66 files changed, 17051 insertions(+)
+
+--- tests/examples/docs dirstat:
+   0.7% docs/images/
+   0.7% docs/providers/
+   0.7% docs/
+   1.0% examples/guesthouse/fonts/
+   1.0% examples/guesthouse/img/
+   1.8% examples/guesthouse/js/
+   1.2% examples/guesthouse/
+   0.5% examples/guesthouse_agentified/.well-known/
+   0.7% examples/guesthouse_agentified/bridge/
+   1.0% examples/guesthouse_agentified/fonts/
+   1.0% examples/guesthouse_agentified/img/
+   2.3% examples/guesthouse_agentified/js/
+   0.2% examples/guesthouse_agentified/runtime/generated/
+   7.0% examples/guesthouse_agentified/runtime/
+   1.8% examples/guesthouse_agentified/tests/
+   3.3% examples/guesthouse_agentified/
+   1.0% examples/harbor_tours/fonts/
+   1.0% examples/harbor_tours/img/
+   2.0% examples/harbor_tours/js/
+   1.2% examples/harbor_tours/
+   0.5% examples/harbor_tours_agentified/.well-known/
+   1.5% examples/harbor_tours_agentified/bridge/
+   1.0% examples/harbor_tours_agentified/fonts/
+   1.0% examples/harbor_tours_agentified/img/
+   2.3% examples/harbor_tours_agentified/js/
+   0.2% examples/harbor_tours_agentified/runtime/generated/
+   7.0% examples/harbor_tours_agentified/runtime/
+   3.1% examples/harbor_tours_agentified/tests/
+   3.3% examples/harbor_tours_agentified/
+   1.0% examples/marrow_point_pizza/fonts/
+   1.0% examples/marrow_point_pizza/img/
+   1.0% examples/marrow_point_pizza/
+   0.5% examples/marrow_point_pizza_agentified/.well-known/
+   1.0% examples/marrow_point_pizza_agentified/bridge/
+   1.0% examples/marrow_point_pizza_agentified/fonts/
+   1.0% examples/marrow_point_pizza_agentified/img/
+   1.0% examples/marrow_point_pizza_agentified/runtime/generated/
+   9.0% examples/marrow_point_pizza_agentified/runtime/
+   1.5% examples/marrow_point_pizza_agentified/tests/
+   3.3% examples/marrow_point_pizza_agentified/
+   0.2% examples/pizza_restaurant/
+   0.2% examples/pizza_restaurant_agentified/runtime/generated/
+   0.7% examples/pizza_restaurant_agentified/runtime/
+   0.2% examples/pizza_restaurant_agentified/tests/
+   2.0% examples/pizza_restaurant_agentified/
+   1.0% examples/sites/pizza_restaurant_website_assistant/
+   0.2% examples/sites/pizza_restaurant_website_assistant_static/.well-known/
+   0.2% examples/sites/pizza_restaurant_website_assistant_static/runtime/generated/
+   0.7% examples/sites/pizza_restaurant_website_assistant_static/runtime/
+   2.5% examples/sites/pizza_restaurant_website_assistant_static/
+   0.2% examples/
+   1.5% tests/linking/chrome/
+   0.5% tests/linking/fixtures/caller_site/.well-known/
+   0.5% tests/linking/fixtures/caller_site/bridge/
+   2.0% tests/linking/fixtures/caller_site/
+   0.5% tests/linking/fixtures/partner_site/.well-known/
+   0.5% tests/linking/fixtures/partner_site/bridge/
+   2.0% tests/linking/fixtures/partner_site/
+   1.0% tests/linking/
+   7.5% tests/skills/agentify-website/runtime/
+   0.5% tests/skills/agentify-website/scripts/fixtures/linked_site/
+   1.0% tests/skills/agentify-website/scripts/
+
+--- was check_partner.mjs present at fd872b9?
+git : fatal: path 'skills/agentify-website/scripts/check_partner.mjs' 
+exists on disk, but not in 'fd872b9'
+At line:1 char:691
++ ...  fd872b9?"; git -C $r cat-file -e 
+fd872b9:skills/agentify-website/scr ...
++                 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: path 'sk...ot in 'fd8 
+   72b9':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=128
+--- skill at fd872b9:
+files: 0

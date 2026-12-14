@@ -1,6 +1,6 @@
 # DeliveryOS Mesh — Submission Checklist (non-code deliverables)
 
-Derived from `docs/hackathon-rules.md` §4 (Submission Requirements), §6 (Judging), §4 (Testing). Internal deadline: **January 8, 2027**. Hard deadline per rules §1: the Submission Period ends **Monday, January 11, 2027, 8:00 am PT (9:30 pm IST)**. The Submission cannot be changed after that (rules §5). See compliance-matrix row D1.
+Derived from `docs/hackathon-rules.md` §4 (Submission Requirements), §6 (Judging), §4 (Testing). Internal deadline: **January 4, 2027**, which leaves a week for deployment, video and submission. Hard deadline per rules §1: the Submission Period ends **Monday, January 11, 2027, 8:00 am PT (9:30 pm IST)**. The Submission cannot be changed after that (rules §5). See compliance-matrix row D1.
 
 Each item: owner action, acceptance test, status.
 
@@ -54,7 +54,7 @@ Each item: owner action, acceptance test, status.
 
 - [ ] Description, video narration, testing instructions, screenshots' captions, and all in-product copy are in English. — *NOT STARTED*
 
-## 6. Pre-submission dry run (by Jan 8, 2027)
+## 6. Pre-submission dry run (by Jan 4, 2027)
 
 - [ ] Open the submitted URL in a **fresh incognito profile, no keys**; run the signature scenario end to end. — *NOT STARTED*
 - [ ] Trigger and show **each failure path** (peer unreachable, timeout, schema-invalid response, policy denial, prompt-injection attempt). — *NOT STARTED*

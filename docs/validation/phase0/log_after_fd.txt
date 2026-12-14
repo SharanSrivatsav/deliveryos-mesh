@@ -1,0 +1,1687 @@
+=== 0d81292 2026-12-13 Remove the visitor's key from a provider's error reply
+
+ examples/guesthouse_agentified/runtime/README.md   |  2 ++
+ examples/guesthouse_agentified/runtime/llm.js      |  4 ++--
+ .../runtime/provider-http-error.js                 |  4 +++-
+ examples/harbor_tours_agentified/runtime/README.md |  2 ++
+ examples/harbor_tours_agentified/runtime/llm.js    |  4 ++--
+ .../runtime/provider-http-error.js                 |  4 +++-
+ .../runtime/README.md                              |  2 ++
+ .../marrow_point_pizza_agentified/runtime/llm.js   |  4 ++--
+ .../runtime/provider-http-error.js                 |  4 +++-
+ skills/agentify-website/runtime/README.md          |  2 ++
+ skills/agentify-website/runtime/llm.js             |  4 ++--
+ .../runtime/provider-http-error.js                 |  4 +++-
+ tests/skills/agentify-website/runtime/llm.test.mjs | 22 ++++++++++++++++++++++
+ 13 files changed, 50 insertions(+), 12 deletions(-)
+=== 8276d9c 2026-12-12 Merge worktree-sly-data-directions into worktree-sly-data-actions
+=== 4875ca8 2026-12-12 Merge branch 'worktree-sly-data-rules' into worktree-sly-data-directions
+=== eac5520 2026-12-12 Merge remote-tracking branch 'origin/main' into worktree-sly-data-rules
+=== 2921976 2026-12-12 Let site actions keep private values from the model
+
+ examples/guesthouse_agentified/runtime/README.md   |  20 +-
+ .../runtime/action-transport.js                    |  22 +-
+ examples/guesthouse_agentified/runtime/actions.js  |  48 +++-
+ examples/guesthouse_agentified/runtime/engine.js   |  24 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  19 +-
+ examples/guesthouse_agentified/runtime/ui.js       |  28 +-
+ .../tidewhistle_guesthouse.hocon                   |  17 ++
+ .../tidewhistle_guesthouse.network.json            |  19 +-
+ .../harbor_tours_agentified/agent-manifest.json    |   3 +-
+ .../bridge/booking-window.js                       |  32 ++-
+ .../bridge/bridge-actions.js                       |   7 +-
+ .../bridge/cancel-window.js                        | 272 ++++++++++++++++++++
+ .../harbor_tours_agentified/bridge/saved-trips.js  |  86 +++++++
+ .../marrow_point_harbor_tours.hocon                |  10 +
+ .../marrow_point_harbor_tours.network.json         |   9 +-
+ examples/harbor_tours_agentified/runtime/README.md |  20 +-
+ .../runtime/action-transport.js                    |  22 +-
+ .../harbor_tours_agentified/runtime/actions.js     |  48 +++-
+ examples/harbor_tours_agentified/runtime/engine.js |  24 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  19 +-
+ examples/harbor_tours_agentified/runtime/ui.js     |  28 +-
+ .../tests/bridge_actions.test.mjs                  |  86 ++++++-
+ .../runtime/README.md                              |  20 +-
+ .../runtime/action-transport.js                    |  22 +-
+ .../runtime/actions.js                             |  48 +++-
+ .../runtime/engine.js                              |  24 +-
+ .../runtime/runner.js                              |  19 +-
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  28 +-
+ skills/agentify-website/references/site_actions.md |  21 ++
+ skills/agentify-website/runtime/README.md          |  20 +-
+ .../agentify-website/runtime/action-transport.js   |  22 +-
+ skills/agentify-website/runtime/actions.js         |  48 +++-
+ skills/agentify-website/runtime/engine.js          |  24 +-
+ skills/agentify-website/runtime/runner.js          |  19 +-
+ skills/agentify-website/runtime/ui.js              |  28 +-
+ tests/linking/README.md                            |  10 +-
+ tests/linking/chrome/link_call_run.mjs             |  42 ++-
+ tests/linking/chrome/mock_router.mjs               |  20 ++
+ tests/linking/chrome/run_linking_check.mjs         | 156 +++++++++++-
+ .../agentify-website/runtime/sly-data.test.mjs     | 281 +++++++++++++++++++++
+ 40 files changed, 1620 insertions(+), 95 deletions(-)
+=== ade9a9a 2026-12-12 Apply neuro-san's to_upstream and from_downstream sly_data rules
+
+ examples/guesthouse_agentified/runtime/README.md   |  10 ++
+ examples/guesthouse_agentified/runtime/engine.js   |  15 +-
+ examples/guesthouse_agentified/runtime/kernel.js   |  14 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  21 ++-
+ examples/harbor_tours_agentified/runtime/README.md |  10 ++
+ examples/harbor_tours_agentified/runtime/engine.js |  15 +-
+ examples/harbor_tours_agentified/runtime/kernel.js |  14 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  21 ++-
+ .../runtime/README.md                              |  10 ++
+ .../runtime/engine.js                              |  15 +-
+ .../runtime/kernel.js                              |  14 +-
+ .../runtime/runner.js                              |  21 ++-
+ .../tests/agentified.test.mjs                      |   1 +
+ skills/agentify-website/runtime/README.md          |  10 ++
+ skills/agentify-website/runtime/engine.js          |  15 +-
+ skills/agentify-website/runtime/kernel.js          |  14 +-
+ skills/agentify-website/runtime/runner.js          |  21 ++-
+ .../agentify-website/runtime/engine.test.mjs       | 174 ++++++++++++++++++++-
+ .../skills/agentify-website/runtime/fake_sites.mjs |   3 +
+ .../agentify-website/runtime/kernel.test.mjs       |  37 ++++-
+ 20 files changed, 414 insertions(+), 41 deletions(-)
+=== 552dea4 2026-12-12 Read sly_data allow rules the way neuro-san does
+
+ examples/guesthouse_agentified/runtime/README.md   |   6 ++
+ examples/guesthouse_agentified/runtime/kernel.js   |  34 +++++--
+ examples/harbor_tours_agentified/runtime/README.md |   6 ++
+ examples/harbor_tours_agentified/runtime/kernel.js |  34 +++++--
+ .../runtime/README.md                              |   6 ++
+ .../runtime/kernel.js                              |  34 +++++--
+ skills/agentify-website/runtime/README.md          |   6 ++
+ skills/agentify-website/runtime/kernel.js          |  34 +++++--
+ .../agentify-website/runtime/engine.test.mjs       |  27 ++++++
+ .../agentify-website/runtime/kernel.test.mjs       | 103 +++++++++++++++++++++
+ 10 files changed, 266 insertions(+), 24 deletions(-)
+=== 61c2354 2026-12-11 Merge main into worktree-toolbox-actions
+=== 7c2644a 2026-12-11 Keep website actions for network files built before toolbox agents
+
+ examples/guesthouse_agentified/runtime/README.md   |   6 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  38 ++++++-
+ examples/harbor_tours_agentified/runtime/README.md |   6 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  38 ++++++-
+ .../runtime/README.md                              |   6 +-
+ .../runtime/runner.js                              |  38 ++++++-
+ skills/agentify-website/references/linking.md      |   9 +-
+ .../agentify-website/references/network_design.md  |   7 ++
+ skills/agentify-website/runtime/README.md          |   6 +-
+ skills/agentify-website/runtime/runner.js          |  38 ++++++-
+ .../runtime/runner-toolbox.test.mjs                | 114 +++++++++++++++------
+ 11 files changed, 249 insertions(+), 57 deletions(-)
+=== cd12faa 2026-12-10 Merge pull request #172 from shvuuuu/partner-failure
+=== 0569b22 2026-12-10 Merge pull request #171 from shvuuuu/visitor-dialog-time
+=== 117275b 2026-12-09 Merge pull request #177 from cognizant-ai-labs/worktree-hocon-array-brace
+=== f3ee9d0 2026-12-09 Stop with a parse error at a "}" inside an array
+
+ examples/guesthouse_agentified/runtime/README.md   |  3 ++
+ examples/guesthouse_agentified/runtime/hocon.js    |  4 +++
+ examples/harbor_tours_agentified/runtime/README.md |  3 ++
+ examples/harbor_tours_agentified/runtime/hocon.js  |  4 +++
+ .../runtime/README.md                              |  3 ++
+ .../marrow_point_pizza_agentified/runtime/hocon.js |  4 +++
+ skills/agentify-website/runtime/README.md          |  3 ++
+ skills/agentify-website/runtime/hocon.js           |  4 +++
+ .../skills/agentify-website/runtime/hocon.test.mjs | 38 ++++++++++++++++++++++
+ 9 files changed, 66 insertions(+)
+=== 446cce4 2026-12-09 Find a partner network whose name needs URL encoding
+
+ examples/guesthouse_agentified/runtime/README.md   |  5 ++--
+ examples/guesthouse_agentified/runtime/remote.js   | 25 ++++++++++++++---
+ examples/harbor_tours_agentified/runtime/README.md |  5 ++--
+ examples/harbor_tours_agentified/runtime/remote.js | 25 ++++++++++++++---
+ .../runtime/README.md                              |  5 ++--
+ .../runtime/remote.js                              | 25 ++++++++++++++---
+ skills/agentify-website/runtime/README.md          |  5 ++--
+ skills/agentify-website/runtime/remote.js          | 25 ++++++++++++++---
+ skills/agentify-website/scripts/build_network.mjs  |  2 +-
+ .../agentify-website/runtime/engine.test.mjs       | 31 ++++++++++++++++++++++
+ .../agentify-website/runtime/remote.test.mjs       | 25 +++++++++++++++++
+ 11 files changed, 153 insertions(+), 25 deletions(-)
+=== 2a6a6ce 2026-12-09 Merge main into worktree-toolbox-actions
+=== 349b090 2026-12-08 Merge pull request #170 from cognizant-ai-labs/worktree-peer-key
+=== 5677f3a 2026-12-08 Merge pull request #169 from cognizant-ai-labs/worktree-provider-error-text
+=== f355a96 2026-12-09 Report a partner that fails while it runs as a failed tool call
+
+ examples/guesthouse_agentified/runtime/README.md   |   3 +
+ examples/guesthouse_agentified/runtime/engine.js   |   6 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  14 +-
+ examples/harbor_tours_agentified/runtime/README.md |   3 +
+ examples/harbor_tours_agentified/runtime/engine.js |   6 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  14 +-
+ .../runtime/README.md                              |   3 +
+ .../runtime/engine.js                              |   6 +-
+ .../runtime/runner.js                              |  14 +-
+ skills/agentify-website/runtime/README.md          |   3 +
+ skills/agentify-website/runtime/engine.js          |   6 +-
+ skills/agentify-website/runtime/runner.js          |  14 +-
+ .../runtime/partner-failure.test.mjs               | 145 +++++++++++++++++++++
+ 13 files changed, 225 insertions(+), 12 deletions(-)
+=== 635ddf5 2026-12-09 Keep confirmation and link-prompt time out of the 90 s limit
+
+ examples/guesthouse_agentified/runtime/README.md   |   5 +-
+ examples/guesthouse_agentified/runtime/engine.js   |  46 +--
+ examples/harbor_tours_agentified/runtime/README.md |   5 +-
+ examples/harbor_tours_agentified/runtime/engine.js |  46 +--
+ .../runtime/README.md                              |   5 +-
+ .../runtime/engine.js                              |  46 +--
+ skills/agentify-website/references/linking.md      |   3 +-
+ skills/agentify-website/runtime/README.md          |   5 +-
+ skills/agentify-website/runtime/engine.js          |  46 +--
+ .../runtime/consent-limits.test.mjs                | 364 +++++++++++++++++++--
+ 10 files changed, 449 insertions(+), 122 deletions(-)
+=== 0815344 2026-12-08 Share the partner network key between the engine and the cycle check
+
+ examples/guesthouse_agentified/runtime/README.md   |  5 ++
+ examples/guesthouse_agentified/runtime/engine.js   | 18 +++----
+ examples/guesthouse_agentified/runtime/remote.js   | 37 +++++++++++++-
+ examples/guesthouse_agentified/runtime/runner.js   | 11 ++--
+ examples/harbor_tours_agentified/runtime/README.md |  5 ++
+ examples/harbor_tours_agentified/runtime/engine.js | 18 +++----
+ examples/harbor_tours_agentified/runtime/remote.js | 37 +++++++++++++-
+ examples/harbor_tours_agentified/runtime/runner.js | 11 ++--
+ .../runtime/README.md                              |  5 ++
+ .../runtime/engine.js                              | 18 +++----
+ .../runtime/remote.js                              | 37 +++++++++++++-
+ .../runtime/runner.js                              | 11 ++--
+ skills/agentify-website/runtime/README.md          |  5 ++
+ skills/agentify-website/runtime/engine.js          | 18 +++----
+ skills/agentify-website/runtime/remote.js          | 37 +++++++++++++-
+ skills/agentify-website/runtime/runner.js          | 11 ++--
+ .../agentify-website/runtime/cycle-check.test.mjs  | 12 +++++
+ .../agentify-website/runtime/engine.test.mjs       | 35 ++++++++++++-
+ .../agentify-website/runtime/remote.test.mjs       | 58 ++++++++++++++++++++++
+ 19 files changed, 320 insertions(+), 69 deletions(-)
+=== f954687 2026-12-08 Show a provider's HTTP error as a short message
+
+ examples/guesthouse_agentified/runtime/README.md   |   9 +-
+ examples/guesthouse_agentified/runtime/llm.js      |  10 +-
+ .../runtime/provider-http-error.js                 | 196 +++++++++++++++++++++
+ examples/guesthouse_agentified/runtime/ui.js       |   2 +-
+ examples/harbor_tours_agentified/runtime/README.md |   9 +-
+ examples/harbor_tours_agentified/runtime/llm.js    |  10 +-
+ .../runtime/provider-http-error.js                 | 196 +++++++++++++++++++++
+ examples/harbor_tours_agentified/runtime/ui.js     |   2 +-
+ .../runtime/README.md                              |   9 +-
+ .../marrow_point_pizza_agentified/runtime/llm.js   |  10 +-
+ .../runtime/provider-http-error.js                 | 196 +++++++++++++++++++++
+ .../marrow_point_pizza_agentified/runtime/ui.js    |   2 +-
+ skills/agentify-website/runtime/README.md          |   9 +-
+ skills/agentify-website/runtime/llm.js             |  10 +-
+ .../runtime/provider-http-error.js                 | 196 +++++++++++++++++++++
+ skills/agentify-website/runtime/ui.js              |   2 +-
+ tests/skills/agentify-website/runtime/llm.test.mjs |  49 +++++-
+ .../runtime/provider-http-error.test.mjs           | 126 +++++++++++++
+ 18 files changed, 1029 insertions(+), 14 deletions(-)
+=== 0a8dbcc 2026-12-08 Don't ask for a key on a publisher-funded site
+
+ examples/guesthouse_agentified/site.js             | 18 ++++++++++----
+ .../tests/agentified.test.mjs                      | 28 ++++++++++++++++++++++
+ examples/harbor_tours_agentified/site.js           | 18 ++++++++++----
+ .../tests/agentified.test.mjs                      | 28 ++++++++++++++++++++++
+ examples/marrow_point_pizza_agentified/site.js     | 18 ++++++++++----
+ .../tests/agentified.test.mjs                      | 28 ++++++++++++++++++++++
+ skills/agentify-website/templates/site.js          | 18 ++++++++++----
+ .../templates/tests/agentified.test.mjs            | 28 ++++++++++++++++++++++
+ tests/linking/fixtures/caller_site/site.js         | 18 ++++++++++----
+ tests/linking/fixtures/partner_site/site.js        | 18 ++++++++++----
+ 10 files changed, 196 insertions(+), 24 deletions(-)
+=== 3510ad1 2026-12-08 Merge remote-tracking branch 'up/main' into fix/empty-tool-call-arguments
+=== 7fe6586 2026-12-08 Merge pull request #159 from vsolano9/fix/113-cycle-check-subpath
+=== 89a03ab 2026-12-07 Find a partner network served from a subfolder in the cycle check
+
+ examples/guesthouse_agentified/runtime/runner.js   |  9 +++--
+ examples/harbor_tours_agentified/runtime/runner.js |  9 +++--
+ .../runtime/runner.js                              |  9 +++--
+ skills/agentify-website/runtime/runner.js          |  9 +++--
+ .../agentify-website/runtime/cycle-check.test.mjs  | 42 ++++++++++++++++++++++
+ 5 files changed, 70 insertions(+), 8 deletions(-)
+=== a54a1bb 2026-12-06 Keep consent-card time out of the 90 s limit, and check the limits before the card
+
+ examples/guesthouse_agentified/runtime/README.md   |   7 +-
+ examples/guesthouse_agentified/runtime/engine.js   |  15 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  46 +++--
+ examples/harbor_tours_agentified/runtime/README.md |   7 +-
+ examples/harbor_tours_agentified/runtime/engine.js |  15 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  46 +++--
+ .../runtime/README.md                              |   7 +-
+ .../runtime/engine.js                              |  15 +-
+ .../runtime/runner.js                              |  46 +++--
+ skills/agentify-website/SKILL.md                   |   1 -
+ skills/agentify-website/references/linking.md      |  22 ++-
+ skills/agentify-website/runtime/README.md          |   7 +-
+ skills/agentify-website/runtime/engine.js          |  15 +-
+ skills/agentify-website/runtime/runner.js          |  46 +++--
+ tests/linking/linking.test.mjs                     |   4 +-
+ .../runtime/consent-limits.test.mjs                | 218 +++++++++++++++++++++
+ 16 files changed, 437 insertions(+), 80 deletions(-)
+=== 892bcb8 2026-12-05 Give each agent its own website actions
+
+ examples/guesthouse_agentified/runtime/README.md   |  23 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  60 +-
+ .../tests/agentified.test.mjs                      |  74 ++-
+ .../tidewhistle_guesthouse.hocon                   |  65 +-
+ .../tidewhistle_guesthouse.network.json            |  72 ++-
+ .../marrow_point_harbor_tours.hocon                | 100 +++-
+ .../marrow_point_harbor_tours.network.json         |  98 ++-
+ examples/harbor_tours_agentified/runtime/README.md |  23 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  60 +-
+ .../tests/agentified.test.mjs                      |  46 +-
+ .../harbor_tours_agentified/tests/site_harness.mjs |  30 +-
+ .../little_oven_pizza.hocon                        |   5 +
+ .../little_oven_pizza.network.json                 |  25 +
+ .../runtime/README.md                              |  23 +-
+ .../runtime/runner.js                              |  60 +-
+ skills/agentify-website/SKILL.md                   |  13 +-
+ .../references/bundle_and_hosting.md               |   2 +-
+ skills/agentify-website/references/linking.md      |  13 +-
+ .../agentify-website/references/network_design.md  |  93 ++-
+ skills/agentify-website/references/site_actions.md |   3 +-
+ skills/agentify-website/runtime/README.md          |  23 +-
+ skills/agentify-website/runtime/runner.js          |  60 +-
+ skills/agentify-website/scripts/build_network.mjs  | 233 +++++++-
+ skills/agentify-website/scripts/check_partner.mjs  |  11 +-
+ skills/agentify-website/templates/network.hocon    |   7 +-
+ .../caller_site/marrow_point_visitor_desk.hocon    |   9 +-
+ .../marrow_point_visitor_desk.network.json         |   5 +
+ .../partner_site/marrow_point_harbor_tours.hocon   |   9 +-
+ .../marrow_point_harbor_tours.network.json         |   5 +
+ .../runtime/runner-toolbox.test.mjs                | 654 +++++++++++++++++++++
+ .../agentify-website/runtime/runner.test.mjs       |  35 +-
+ .../scripts/build_network.test.mjs                 | 317 +++++++++-
+ .../scripts/check_partner.test.mjs                 |  30 +-
+ .../fixtures/linked_site/seaside_desk.hocon        |   2 +-
+ 34 files changed, 2101 insertions(+), 187 deletions(-)
+=== d3ddbdc 2026-12-04 Accept AQ. Google keys and keep more tool-call streams apart
+
+ examples/guesthouse_agentified/runtime/README.md   |  13 +-
+ examples/guesthouse_agentified/runtime/llm.js      |  43 ++++--
+ examples/guesthouse_agentified/runtime/model.js    |  26 ++++
+ examples/guesthouse_agentified/runtime/ui.js       |   7 +-
+ examples/harbor_tours_agentified/runtime/README.md |  13 +-
+ examples/harbor_tours_agentified/runtime/llm.js    |  43 ++++--
+ examples/harbor_tours_agentified/runtime/model.js  |  26 ++++
+ examples/harbor_tours_agentified/runtime/ui.js     |   7 +-
+ .../runtime/README.md                              |  13 +-
+ .../marrow_point_pizza_agentified/runtime/llm.js   |  43 ++++--
+ .../marrow_point_pizza_agentified/runtime/model.js |  26 ++++
+ .../marrow_point_pizza_agentified/runtime/ui.js    |   7 +-
+ skills/agentify-website/runtime/README.md          |  13 +-
+ skills/agentify-website/runtime/llm.js             |  43 ++++--
+ skills/agentify-website/runtime/model.js           |  26 ++++
+ skills/agentify-website/runtime/ui.js              |   7 +-
+ tests/skills/agentify-website/runtime/llm.test.mjs | 165 +++++++++++++++++++++
+ .../skills/agentify-website/runtime/model.test.mjs |  61 ++++++++
+ tests/skills/agentify-website/runtime/ui.test.mjs  |  13 +-
+ 19 files changed, 529 insertions(+), 66 deletions(-)
+=== fc39da8 2026-11-28 fix(runtime): send "{}" for a tool call streamed with no arguments
+
+ examples/guesthouse_agentified/runtime/README.md   |  2 ++
+ examples/guesthouse_agentified/runtime/llm.js      |  3 ++
+ examples/harbor_tours_agentified/runtime/README.md |  2 ++
+ examples/harbor_tours_agentified/runtime/llm.js    |  3 ++
+ .../runtime/README.md                              |  2 ++
+ .../marrow_point_pizza_agentified/runtime/llm.js   |  3 ++
+ skills/agentify-website/runtime/README.md          |  2 ++
+ skills/agentify-website/runtime/llm.js             |  3 ++
+ tests/skills/agentify-website/runtime/llm.test.mjs | 34 ++++++++++++++++++++--
+ 9 files changed, 52 insertions(+), 2 deletions(-)
+=== eb7a098 2026-11-25 Parse pages through the Trusted Types policy in bridge and site code
+
+ .../guesthouse_agentified/bridge/bridge-actions.js |  4 +-
+ .../guesthouse_agentified/js/house-policies.js     |  4 +-
+ .../guesthouse_agentified/runtime/cruse-render.js  |  2 +-
+ .../guesthouse_agentified/runtime/form-actions.js  |  2 +-
+ .../bridge/bridge-actions.js                       |  4 +-
+ .../harbor_tours_agentified/js/good-to-know.js     |  5 +-
+ .../runtime/cruse-render.js                        |  2 +-
+ .../runtime/form-actions.js                        |  2 +-
+ .../bridge/bridge-actions.js                       |  4 +-
+ .../runtime/cruse-render.js                        |  2 +-
+ .../runtime/form-actions.js                        |  2 +-
+ .../references/bundle_and_hosting.md               |  5 ++
+ skills/agentify-website/references/linking.md      |  2 +-
+ skills/agentify-website/references/site_actions.md |  4 +-
+ skills/agentify-website/runtime/cruse-render.js    |  2 +-
+ skills/agentify-website/runtime/form-actions.js    |  2 +-
+ .../templates/bridge/bridge-actions.js             |  4 +-
+ .../runtime/trusted-types.test.mjs                 | 66 +++++++++++++++++-----
+ 18 files changed, 87 insertions(+), 31 deletions(-)
+=== c607e5f 2026-11-25 Merge pull request #96 from cognizant-ai-labs/worktree-inert-form-copy
+=== 44391d6 2026-11-25 Merge pull request #92 from cognizant-ai-labs/worktree-runtime-copy-docs
+=== 95b0589 2026-11-25 Merge remote-tracking branch 'origin/main' into worktree-inert-form-copy
+=== 643a899 2026-11-25 Merge remote-tracking branch 'origin/main' into worktree-remove-old-pizza
+=== 20d0a2e 2026-11-25 Fill a fetched form inside the parsed page
+
+ examples/guesthouse_agentified/runtime/README.md   |   7 +-
+ .../runtime/discovered-actions.js                  |   4 +-
+ .../guesthouse_agentified/runtime/trusted-types.js |   5 +-
+ examples/harbor_tours_agentified/runtime/README.md |   7 +-
+ .../runtime/discovered-actions.js                  |   4 +-
+ .../runtime/trusted-types.js                       |   5 +-
+ .../runtime/README.md                              |   7 +-
+ .../runtime/discovered-actions.js                  |   4 +-
+ .../runtime/trusted-types.js                       |   5 +-
+ .../pizza_restaurant_agentified/runtime/README.md  |   7 +-
+ .../runtime/discovered-actions.js                  |   4 +-
+ .../runtime/trusted-types.js                       |   5 +-
+ .../runtime/discovered-actions.js                  |   4 +-
+ skills/agentify-website/runtime/README.md          |   7 +-
+ .../agentify-website/runtime/discovered-actions.js |   4 +-
+ skills/agentify-website/runtime/trusted-types.js   |   5 +-
+ .../runtime/discovered-actions.test.mjs            | 160 +++++++++++++++++++++
+ .../skills/agentify-website/runtime/stub_form.mjs  |  50 +++++++
+ .../agentify-website/runtime/stub_form_data.mjs    |  31 ++++
+ .../agentify-website/runtime/stub_form_parser.mjs  |  26 ++++
+ 20 files changed, 325 insertions(+), 26 deletions(-)
+=== d135c6f 2026-11-25 Merge pull request #93 from montbaga/fix-trusted-types-58
+=== 2e539e9 2026-11-25 Keep the chat working on pages that turn on Trusted Types
+
+ examples/guesthouse_agentified/runtime/README.md   |   8 +
+ .../guesthouse_agentified/runtime/cruse-render.js  |   5 +-
+ .../runtime/discovered-actions.js                  |   6 +-
+ .../guesthouse_agentified/runtime/form-actions.js  |   6 +-
+ examples/guesthouse_agentified/runtime/sandbox.js  |   5 +-
+ .../guesthouse_agentified/runtime/trusted-types.js |  49 ++++++
+ examples/guesthouse_agentified/runtime/ui.js       |  83 +++++-----
+ examples/harbor_tours_agentified/runtime/README.md |   8 +
+ .../runtime/cruse-render.js                        |   5 +-
+ .../runtime/discovered-actions.js                  |   6 +-
+ .../runtime/form-actions.js                        |   6 +-
+ .../harbor_tours_agentified/runtime/sandbox.js     |   5 +-
+ .../runtime/trusted-types.js                       |  49 ++++++
+ examples/harbor_tours_agentified/runtime/ui.js     |  83 +++++-----
+ .../runtime/README.md                              |   8 +
+ .../runtime/cruse-render.js                        |   5 +-
+ .../runtime/discovered-actions.js                  |   6 +-
+ .../runtime/form-actions.js                        |   6 +-
+ .../runtime/sandbox.js                             |   5 +-
+ .../runtime/trusted-types.js                       |  49 ++++++
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  83 +++++-----
+ .../pizza_restaurant_agentified/runtime/README.md  |   8 +
+ .../runtime/cruse-render.js                        |   5 +-
+ .../runtime/discovered-actions.js                  |   6 +-
+ .../runtime/form-actions.js                        |   6 +-
+ .../pizza_restaurant_agentified/runtime/sandbox.js |   5 +-
+ .../runtime/trusted-types.js                       |  49 ++++++
+ examples/pizza_restaurant_agentified/runtime/ui.js |  83 +++++-----
+ .../references/bundle_and_hosting.md               |   8 +-
+ skills/agentify-website/runtime/README.md          |   8 +
+ skills/agentify-website/runtime/cruse-render.js    |   5 +-
+ .../agentify-website/runtime/discovered-actions.js |   6 +-
+ skills/agentify-website/runtime/form-actions.js    |   6 +-
+ skills/agentify-website/runtime/sandbox.js         |   5 +-
+ skills/agentify-website/runtime/trusted-types.js   |  49 ++++++
+ skills/agentify-website/runtime/ui.js              |  83 +++++-----
+ .../runtime/trusted-types.test.mjs                 | 169 +++++++++++++++++++++
+ 37 files changed, 751 insertions(+), 236 deletions(-)
+=== 7f6ad1a 2026-11-25 Say that a site's copy of the runtime is the owner's to change
+
+ examples/guesthouse_agentified/runtime/README.md         | 7 +++++--
+ examples/harbor_tours_agentified/runtime/README.md       | 7 +++++--
+ examples/marrow_point_pizza_agentified/runtime/README.md | 7 +++++--
+ skills/agentify-website/runtime/README.md                | 7 +++++--
+ 4 files changed, 20 insertions(+), 8 deletions(-)
+=== 020d37a 2026-11-24 Remove the old pizza example and build the Quickstart with the skill
+
+ examples/marrow_point_pizza/README.md              |    2 +-
+ examples/pizza_restaurant/README.md                |   46 -
+ examples/pizza_restaurant/favicon.svg              |    8 -
+ examples/pizza_restaurant/fonts/Fredoka-OFL.txt    |   93 -
+ examples/pizza_restaurant/fonts/Nunito-OFL.txt     |   93 -
+ examples/pizza_restaurant/fonts/fredoka.woff2      |  Bin 29704 -> 0 bytes
+ examples/pizza_restaurant/fonts/nunito.woff2       |  Bin 39152 -> 0 bytes
+ .../pizza_restaurant/img/pizza-garden-veggie.svg   |   15 -
+ examples/pizza_restaurant/img/pizza-margherita.svg |   15 -
+ examples/pizza_restaurant/img/pizza-pepperoni.svg  |   14 -
+ .../pizza_restaurant/img/pizza-roasted-veg.svg     |   18 -
+ examples/pizza_restaurant/index.html               |   68 -
+ examples/pizza_restaurant/script.js                |  143 --
+ examples/pizza_restaurant/styles.css               |  299 ----
+ examples/pizza_restaurant_agentified/README.md     |  157 --
+ .../agent-manifest.json                            |   78 -
+ .../pizza_restaurant_agentified/agent-mcp.json     |    7 -
+ .../pizza_restaurant_agentified/chat-follow.js     |   91 -
+ examples/pizza_restaurant_agentified/favicon.svg   |    8 -
+ .../fonts/Fredoka-OFL.txt                          |   93 -
+ .../fonts/Nunito-OFL.txt                           |   93 -
+ .../fonts/fredoka.woff2                            |  Bin 29704 -> 0 bytes
+ .../pizza_restaurant_agentified/fonts/nunito.woff2 |  Bin 39152 -> 0 bytes
+ .../img/pizza-garden-veggie.svg                    |   15 -
+ .../img/pizza-margherita.svg                       |   15 -
+ .../img/pizza-pepperoni.svg                        |   14 -
+ .../img/pizza-roasted-veg.svg                      |   18 -
+ examples/pizza_restaurant_agentified/index.html    |   87 -
+ examples/pizza_restaurant_agentified/links.json    |    6 -
+ ...pizza_restaurant_website_assistant.network.json |  156 --
+ .../restaurant-actions.js                          |   70 -
+ .../runtime/LICENSE.txt                            |  176 --
+ .../pizza_restaurant_agentified/runtime/README.md  |  112 --
+ .../runtime/action-bridge.js                       |    2 -
+ .../runtime/action-transport.js                    |  233 ---
+ .../pizza_restaurant_agentified/runtime/actions.js |  158 --
+ .../pizza_restaurant_agentified/runtime/byok.js    |  243 ---
+ .../runtime/cruse-render.js                        |  206 ---
+ .../pizza_restaurant_agentified/runtime/cruse.js   |  168 --
+ .../runtime/discovered-actions.js                  |  130 --
+ .../pizza_restaurant_agentified/runtime/engine.js  |  623 -------
+ .../runtime/execution-stream.js                    |  205 ---
+ .../runtime/form-actions.js                        |  242 ---
+ .../runtime/generated/agent-runner.bundle.js       |  344 ----
+ .../runtime/generated/graph.gen.mjs                |   83 -
+ .../runtime/generated/sly_data.gen.mjs             |   42 -
+ .../runtime/generated/validation.gen.mjs           |   70 -
+ .../pizza_restaurant_agentified/runtime/hocon.js   |  262 ---
+ .../runtime/in-use-line.js                         |  100 --
+ .../pizza_restaurant_agentified/runtime/index.js   |  122 --
+ .../pizza_restaurant_agentified/runtime/kernel.js  |  237 ---
+ .../runtime/langchain-runner.mjs                   |  148 --
+ .../pizza_restaurant_agentified/runtime/llm.js     |  247 ---
+ .../pizza_restaurant_agentified/runtime/mcp.js     |  185 --
+ .../pizza_restaurant_agentified/runtime/model.js   |   44 -
+ .../runtime/openrouter-connect.js                  |  441 -----
+ .../runtime/otari-connect.js                       |  432 -----
+ .../runtime/provider-error.js                      |   92 -
+ .../pizza_restaurant_agentified/runtime/remote.js  |   60 -
+ .../pizza_restaurant_agentified/runtime/runner.js  |  671 -------
+ .../runtime/sandbox-worker.js                      |  125 --
+ .../pizza_restaurant_agentified/runtime/sandbox.js |  126 --
+ .../pizza_restaurant_agentified/runtime/trace.js   |   68 -
+ .../runtime/turn-control.js                        |  128 --
+ .../runtime/turn-status.js                         |   68 -
+ examples/pizza_restaurant_agentified/runtime/ui.js | 1851 --------------------
+ .../runtime/web-crypto.js                          |   69 -
+ examples/pizza_restaurant_agentified/script.js     |  209 ---
+ examples/pizza_restaurant_agentified/site.js       |   50 -
+ examples/pizza_restaurant_agentified/styles.css    |  804 ---------
+ .../tests/restaurant.test.mjs                      |  489 ------
+ examples/pizza_restaurant_website_assistant.hocon  |  150 --
+ .../pizza_restaurant_website_assistant/layout.html |    1 -
+ .../pizza_restaurant_website_assistant/site.js     |    3 -
+ .../pizza_restaurant_website_assistant/theme.css   |    0
+ .../pizza_restaurant_website_assistant/theme.json  |   20 -
+ .../.htaccess                                      |    8 -
+ .../.well-known/nsdeploy-agent.json                |    7 -
+ .../.well-known/nsdeploy.json                      |   35 -
+ .../STATIC_HOSTING.md                              |   22 -
+ .../_headers                                       |   14 -
+ .../agent-manifest.json                            |   85 -
+ .../agent-mcp.json                                 |    7 -
+ .../index.html                                     |   31 -
+ .../links.json                                     |    6 -
+ ...pizza_restaurant_website_assistant.network.json |  167 --
+ .../runtime/action-bridge.js                       |    2 -
+ .../runtime/action-transport.js                    |  222 ---
+ .../runtime/actions.js                             |  155 --
+ .../runtime/byok.js                                |  243 ---
+ .../runtime/cruse-render.js                        |  206 ---
+ .../runtime/cruse.js                               |  130 --
+ .../runtime/discovered-actions.js                  |  130 --
+ .../runtime/engine.js                              |  600 -------
+ .../runtime/execution-stream.js                    |  205 ---
+ .../runtime/form-actions.js                        |  242 ---
+ .../runtime/generated/agent-runner.bundle.js       |  344 ----
+ .../runtime/generated/graph.gen.mjs                |   83 -
+ .../runtime/generated/sly_data.gen.mjs             |   42 -
+ .../runtime/generated/validation.gen.mjs           |   70 -
+ .../runtime/hocon.js                               |  262 ---
+ .../runtime/index.js                               |   92 -
+ .../runtime/kernel.js                              |  237 ---
+ .../runtime/langchain-runner.mjs                   |  148 --
+ .../runtime/llm.js                                 |  225 ---
+ .../runtime/mcp.js                                 |  185 --
+ .../runtime/model.js                               |   44 -
+ .../runtime/provider-error.js                      |   92 -
+ .../runtime/remote.js                              |   60 -
+ .../runtime/runner.js                              |  549 ------
+ .../runtime/sandbox-worker.js                      |  125 --
+ .../runtime/sandbox.js                             |  126 --
+ .../runtime/trace.js                               |   68 -
+ .../runtime/turn-control.js                        |  128 --
+ .../runtime/turn-status.js                         |   68 -
+ .../runtime/ui.js                                  | 1637 -----------------
+ .../runtime/web-crypto.js                          |   69 -
+ .../site.js                                        |    3 -
+ .../theme.css                                      |    5 -
+ .../theme.json                                     |   22 -
+ .../agentify-website/references/network_design.md  |    6 +-
+ 121 files changed, 4 insertions(+), 19164 deletions(-)
+=== cd44d19 2026-11-24 Say in SKILL.md that an unsure owner keeps exact origins
+
+ skills/agentify-website/SKILL.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+=== e67e306 2026-11-24 Check that a shared write never lists "*"
+
+ .../templates/tests/agentified.test.mjs             | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+=== 370dc3f 2026-11-24 Merge pull request #83 from akshit9162/public-reads-star
+=== 08daf7d 2026-11-25 Share a read with every site only through EVERY_SITE, on reads the owner confirmed
+
+ skills/agentify-website/SKILL.md                          |  4 ++--
+ skills/agentify-website/references/linking.md             |  3 ++-
+ .../agentify-website/templates/bridge/bridge-actions.js   | 15 +++++++++++----
+ 3 files changed, 15 insertions(+), 7 deletions(-)
+=== 5e06955 2026-11-24 Merge pull request #82 from cognizant-ai-labs/worktree-ime-enter
+=== 023109f 2026-11-25 Ask the site owner whether each shared read is public before suggesting "*"
+
+ skills/agentify-website/SKILL.md                           |  5 ++++-
+ skills/agentify-website/references/linking.md              | 11 +++++++----
+ skills/agentify-website/templates/bridge/bridge-actions.js |  6 ++++--
+ 3 files changed, 15 insertions(+), 7 deletions(-)
+=== e634a0a 2026-11-24 Keep the IME's confirming Enter from sending the chat
+
+ examples/guesthouse_agentified/runtime/README.md   |  6 +-
+ .../guesthouse_agentified/runtime/enter-key.js     | 30 ++++++++++
+ examples/guesthouse_agentified/runtime/ui.js       |  4 +-
+ examples/harbor_tours_agentified/runtime/README.md |  6 +-
+ .../harbor_tours_agentified/runtime/enter-key.js   | 30 ++++++++++
+ examples/harbor_tours_agentified/runtime/ui.js     |  4 +-
+ .../runtime/README.md                              |  6 +-
+ .../runtime/enter-key.js                           | 30 ++++++++++
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  4 +-
+ skills/agentify-website/runtime/README.md          |  6 +-
+ skills/agentify-website/runtime/enter-key.js       | 30 ++++++++++
+ skills/agentify-website/runtime/ui.js              |  4 +-
+ .../agentify-website/runtime/enter-key.test.mjs    | 70 ++++++++++++++++++++++
+ 13 files changed, 222 insertions(+), 8 deletions(-)
+=== 6f1c8e1 2026-11-24 Read the network template with LF line endings
+
+ skills/agentify-website/scripts/build_network.mjs  |  5 +-
+ .../scripts/build_network.test.mjs                 | 99 +++++++++++++++++++++-
+ 2 files changed, 102 insertions(+), 2 deletions(-)
+=== 57aa9f2 2026-11-23 Restyle the Marrow Point pizza site like the other examples
+
+ examples/marrow_point_pizza/README.md              |   5 +-
+ examples/marrow_point_pizza/favicon.svg            |   8 +
+ examples/marrow_point_pizza/fonts/Fredoka-OFL.txt  |  93 +++
+ examples/marrow_point_pizza/fonts/Nunito-OFL.txt   |  93 +++
+ examples/marrow_point_pizza/fonts/fredoka.woff2    | Bin 0 -> 29704 bytes
+ examples/marrow_point_pizza/fonts/nunito.woff2     | Bin 0 -> 39152 bytes
+ .../marrow_point_pizza/img/pizza-garden-veggie.svg |  15 +
+ .../marrow_point_pizza/img/pizza-margherita.svg    |  15 +
+ .../marrow_point_pizza/img/pizza-pepperoni.svg     |  14 +
+ .../marrow_point_pizza/img/pizza-roasted-veg.svg   |  18 +
+ examples/marrow_point_pizza/index.html             |   1 +
+ examples/marrow_point_pizza/styles.css             | 321 +++++++-
+ examples/marrow_point_pizza_agentified/README.md   |  11 +-
+ .../bridge/order-window.js                         |   9 +-
+ .../marrow_point_pizza_agentified/chat-follow.js   |  91 +++
+ examples/marrow_point_pizza_agentified/favicon.svg |   8 +
+ .../fonts/Fredoka-OFL.txt                          |  93 +++
+ .../fonts/Nunito-OFL.txt                           |  93 +++
+ .../fonts/fredoka.woff2                            | Bin 0 -> 29704 bytes
+ .../fonts/nunito.woff2                             | Bin 0 -> 39152 bytes
+ .../img/pizza-garden-veggie.svg                    |  15 +
+ .../img/pizza-margherita.svg                       |  15 +
+ .../img/pizza-pepperoni.svg                        |  14 +
+ .../img/pizza-roasted-veg.svg                      |  18 +
+ examples/marrow_point_pizza_agentified/index.html  |  10 +-
+ examples/marrow_point_pizza_agentified/site.js     |   3 +
+ examples/marrow_point_pizza_agentified/styles.css  | 826 ++++++++++++++++++---
+ 27 files changed, 1630 insertions(+), 159 deletions(-)
+=== d67755e 2026-11-23 Merge pull request #75 from cognizant-ai-labs/worktree-publisher-funded-docs
+=== b3ae3eb 2026-11-23 Merge main into otari-connect
+=== 9fb36d3 2026-11-23 Refuse a publisher-funded base_url that is also byok_router
+
+ .../references/bundle_and_hosting.md               |  3 +-
+ skills/agentify-website/scripts/build_network.mjs  | 17 +++++++-
+ .../scripts/build_network.test.mjs                 | 46 ++++++++++++++++++++++
+ 3 files changed, 63 insertions(+), 3 deletions(-)
+=== ca7da75 2026-11-23 Explain how a site pays for visitors' model calls
+
+ .../references/bundle_and_hosting.md               | 57 +++++++++++++++++++++-
+ .../agentify-website/references/network_design.md  |  6 ++-
+ 2 files changed, 60 insertions(+), 3 deletions(-)
+=== 3a97d43 2026-11-21 Address review: publisher_funded rename, panel key leak, full suite
+
+ examples/guesthouse_agentified/runtime/README.md   |  21 ++-
+ examples/guesthouse_agentified/runtime/engine.js   |  37 +++-
+ .../guesthouse_agentified/runtime/in-use-line.js   |   4 +
+ examples/guesthouse_agentified/runtime/llm.js      |  18 +-
+ examples/guesthouse_agentified/runtime/ui.js       |  15 +-
+ examples/harbor_tours_agentified/runtime/README.md |  21 ++-
+ examples/harbor_tours_agentified/runtime/engine.js |  37 +++-
+ .../harbor_tours_agentified/runtime/in-use-line.js |   4 +
+ examples/harbor_tours_agentified/runtime/llm.js    |  18 +-
+ examples/harbor_tours_agentified/runtime/ui.js     |  15 +-
+ .../runtime/README.md                              |  21 ++-
+ .../runtime/engine.js                              |  37 +++-
+ .../runtime/in-use-line.js                         |   4 +
+ .../marrow_point_pizza_agentified/runtime/llm.js   |  18 +-
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  15 +-
+ .../references/bundle_and_hosting.md               |   2 +-
+ skills/agentify-website/runtime/README.md          |  21 ++-
+ skills/agentify-website/runtime/engine.js          |  45 +++--
+ skills/agentify-website/runtime/in-use-line.js     |   4 +-
+ .../agentify-website/runtime/langchain-runner.mjs  |   2 +-
+ skills/agentify-website/runtime/llm.js             |  20 ++-
+ skills/agentify-website/runtime/ui.js              |  16 +-
+ .../agentify-website/runtime/engine.test.mjs       |  84 ++++++++-
+ .../agentify-website/runtime/in-use-line.test.mjs  |  11 ++
+ tests/skills/agentify-website/runtime/llm.test.mjs |  67 ++++++-
+ .../skills/agentify-website/runtime/panel.test.mjs | 193 +++++++++++++++++++++
+ .../runtime/sponsored-router.test.mjs              | 124 -------------
+ 27 files changed, 664 insertions(+), 210 deletions(-)
+=== eb1555a 2026-11-20 Let a site pay for its default router: llm_router.sponsored
+
+ .../references/bundle_and_hosting.md               |   2 +-
+ skills/agentify-website/runtime/engine.js          |  26 +++--
+ skills/agentify-website/runtime/in-use-line.js     |   4 +
+ .../agentify-website/runtime/langchain-runner.mjs  |   2 +-
+ skills/agentify-website/runtime/llm.js             |  16 ++-
+ skills/agentify-website/runtime/ui.js              |   5 +-
+ .../runtime/sponsored-router.test.mjs              | 124 +++++++++++++++++++++
+ 7 files changed, 163 insertions(+), 16 deletions(-)
+=== f3b6d82 2026-11-19 Offer Connect with Otari on this computer's own address too
+
+ examples/guesthouse_agentified/runtime/README.md   |  6 ++--
+ .../guesthouse_agentified/runtime/otari-connect.js |  6 ++--
+ examples/guesthouse_agentified/runtime/ui.js       |  3 +-
+ examples/harbor_tours_agentified/runtime/README.md |  6 ++--
+ .../runtime/otari-connect.js                       |  6 ++--
+ examples/harbor_tours_agentified/runtime/ui.js     |  3 +-
+ .../runtime/README.md                              |  6 ++--
+ .../runtime/otari-connect.js                       |  6 ++--
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  3 +-
+ .../pizza_restaurant_agentified/runtime/README.md  |  6 ++--
+ .../runtime/otari-connect.js                       |  6 ++--
+ examples/pizza_restaurant_agentified/runtime/ui.js |  3 +-
+ .../references/bundle_and_hosting.md               |  3 +-
+ skills/agentify-website/runtime/README.md          |  6 ++--
+ skills/agentify-website/runtime/otari-connect.js   |  6 ++--
+ skills/agentify-website/runtime/ui.js              |  3 +-
+ .../runtime/otari-connect.test.mjs                 | 33 +++++++++++++++++-----
+ 17 files changed, 62 insertions(+), 49 deletions(-)
+=== 0d921cd 2026-11-19 Add a Connect with Otari sign-in to the AI model settings
+
+ examples/guesthouse_agentified/runtime/README.md   |  11 +-
+ examples/guesthouse_agentified/runtime/index.js    |   8 +-
+ .../guesthouse_agentified/runtime/otari-connect.js | 432 +++++++++++++++++++++
+ examples/guesthouse_agentified/runtime/ui.js       |  54 ++-
+ examples/harbor_tours_agentified/runtime/README.md |  11 +-
+ examples/harbor_tours_agentified/runtime/index.js  |   8 +-
+ .../runtime/otari-connect.js                       | 432 +++++++++++++++++++++
+ examples/harbor_tours_agentified/runtime/ui.js     |  54 ++-
+ .../runtime/README.md                              |  11 +-
+ .../marrow_point_pizza_agentified/runtime/index.js |   8 +-
+ .../runtime/otari-connect.js                       | 432 +++++++++++++++++++++
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  54 ++-
+ .../pizza_restaurant_agentified/runtime/README.md  |  11 +-
+ .../pizza_restaurant_agentified/runtime/index.js   |   8 +-
+ .../runtime/otari-connect.js                       | 432 +++++++++++++++++++++
+ examples/pizza_restaurant_agentified/runtime/ui.js |  54 ++-
+ .../references/bundle_and_hosting.md               |   3 +-
+ skills/agentify-website/runtime/README.md          |  11 +-
+ skills/agentify-website/runtime/index.js           |   8 +-
+ skills/agentify-website/runtime/otari-connect.js   | 432 +++++++++++++++++++++
+ skills/agentify-website/runtime/ui.js              |  54 ++-
+ .../agentify-website/runtime/fake_browser.mjs      |  11 +-
+ .../skills/agentify-website/runtime/mock_otari.mjs | 147 +++++++
+ .../runtime/otari-connect.test.mjs                 | 296 ++++++++++++++
+ 24 files changed, 2883 insertions(+), 99 deletions(-)
+=== 1f7f44b 2026-11-19 Say writes, not bookings, in the skill, and add bridge templates
+
+ skills/agentify-website/SKILL.md                   |  19 +-
+ .../references/bundle_and_hosting.md               |   4 +-
+ skills/agentify-website/references/linking.md      |  66 ++--
+ .../templates/bridge/bridge-actions.js             | 114 ++++++
+ .../templates/bridge/write-window.js               | 421 +++++++++++++++++++++
+ 5 files changed, 586 insertions(+), 38 deletions(-)
+=== e550376 2026-11-18 List the page's actions under website actions connected
+
+ examples/guesthouse_agentified/runtime/README.md         |  5 +++--
+ examples/guesthouse_agentified/runtime/index.js          | 16 ++++++++++++++--
+ examples/harbor_tours_agentified/runtime/README.md       |  5 +++--
+ examples/harbor_tours_agentified/runtime/index.js        | 16 ++++++++++++++--
+ examples/marrow_point_pizza_agentified/runtime/README.md |  5 +++--
+ examples/marrow_point_pizza_agentified/runtime/index.js  | 16 ++++++++++++++--
+ examples/pizza_restaurant_agentified/runtime/README.md   |  5 +++--
+ examples/pizza_restaurant_agentified/runtime/index.js    | 16 ++++++++++++++--
+ skills/agentify-website/runtime/README.md                |  5 +++--
+ skills/agentify-website/runtime/index.js                 | 16 ++++++++++++++--
+ 10 files changed, 85 insertions(+), 20 deletions(-)
+=== 103a9cd 2026-11-18 Show each partner's address in Agents working for you
+
+ examples/guesthouse_agentified/runtime/README.md   |  4 ++-
+ examples/guesthouse_agentified/runtime/ui.js       | 40 ++++++++++++++++------
+ examples/harbor_tours_agentified/runtime/README.md |  4 ++-
+ examples/harbor_tours_agentified/runtime/ui.js     | 40 ++++++++++++++++------
+ .../runtime/README.md                              |  4 ++-
+ .../marrow_point_pizza_agentified/runtime/ui.js    | 40 ++++++++++++++++------
+ .../pizza_restaurant_agentified/runtime/README.md  |  4 ++-
+ examples/pizza_restaurant_agentified/runtime/ui.js | 40 ++++++++++++++++------
+ skills/agentify-website/runtime/README.md          |  4 ++-
+ skills/agentify-website/runtime/ui.js              | 40 ++++++++++++++++------
+ 10 files changed, 160 insertions(+), 60 deletions(-)
+=== e1acacd 2026-11-18 Say where each agent gets its website tools in the build summary
+
+ skills/agentify-website/SKILL.md                  |  4 ++-
+ skills/agentify-website/scripts/build_network.mjs | 34 +++++++++++++++++++----
+ 2 files changed, 31 insertions(+), 7 deletions(-)
+=== 41e24ab 2026-11-18 Let the guesthouse book a tour and order pizza through partner windows
+
+ examples/guesthouse_agentified/README.md           |  16 +-
+ examples/guesthouse_agentified/index.html          |   4 +-
+ examples/guesthouse_agentified/runtime/README.md   |  17 +-
+ .../runtime/action-transport.js                    |  23 +-
+ examples/guesthouse_agentified/runtime/actions.js  |   7 +-
+ examples/guesthouse_agentified/runtime/runner.js   |   9 +-
+ examples/guesthouse_agentified/runtime/ui.js       |  54 +-
+ .../tests/agentified.test.mjs                      |   4 +-
+ .../tidewhistle_guesthouse.hocon                   |   8 +-
+ .../tidewhistle_guesthouse.network.json            |   6 +-
+ examples/harbor_tours_agentified/README.md         |  13 +-
+ .../harbor_tours_agentified/agent-manifest.json    |   3 +-
+ .../bridge/booking-window.js                       | 588 +++++++++++++++++++++
+ .../bridge/bridge-actions.js                       |  18 +-
+ .../marrow_point_harbor_tours.hocon                |   2 +-
+ .../marrow_point_harbor_tours.network.json         |   2 +-
+ examples/harbor_tours_agentified/runtime/README.md |  17 +-
+ .../runtime/action-transport.js                    |  23 +-
+ .../harbor_tours_agentified/runtime/actions.js     |   7 +-
+ examples/harbor_tours_agentified/runtime/runner.js |   9 +-
+ examples/harbor_tours_agentified/runtime/ui.js     |  54 +-
+ .../tests/agentified.test.mjs                      |  38 +-
+ .../tests/bridge_actions.test.mjs                  |  98 +++-
+ examples/marrow_point_pizza_agentified/README.md   |  13 +-
+ .../agent-manifest.json                            |   3 +-
+ .../bridge/bridge-actions.js                       |  16 +-
+ .../bridge/order-window.js                         | 499 +++++++++++++++++
+ .../little_oven_pizza.hocon                        |   2 +-
+ .../little_oven_pizza.network.json                 |   2 +-
+ .../runtime/README.md                              |  17 +-
+ .../runtime/action-transport.js                    |  23 +-
+ .../runtime/actions.js                             |   7 +-
+ .../runtime/runner.js                              |   9 +-
+ .../marrow_point_pizza_agentified/runtime/ui.js    |  54 +-
+ examples/marrow_point_pizza_agentified/script.js   |  31 +-
+ .../tests/agentified.test.mjs                      |  92 +++-
+ .../pizza_restaurant_agentified/runtime/README.md  |  17 +-
+ .../runtime/action-transport.js                    |  23 +-
+ .../pizza_restaurant_agentified/runtime/actions.js |   7 +-
+ .../pizza_restaurant_agentified/runtime/runner.js  |   9 +-
+ examples/pizza_restaurant_agentified/runtime/ui.js |  54 +-
+ skills/agentify-website/SKILL.md                   |   8 +-
+ skills/agentify-website/references/linking.md      |  72 ++-
+ .../agentify-website/references/network_design.md  |   4 +-
+ skills/agentify-website/runtime/README.md          |  17 +-
+ .../agentify-website/runtime/action-transport.js   |  23 +-
+ skills/agentify-website/runtime/actions.js         |   7 +-
+ skills/agentify-website/runtime/runner.js          |   9 +-
+ skills/agentify-website/runtime/ui.js              |  54 +-
+ skills/agentify-website/templates/network.hocon    |   2 +-
+ .../templates/tests/agentified.test.mjs            |  46 +-
+ tests/linking/README.md                            |  12 +-
+ tests/linking/chrome/link_call_run.mjs             |  78 ++-
+ tests/linking/chrome/mock_router.mjs               |  17 +
+ tests/linking/chrome/page_scripts.mjs              |  72 ++-
+ tests/linking/chrome/run_linking_check.mjs         | 187 ++++++-
+ .../caller_site/marrow_point_visitor_desk.hocon    |   2 +-
+ .../marrow_point_visitor_desk.network.json         |   2 +-
+ .../partner_site/marrow_point_harbor_tours.hocon   |   2 +-
+ .../marrow_point_harbor_tours.network.json         |   2 +-
+ tests/linking/linking.test.mjs                     |   6 +-
+ .../agentify-website/runtime/runner.test.mjs       |  94 +++-
+ .../fixtures/linked_site/seaside_desk.hocon        |   2 +-
+ 63 files changed, 2351 insertions(+), 265 deletions(-)
+=== b96c308 2026-11-18 Let partner sites answer with their own shared reads
+
+ examples/guesthouse_agentified/README.md           |  30 ++-
+ .../bridge/action-bridge.html                      |   6 +-
+ .../bridge/agent-manifest.json                     |   3 +-
+ .../guesthouse_agentified/bridge/bridge-actions.js | 288 +++++++++++++++++++++
+ examples/guesthouse_agentified/js/booking-page.js  |  37 ++-
+ examples/guesthouse_agentified/runtime/README.md   |   7 +-
+ examples/guesthouse_agentified/runtime/runner.js   |  51 ++--
+ .../tests/agentified.test.mjs                      | 155 ++++++++++-
+ .../guesthouse_agentified/tests/stub_parser.mjs    |  41 +++
+ .../tidewhistle_guesthouse.hocon                   |  11 +-
+ .../tidewhistle_guesthouse.network.json            |   7 +-
+ examples/harbor_tours_agentified/README.md         |  28 +-
+ .../bridge/action-bridge.html                      |   6 +-
+ .../bridge/agent-manifest.json                     |   3 +-
+ .../bridge/bridge-actions.js                       | 195 ++++++++++++++
+ examples/harbor_tours_agentified/js/tours-page.js  |  35 ++-
+ .../marrow_point_harbor_tours.hocon                |  11 +-
+ .../marrow_point_harbor_tours.network.json         |   7 +-
+ examples/harbor_tours_agentified/runtime/README.md |   7 +-
+ examples/harbor_tours_agentified/runtime/runner.js |  51 ++--
+ .../tests/agentified.test.mjs                      |  16 +-
+ .../tests/bridge_actions.test.mjs                  | 184 +++++++++++++
+ .../harbor_tours_agentified/tests/stub_parser.mjs  |  41 +++
+ examples/marrow_point_pizza_agentified/README.md   |  26 +-
+ .../bridge/action-bridge.html                      |   6 +-
+ .../bridge/agent-manifest.json                     |   3 +-
+ .../bridge/bridge-actions.js                       | 101 ++++++++
+ .../little_oven_pizza.hocon                        |  11 +-
+ .../little_oven_pizza.network.json                 |   7 +-
+ .../runtime/README.md                              |   7 +-
+ .../runtime/runner.js                              |  51 ++--
+ examples/marrow_point_pizza_agentified/script.js   |  21 +-
+ .../tests/agentified.test.mjs                      | 130 +++++++++-
+ .../tests/stub_parser.mjs                          |  41 +++
+ .../pizza_restaurant_agentified/runtime/README.md  |   7 +-
+ .../pizza_restaurant_agentified/runtime/runner.js  |  51 ++--
+ skills/agentify-website/SKILL.md                   |   7 +-
+ skills/agentify-website/references/linking.md      | 130 ++++++----
+ .../agentify-website/references/network_design.md  |   7 +-
+ skills/agentify-website/runtime/README.md          |   7 +-
+ skills/agentify-website/runtime/runner.js          |  51 ++--
+ skills/agentify-website/scripts/build_network.mjs  |  78 +++---
+ skills/agentify-website/scripts/check_partner.mjs  |  46 +++-
+ .../templates/bridge/action-bridge.html            |   6 +-
+ skills/agentify-website/templates/network.hocon    |  11 +-
+ .../templates/tests/agentified.test.mjs            |  16 +-
+ tests/linking/README.md                            |  20 +-
+ tests/linking/chrome/mock_router.mjs               |  92 ++++++-
+ tests/linking/chrome/run_linking_check.mjs         | 180 ++++++++++++-
+ tests/linking/example_web.mjs                      | 154 +++++++++--
+ .../fixtures/caller_site/bridge/action-bridge.html |   6 +-
+ .../caller_site/marrow_point_visitor_desk.hocon    |  11 +-
+ .../marrow_point_visitor_desk.network.json         |   7 +-
+ .../partner_site/bridge/action-bridge.html         |   6 +-
+ .../partner_site/marrow_point_harbor_tours.hocon   |  11 +-
+ .../marrow_point_harbor_tours.network.json         |   7 +-
+ tests/linking/linking.test.mjs                     | 171 +++++++++++-
+ .../agentify-website/runtime/runner.test.mjs       | 272 +++++++++++++++++++
+ .../scripts/build_network.test.mjs                 |  51 +++-
+ .../scripts/check_partner.test.mjs                 |  17 +-
+ .../fixtures/linked_site/seaside_desk.hocon        |   7 +-
+ 61 files changed, 2609 insertions(+), 444 deletions(-)
+=== 15f6649 2026-11-18 Copy the updated runtime into the Marrow Point pizza site
+
+ .../runtime/README.md                              |  22 +-
+ .../runtime/in-use-line.js                         | 100 +++++
+ .../marrow_point_pizza_agentified/runtime/index.js |  11 +-
+ .../runtime/openrouter-connect.js                  | 441 +++++++++++++++++++++
+ .../marrow_point_pizza_agentified/runtime/ui.js    | 111 +++++-
+ 5 files changed, 674 insertions(+), 11 deletions(-)
+=== b54ae18 2026-11-18 Merge main into worktree-three-sites
+=== c96369e 2026-11-18 Merge main into worktree-tool-guidance
+=== 5aa6617 2026-11-18 Restyle the example sites and drop the chat box
+
+ examples/guesthouse/README.md                      |   6 +-
+ examples/guesthouse/fonts/Fredoka-OFL.txt          |  93 +++
+ examples/guesthouse/fonts/Nunito-OFL.txt           |  93 +++
+ examples/guesthouse/fonts/fredoka.woff2            | Bin 0 -> 29704 bytes
+ examples/guesthouse/fonts/nunito.woff2             | Bin 0 -> 39152 bytes
+ examples/guesthouse/img/room-garden.svg            |  21 +
+ examples/guesthouse/img/room-harbor-view.svg       |  15 +
+ examples/guesthouse/img/room-lantern.svg           |  19 +
+ examples/guesthouse/img/room-net-loft.svg          |  16 +
+ examples/guesthouse/styles.css                     | 400 +++++++--
+ examples/guesthouse_agentified/README.md           |  12 +-
+ examples/guesthouse_agentified/chat-follow.js      |  91 ++
+ .../guesthouse_agentified/fonts/Fredoka-OFL.txt    |  93 +++
+ .../guesthouse_agentified/fonts/Nunito-OFL.txt     |  93 +++
+ examples/guesthouse_agentified/fonts/fredoka.woff2 | Bin 0 -> 29704 bytes
+ examples/guesthouse_agentified/fonts/nunito.woff2  | Bin 0 -> 39152 bytes
+ examples/guesthouse_agentified/img/room-garden.svg |  21 +
+ .../guesthouse_agentified/img/room-harbor-view.svg |  15 +
+ .../guesthouse_agentified/img/room-lantern.svg     |  19 +
+ .../guesthouse_agentified/img/room-net-loft.svg    |  16 +
+ examples/guesthouse_agentified/index.html          |   9 +-
+ examples/guesthouse_agentified/site.js             |   3 +
+ examples/guesthouse_agentified/styles.css          | 903 +++++++++++++++++---
+ examples/harbor_tours/README.md                    |   6 +-
+ examples/harbor_tours/fonts/Fredoka-OFL.txt        |  93 +++
+ examples/harbor_tours/fonts/Nunito-OFL.txt         |  93 +++
+ examples/harbor_tours/fonts/fredoka.woff2          | Bin 0 -> 29704 bytes
+ examples/harbor_tours/fonts/nunito.woff2           | Bin 0 -> 39152 bytes
+ examples/harbor_tours/img/tour-lighthouse.svg      |  16 +
+ examples/harbor_tours/img/tour-sea-wall.svg        |  18 +
+ examples/harbor_tours/img/tour-seal-rocks.svg      |  16 +
+ examples/harbor_tours/img/tour-twilight-sail.svg   |  20 +
+ examples/harbor_tours/styles.css                   | 410 +++++++--
+ examples/harbor_tours_agentified/README.md         |  10 +-
+ examples/harbor_tours_agentified/chat-follow.js    |  91 ++
+ .../harbor_tours_agentified/fonts/Fredoka-OFL.txt  |  93 +++
+ .../harbor_tours_agentified/fonts/Nunito-OFL.txt   |  93 +++
+ .../harbor_tours_agentified/fonts/fredoka.woff2    | Bin 0 -> 29704 bytes
+ .../harbor_tours_agentified/fonts/nunito.woff2     | Bin 0 -> 39152 bytes
+ .../img/tour-lighthouse.svg                        |  16 +
+ .../harbor_tours_agentified/img/tour-sea-wall.svg  |  18 +
+ .../img/tour-seal-rocks.svg                        |  16 +
+ .../img/tour-twilight-sail.svg                     |  20 +
+ examples/harbor_tours_agentified/index.html        |   9 +-
+ examples/harbor_tours_agentified/site.js           |   3 +
+ examples/harbor_tours_agentified/styles.css        | 916 ++++++++++++++++++---
+ examples/pizza_restaurant/README.md                |   5 +-
+ examples/pizza_restaurant/favicon.svg              |   8 +
+ examples/pizza_restaurant/fonts/Fredoka-OFL.txt    |  93 +++
+ examples/pizza_restaurant/fonts/Nunito-OFL.txt     |  93 +++
+ examples/pizza_restaurant/fonts/fredoka.woff2      | Bin 0 -> 29704 bytes
+ examples/pizza_restaurant/fonts/nunito.woff2       | Bin 0 -> 39152 bytes
+ .../pizza_restaurant/img/pizza-garden-veggie.svg   |  15 +
+ examples/pizza_restaurant/img/pizza-margherita.svg |  15 +
+ examples/pizza_restaurant/img/pizza-pepperoni.svg  |  14 +
+ .../pizza_restaurant/img/pizza-roasted-veg.svg     |  18 +
+ examples/pizza_restaurant/index.html               |   1 +
+ examples/pizza_restaurant/styles.css               | 319 ++++++-
+ examples/pizza_restaurant_agentified/README.md     |   6 +
+ .../pizza_restaurant_agentified/chat-follow.js     |  91 ++
+ examples/pizza_restaurant_agentified/favicon.svg   |   8 +
+ .../fonts/Fredoka-OFL.txt                          |  93 +++
+ .../fonts/Nunito-OFL.txt                           |  93 +++
+ .../fonts/fredoka.woff2                            | Bin 0 -> 29704 bytes
+ .../pizza_restaurant_agentified/fonts/nunito.woff2 | Bin 0 -> 39152 bytes
+ .../img/pizza-garden-veggie.svg                    |  15 +
+ .../img/pizza-margherita.svg                       |  15 +
+ .../img/pizza-pepperoni.svg                        |  14 +
+ .../img/pizza-roasted-veg.svg                      |  18 +
+ examples/pizza_restaurant_agentified/index.html    |   9 +-
+ examples/pizza_restaurant_agentified/site.js       |   3 +
+ examples/pizza_restaurant_agentified/styles.css    | 832 +++++++++++++++++--
+ 72 files changed, 5203 insertions(+), 470 deletions(-)
+=== 997c4fb 2026-11-17 Put Connect with OpenRouter next to Save and start
+
+ examples/guesthouse_agentified/runtime/ui.js       | 16 +++++++++-------
+ examples/harbor_tours_agentified/runtime/ui.js     | 16 +++++++++-------
+ examples/pizza_restaurant_agentified/runtime/ui.js | 16 +++++++++-------
+ skills/agentify-website/runtime/ui.js              | 16 +++++++++-------
+ 4 files changed, 36 insertions(+), 28 deletions(-)
+=== 192e0a8 2026-11-17 Merge main into worktree-openrouter-connect
+=== 7ee54a3 2026-11-17 Send Otari EU keys to the EU gateway
+
+ examples/guesthouse_agentified/runtime/README.md   |  4 ++-
+ examples/guesthouse_agentified/runtime/ui.js       | 32 +++++++++++++++++++--
+ examples/harbor_tours_agentified/runtime/README.md |  4 ++-
+ examples/harbor_tours_agentified/runtime/ui.js     | 32 +++++++++++++++++++--
+ .../pizza_restaurant_agentified/runtime/README.md  |  4 ++-
+ examples/pizza_restaurant_agentified/runtime/ui.js | 32 +++++++++++++++++++--
+ skills/agentify-website/runtime/README.md          |  4 ++-
+ skills/agentify-website/runtime/ui.js              | 32 +++++++++++++++++++--
+ tests/skills/agentify-website/runtime/ui.test.mjs  | 33 ++++++++++++++++++++--
+ 9 files changed, 159 insertions(+), 18 deletions(-)
+=== f682f7e 2026-11-14 Link the guesthouse, tour and pizza sites to each other
+
+ examples/guesthouse/index.html                     |    3 +
+ examples/guesthouse_agentified/README.md           |   59 +-
+ examples/guesthouse_agentified/agent-manifest.json |    3 +-
+ examples/guesthouse_agentified/index.html          |    3 +
+ examples/guesthouse_agentified/js/booking-page.js  |    1 +
+ .../tests/agentified.test.mjs                      |    4 +-
+ .../tidewhistle_guesthouse.hocon                   |    9 +-
+ .../tidewhistle_guesthouse.network.json            |   10 +-
+ examples/harbor_tours/index.html                   |    8 +
+ examples/harbor_tours_agentified/README.md         |   39 +-
+ .../harbor_tours_agentified/agent-manifest.json    |    3 +-
+ examples/harbor_tours_agentified/index.html        |    8 +
+ examples/harbor_tours_agentified/js/tours-page.js  |    1 +
+ .../marrow_point_harbor_tours.hocon                |   19 +-
+ .../marrow_point_harbor_tours.network.json         |   10 +-
+ .../tests/agentified.test.mjs                      |    2 +-
+ .../tests/basket_actions.test.mjs                  |    2 +-
+ examples/marrow_point_pizza/README.md              |   48 +
+ examples/marrow_point_pizza/index.html             |   76 +
+ examples/marrow_point_pizza/script.js              |  143 ++
+ examples/marrow_point_pizza/styles.css             |   57 +
+ .../.well-known/nsdeploy-agent.json                |    7 +
+ .../.well-known/nsdeploy.json                      |   18 +
+ examples/marrow_point_pizza_agentified/README.md   |  163 ++
+ .../agent-manifest.json                            |   83 +
+ .../marrow_point_pizza_agentified/agent-mcp.json   |    7 +
+ .../bridge/action-bridge.html                      |   16 +
+ .../bridge/agent-manifest.json                     |   10 +
+ examples/marrow_point_pizza_agentified/index.html  |   91 +
+ examples/marrow_point_pizza_agentified/links.json  |    6 +
+ .../little_oven_pizza.hocon                        |  132 ++
+ .../little_oven_pizza.network.json                 |   58 +
+ .../runtime/LICENSE.txt                            |  176 ++
+ .../runtime/README.md                              |   69 +
+ .../runtime/action-bridge.js                       |    2 +
+ .../runtime/action-transport.js                    |  226 +++
+ .../runtime/actions.js                             |  155 ++
+ .../marrow_point_pizza_agentified/runtime/byok.js  |  243 +++
+ .../runtime/cruse-render.js                        |  206 +++
+ .../marrow_point_pizza_agentified/runtime/cruse.js |  166 ++
+ .../runtime/discovered-actions.js                  |  130 ++
+ .../runtime/engine.js                              |  623 +++++++
+ .../runtime/execution-stream.js                    |  205 +++
+ .../runtime/form-actions.js                        |  242 +++
+ .../runtime/generated/agent-runner.bundle.js       |  344 ++++
+ .../runtime/generated/graph.gen.mjs                |   83 +
+ .../runtime/generated/sly_data.gen.mjs             |   42 +
+ .../runtime/generated/validation.gen.mjs           |   70 +
+ .../marrow_point_pizza_agentified/runtime/hocon.js |  262 +++
+ .../marrow_point_pizza_agentified/runtime/index.js |   99 +
+ .../runtime/kernel.js                              |  237 +++
+ .../runtime/langchain-runner.mjs                   |  148 ++
+ .../marrow_point_pizza_agentified/runtime/llm.js   |  247 +++
+ .../marrow_point_pizza_agentified/runtime/mcp.js   |  185 ++
+ .../marrow_point_pizza_agentified/runtime/model.js |   44 +
+ .../runtime/provider-error.js                      |   92 +
+ .../runtime/remote.js                              |   60 +
+ .../runtime/runner.js                              |  628 +++++++
+ .../runtime/sandbox-worker.js                      |  125 ++
+ .../runtime/sandbox.js                             |  126 ++
+ .../marrow_point_pizza_agentified/runtime/trace.js |   68 +
+ .../runtime/turn-control.js                        |  128 ++
+ .../runtime/turn-status.js                         |   68 +
+ .../marrow_point_pizza_agentified/runtime/ui.js    | 1661 +++++++++++++++++
+ .../runtime/web-crypto.js                          |   69 +
+ examples/marrow_point_pizza_agentified/script.js   |  725 ++++++++
+ .../marrow_point_pizza_agentified/site-actions.js  |  214 +++
+ examples/marrow_point_pizza_agentified/site.js     |  307 ++++
+ examples/marrow_point_pizza_agentified/styles.css  |  153 ++
+ .../tests/agentified.test.mjs                      | 1915 ++++++++++++++++++++
+ .../tests/scripted_model.mjs                       |   85 +
+ .../tests/stub_dialog.mjs                          |   69 +
+ .../tests/stub_document.mjs                        |  208 +++
+ .../tests/stub_element.mjs                         |  302 +++
+ skills/agentify-website/SKILL.md                   |    4 +-
+ skills/agentify-website/references/linking.md      |   11 +
+ skills/agentify-website/scripts/build_network.mjs  |    2 +-
+ skills/agentify-website/scripts/check_partner.mjs  |    2 +-
+ tests/linking/README.md                            |   49 +-
+ tests/linking/chrome/chrome_launcher.mjs           |    3 +-
+ tests/linking/chrome/mock_router.mjs               |   32 +-
+ tests/linking/chrome/run_linking_check.mjs         |   82 +-
+ tests/linking/linking.test.mjs                     |  159 +-
+ .../scripts/build_network.test.mjs                 |    2 +-
+ .../scripts/check_partner.test.mjs                 |    4 +-
+ 85 files changed, 12510 insertions(+), 146 deletions(-)
+=== 7b596bd 2026-11-17 Update the guesthouse's call size in the network guide
+
+ skills/agentify-website/references/network_design.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== a65aa2f 2026-11-13 Move each tool's rules into its action description
+
+ examples/guesthouse_agentified/site-actions.js     | 10 ++--
+ .../tests/agentified.test.mjs                      | 44 ++++++---------
+ .../tidewhistle_guesthouse.hocon                   |  6 ---
+ .../tidewhistle_guesthouse.network.json            |  2 +-
+ .../marrow_point_harbor_tours.hocon                |  6 ---
+ .../marrow_point_harbor_tours.network.json         |  2 +-
+ examples/harbor_tours_agentified/site-actions.js   | 10 ++--
+ .../tests/agentified.test.mjs                      | 49 +++++++----------
+ skills/agentify-website/references/linking.md      |  6 +--
+ .../agentify-website/references/network_design.md  | 62 ++++++++++++++--------
+ skills/agentify-website/references/site_actions.md |  2 +-
+ skills/agentify-website/scripts/build_network.mjs  |  9 ++--
+ .../agentify-website/templates/content-actions.js  |  4 +-
+ skills/agentify-website/templates/network.hocon    |  7 +--
+ skills/agentify-website/templates/site-actions.js  |  8 +--
+ .../templates/tests/agentified.test.mjs            | 44 ++++++---------
+ .../scripts/build_network.test.mjs                 | 21 ++++++++
+ 17 files changed, 139 insertions(+), 153 deletions(-)
+=== 44e756b 2026-11-16 Add a Connect with OpenRouter sign-in to the AI model settings
+
+ examples/guesthouse_agentified/runtime/README.md   |  18 +-
+ .../guesthouse_agentified/runtime/in-use-line.js   | 100 +++++
+ examples/guesthouse_agentified/runtime/index.js    |  11 +-
+ .../runtime/openrouter-connect.js                  | 441 +++++++++++++++++++++
+ examples/guesthouse_agentified/runtime/ui.js       |  77 +++-
+ examples/harbor_tours_agentified/runtime/README.md |  18 +-
+ .../harbor_tours_agentified/runtime/in-use-line.js | 100 +++++
+ examples/harbor_tours_agentified/runtime/index.js  |  11 +-
+ .../runtime/openrouter-connect.js                  | 441 +++++++++++++++++++++
+ examples/harbor_tours_agentified/runtime/ui.js     |  77 +++-
+ .../pizza_restaurant_agentified/runtime/README.md  |  18 +-
+ .../runtime/in-use-line.js                         | 100 +++++
+ .../pizza_restaurant_agentified/runtime/index.js   |  11 +-
+ .../runtime/openrouter-connect.js                  | 441 +++++++++++++++++++++
+ examples/pizza_restaurant_agentified/runtime/ui.js |  77 +++-
+ .../references/bundle_and_hosting.md               |   3 +-
+ skills/agentify-website/runtime/README.md          |  18 +-
+ skills/agentify-website/runtime/in-use-line.js     | 100 +++++
+ skills/agentify-website/runtime/index.js           |  11 +-
+ .../agentify-website/runtime/openrouter-connect.js | 441 +++++++++++++++++++++
+ skills/agentify-website/runtime/ui.js              |  77 +++-
+ .../agentify-website/runtime/fake_browser.mjs      | 190 +++++++++
+ .../agentify-website/runtime/fake_storage.mjs      |  51 +++
+ .../agentify-website/runtime/in-use-line.test.mjs  | 114 ++++++
+ .../agentify-website/runtime/mock_openrouter.mjs   | 176 ++++++++
+ .../runtime/openrouter-connect.test.mjs            | 325 +++++++++++++++
+ tests/skills/agentify-website/runtime/ui.test.mjs  |  12 +
+ 27 files changed, 3430 insertions(+), 29 deletions(-)
+=== 63a1b15 2026-11-16 Fix Gemini tool calls in the browser runtime
+
+ examples/guesthouse_agentified/runtime/README.md   |   7 +-
+ examples/guesthouse_agentified/runtime/llm.js      |  24 +-
+ examples/guesthouse_agentified/runtime/ui.js       |   2 +-
+ examples/harbor_tours_agentified/runtime/README.md |   7 +-
+ examples/harbor_tours_agentified/runtime/llm.js    |  24 +-
+ examples/harbor_tours_agentified/runtime/ui.js     |   2 +-
+ .../pizza_restaurant_agentified/runtime/README.md  |   7 +-
+ .../pizza_restaurant_agentified/runtime/llm.js     |  24 +-
+ examples/pizza_restaurant_agentified/runtime/ui.js |   2 +-
+ skills/agentify-website/runtime/README.md          |   7 +-
+ skills/agentify-website/runtime/llm.js             |  24 +-
+ skills/agentify-website/runtime/ui.js              |   2 +-
+ tests/skills/agentify-website/runtime/llm.test.mjs | 337 +++++++++++++++++++++
+ tests/skills/agentify-website/runtime/ui.test.mjs  |  12 +
+ 14 files changed, 469 insertions(+), 12 deletions(-)
+=== 63a956c 2026-11-13 Merge pull request #26 from cognizant-ai-labs/worktree-model-switch-main
+=== d955a64 2026-11-13 Switch the default model to alibaba/qwen3.8-flash
+
+ examples/guesthouse_agentified/README.md                                | 2 +-
+ examples/guesthouse_agentified/tidewhistle_guesthouse.hocon             | 2 +-
+ examples/guesthouse_agentified/tidewhistle_guesthouse.network.json      | 2 +-
+ examples/harbor_tours_agentified/README.md                              | 2 +-
+ examples/harbor_tours_agentified/marrow_point_harbor_tours.hocon        | 2 +-
+ examples/harbor_tours_agentified/marrow_point_harbor_tours.network.json | 2 +-
+ examples/pizza_restaurant_agentified/README.md                          | 2 +-
+ .../pizza_restaurant_website_assistant.network.json                     | 2 +-
+ examples/pizza_restaurant_website_assistant.hocon                       | 2 +-
+ .../pizza_restaurant_website_assistant.network.json                     | 2 +-
+ skills/agentify-website/templates/network.hocon                         | 2 +-
+ 11 files changed, 11 insertions(+), 11 deletions(-)
+=== 0fadd44 2026-11-13 Add hosted Otari to the AI model settings panel
+
+ examples/guesthouse_agentified/runtime/README.md   |  4 +-
+ examples/guesthouse_agentified/runtime/ui.js       | 11 ++++
+ examples/harbor_tours_agentified/runtime/README.md |  4 +-
+ examples/harbor_tours_agentified/runtime/ui.js     | 11 ++++
+ .../pizza_restaurant_agentified/runtime/README.md  |  4 +-
+ examples/pizza_restaurant_agentified/runtime/ui.js | 11 ++++
+ skills/agentify-website/runtime/README.md          |  4 +-
+ skills/agentify-website/runtime/ui.js              | 11 ++++
+ tests/skills/agentify-website/runtime/ui.test.mjs  | 76 ++++++++++++++++++++++
+ 9 files changed, 132 insertions(+), 4 deletions(-)
+=== 4679721 2026-11-12 Update the agentified pizza example to nsdeploy 53a787c's runtime
+
+ examples/pizza_restaurant_agentified/README.md     |  24 +-
+ .../runtime/LICENSE.txt                            | 176 ++++++++++++++
+ .../pizza_restaurant_agentified/runtime/README.md  |  67 ++++++
+ .../runtime/action-transport.js                    |   8 +-
+ .../pizza_restaurant_agentified/runtime/cruse.js   |   1 +
+ .../pizza_restaurant_agentified/runtime/engine.js  |  30 ++-
+ .../runtime/generated/agent-runner.bundle.js       | 264 ++++++++++----------
+ .../pizza_restaurant_agentified/runtime/index.js   |  14 +-
+ .../pizza_restaurant_agentified/runtime/kernel.js  |  12 +
+ .../runtime/langchain-runner.mjs                   |   8 +-
+ .../pizza_restaurant_agentified/runtime/llm.js     |  12 +-
+ .../pizza_restaurant_agentified/runtime/model.js   |  33 +++
+ .../runtime/provider-error.js                      |  92 +++++++
+ .../pizza_restaurant_agentified/runtime/runner.js  |  24 +-
+ examples/pizza_restaurant_agentified/runtime/ui.js | 266 ++++++++++++++++++---
+ 15 files changed, 840 insertions(+), 191 deletions(-)
+=== ccb98da 2026-11-12 Update the skill's runtime to nsdeploy 53a787c
+
+ examples/guesthouse_agentified/README.md           |   7 +-
+ examples/guesthouse_agentified/runtime/README.md   |   5 +-
+ examples/guesthouse_agentified/runtime/engine.js   |   6 +-
+ .../runtime/generated/agent-runner.bundle.js       | 264 ++++++++++----------
+ examples/guesthouse_agentified/runtime/index.js    |   5 +-
+ examples/guesthouse_agentified/runtime/kernel.js   |  12 +
+ .../runtime/langchain-runner.mjs                   |   8 +-
+ examples/guesthouse_agentified/runtime/llm.js      |  13 +-
+ examples/guesthouse_agentified/runtime/model.js    |  33 +++
+ .../runtime/provider-error.js                      |  92 +++++++
+ examples/guesthouse_agentified/runtime/runner.js   |  13 +-
+ examples/guesthouse_agentified/runtime/ui.js       | 265 ++++++++++++++++++---
+ examples/guesthouse_agentified/site.js             |   2 +-
+ examples/guesthouse_agentified/styles.css          |   2 -
+ examples/harbor_tours_agentified/README.md         |  19 +-
+ examples/harbor_tours_agentified/runtime/README.md |   5 +-
+ examples/harbor_tours_agentified/runtime/engine.js |   6 +-
+ .../runtime/generated/agent-runner.bundle.js       | 264 ++++++++++----------
+ examples/harbor_tours_agentified/runtime/index.js  |   5 +-
+ examples/harbor_tours_agentified/runtime/kernel.js |  12 +
+ .../runtime/langchain-runner.mjs                   |   8 +-
+ examples/harbor_tours_agentified/runtime/llm.js    |  13 +-
+ examples/harbor_tours_agentified/runtime/model.js  |  33 +++
+ .../runtime/provider-error.js                      |  92 +++++++
+ examples/harbor_tours_agentified/runtime/runner.js |  13 +-
+ examples/harbor_tours_agentified/runtime/ui.js     | 265 ++++++++++++++++++---
+ examples/harbor_tours_agentified/site.js           |   2 +-
+ examples/harbor_tours_agentified/styles.css        |   2 -
+ skills/agentify-website/SKILL.md                   |   2 +-
+ .../references/bundle_and_hosting.md               |  16 +-
+ skills/agentify-website/runtime/README.md          |   5 +-
+ skills/agentify-website/runtime/engine.js          |   6 +-
+ .../runtime/generated/agent-runner.bundle.js       | 264 ++++++++++----------
+ skills/agentify-website/runtime/index.js           |   5 +-
+ skills/agentify-website/runtime/kernel.js          |  12 +
+ .../agentify-website/runtime/langchain-runner.mjs  |   8 +-
+ skills/agentify-website/runtime/llm.js             |  13 +-
+ skills/agentify-website/runtime/model.js           |  33 +++
+ skills/agentify-website/runtime/provider-error.js  |  92 +++++++
+ skills/agentify-website/runtime/runner.js          |  13 +-
+ skills/agentify-website/runtime/ui.js              | 265 ++++++++++++++++++---
+ skills/agentify-website/templates/assistant.css    |   2 -
+ skills/agentify-website/templates/site.js          |   2 +-
+ tests/linking/chrome/page_scripts.mjs              |   4 +-
+ tests/linking/fixtures/caller_site/site.js         |   2 +-
+ tests/linking/fixtures/partner_site/site.js        |   2 +-
+ 46 files changed, 1651 insertions(+), 561 deletions(-)
+=== 45349a0 2026-11-12 Use hosted Otari in the tours example and add a linking how-to
+
+ examples/harbor_tours_agentified/README.md                        | 8 +++++---
+ examples/harbor_tours_agentified/agent-manifest.json              | 4 ++--
+ examples/harbor_tours_agentified/marrow_point_harbor_tours.hocon  | 3 ++-
+ .../marrow_point_harbor_tours.network.json                        | 2 +-
+ tests/linking/README.md                                           | 4 ++--
+ 5 files changed, 12 insertions(+), 9 deletions(-)
+=== 1264c27 2026-11-12 Merge main into the linking branch
+=== 1fc5267 2026-11-12 Let agentified sites call each other's agent networks
+
+ examples/guesthouse_agentified/README.md           |   62 +-
+ examples/guesthouse_agentified/agent-manifest.json |    7 +-
+ .../bridge/action-bridge.html                      |   16 +
+ .../bridge/agent-manifest.json                     |   10 +
+ examples/guesthouse_agentified/runtime/README.md   |   18 +-
+ examples/guesthouse_agentified/runtime/engine.js   |   23 +-
+ examples/guesthouse_agentified/runtime/runner.js   |   10 +-
+ examples/guesthouse_agentified/site.js             |   75 +-
+ examples/guesthouse_agentified/styles.css          |   23 +-
+ .../tests/agentified.test.mjs                      |  361 ++++-
+ .../guesthouse_agentified/tests/stub_document.mjs  |   57 +-
+ .../guesthouse_agentified/tests/stub_element.mjs   |    8 +
+ .../tidewhistle_guesthouse.hocon                   |   41 +-
+ .../tidewhistle_guesthouse.network.json            |   11 +-
+ examples/harbor_tours/README.md                    |  125 ++
+ examples/harbor_tours/favicon.svg                  |    7 +
+ examples/harbor_tours/index.html                   |  141 ++
+ examples/harbor_tours/js/app.js                    |   23 +
+ examples/harbor_tours/js/calendar.js               |  129 ++
+ examples/harbor_tours/js/fare-calculator.js        |  100 ++
+ examples/harbor_tours/js/tour-data.js              |  243 ++++
+ examples/harbor_tours/js/tours-page.js             |  417 ++++++
+ examples/harbor_tours/js/trip-basket.js            |   90 ++
+ examples/harbor_tours/js/trip-book.js              |  316 +++++
+ examples/harbor_tours/js/trip-rules.js             |  172 +++
+ examples/harbor_tours/policies.html                |  141 ++
+ examples/harbor_tours/styles.css                   |   82 ++
+ .../.well-known/nsdeploy-agent.json                |    7 +
+ .../.well-known/nsdeploy.json                      |   18 +
+ examples/harbor_tours_agentified/README.md         |  265 ++++
+ .../harbor_tours_agentified/agent-manifest.json    |   86 ++
+ examples/harbor_tours_agentified/agent-mcp.json    |    7 +
+ .../bridge/action-bridge.html                      |   16 +
+ .../bridge/agent-manifest.json                     |   10 +
+ examples/harbor_tours_agentified/favicon.svg       |    7 +
+ examples/harbor_tours_agentified/index.html        |  160 +++
+ examples/harbor_tours_agentified/js/app.js         |   30 +
+ examples/harbor_tours_agentified/js/calendar.js    |  129 ++
+ .../harbor_tours_agentified/js/fare-calculator.js  |  100 ++
+ .../harbor_tours_agentified/js/good-to-know.js     |   74 +
+ examples/harbor_tours_agentified/js/tour-data.js   |  243 ++++
+ examples/harbor_tours_agentified/js/tours-page.js  | 1056 ++++++++++++++
+ examples/harbor_tours_agentified/js/trip-basket.js |   90 ++
+ examples/harbor_tours_agentified/js/trip-book.js   |  368 +++++
+ examples/harbor_tours_agentified/js/trip-rules.js  |  172 +++
+ examples/harbor_tours_agentified/links.json        |    6 +
+ .../marrow_point_harbor_tours.hocon                |  132 ++
+ .../marrow_point_harbor_tours.network.json         |   56 +
+ examples/harbor_tours_agentified/policies.html     |  142 ++
+ .../harbor_tours_agentified/runtime/LICENSE.txt    |  176 +++
+ examples/harbor_tours_agentified/runtime/README.md |   41 +
+ .../runtime/action-bridge.js                       |    2 +
+ .../runtime/action-transport.js                    |  226 +++
+ .../harbor_tours_agentified/runtime/actions.js     |  155 ++
+ examples/harbor_tours_agentified/runtime/byok.js   |  243 ++++
+ .../runtime/cruse-render.js                        |  206 +++
+ examples/harbor_tours_agentified/runtime/cruse.js  |  166 +++
+ .../runtime/discovered-actions.js                  |  130 ++
+ examples/harbor_tours_agentified/runtime/engine.js |  623 ++++++++
+ .../runtime/execution-stream.js                    |  205 +++
+ .../runtime/form-actions.js                        |  242 ++++
+ .../runtime/generated/agent-runner.bundle.js       |  332 +++++
+ .../runtime/generated/graph.gen.mjs                |   83 ++
+ .../runtime/generated/sly_data.gen.mjs             |   42 +
+ .../runtime/generated/validation.gen.mjs           |   70 +
+ examples/harbor_tours_agentified/runtime/hocon.js  |  262 ++++
+ examples/harbor_tours_agentified/runtime/index.js  |   98 ++
+ examples/harbor_tours_agentified/runtime/kernel.js |  225 +++
+ .../runtime/langchain-runner.mjs                   |  146 ++
+ examples/harbor_tours_agentified/runtime/llm.js    |  218 +++
+ examples/harbor_tours_agentified/runtime/mcp.js    |  185 +++
+ examples/harbor_tours_agentified/runtime/model.js  |   11 +
+ examples/harbor_tours_agentified/runtime/remote.js |   60 +
+ examples/harbor_tours_agentified/runtime/runner.js |  617 ++++++++
+ .../runtime/sandbox-worker.js                      |  125 ++
+ .../harbor_tours_agentified/runtime/sandbox.js     |  126 ++
+ examples/harbor_tours_agentified/runtime/trace.js  |   68 +
+ .../runtime/turn-control.js                        |  128 ++
+ .../harbor_tours_agentified/runtime/turn-status.js |   68 +
+ examples/harbor_tours_agentified/runtime/ui.js     | 1447 +++++++++++++++++++
+ .../harbor_tours_agentified/runtime/web-crypto.js  |   69 +
+ examples/harbor_tours_agentified/site-actions.js   |  391 ++++++
+ examples/harbor_tours_agentified/site.js           |  345 +++++
+ examples/harbor_tours_agentified/styles.css        |  181 +++
+ .../tests/agentified.test.mjs                      |  833 +++++++++++
+ .../tests/basket_actions.test.mjs                  |  621 ++++++++
+ .../tests/cancel_actions.test.mjs                  |  405 ++++++
+ .../tests/reservation_actions.test.mjs             |  435 ++++++
+ .../tests/scripted_model.mjs                       |   85 ++
+ .../harbor_tours_agentified/tests/site_harness.mjs |  542 +++++++
+ .../harbor_tours_agentified/tests/stub_dialog.mjs  |   69 +
+ .../tests/stub_document.mjs                        |  208 +++
+ .../harbor_tours_agentified/tests/stub_element.mjs |  302 ++++
+ .../harbor_tours_agentified/tests/stub_option.mjs  |   21 +
+ skills/agentify-website/SKILL.md                   |  131 +-
+ .../references/bundle_and_hosting.md               |   95 +-
+ skills/agentify-website/references/linking.md      |  291 ++++
+ .../agentify-website/references/network_design.md  |   65 +-
+ skills/agentify-website/references/site_actions.md |  134 +-
+ skills/agentify-website/runtime/README.md          |   18 +-
+ skills/agentify-website/runtime/engine.js          |   23 +-
+ skills/agentify-website/runtime/runner.js          |   10 +-
+ skills/agentify-website/scripts/build_network.mjs  |  432 +++++-
+ skills/agentify-website/scripts/check_partner.mjs  |  876 ++++++++++++
+ skills/agentify-website/scripts/serve_site.mjs     |  441 ++++++
+ .../agentify-website/templates/agent-manifest.json |    1 +
+ skills/agentify-website/templates/assistant.css    |   23 +-
+ .../templates/bridge/action-bridge.html            |   16 +
+ skills/agentify-website/templates/network.hocon    |   30 +-
+ skills/agentify-website/templates/site-actions.js  |    4 +-
+ skills/agentify-website/templates/site.js          |   75 +-
+ .../templates/tests/agentified.test.mjs            |  348 ++++-
+ .../templates/tests/stub_document.mjs              |   57 +-
+ .../templates/tests/stub_element.mjs               |    8 +
+ tests/linking/.gitignore                           |    2 +
+ tests/linking/README.md                            |  141 ++
+ tests/linking/chrome/cdp_client.mjs                |  222 +++
+ tests/linking/chrome/chrome_launcher.mjs           |  193 +++
+ tests/linking/chrome/link_call_run.mjs             |  582 ++++++++
+ tests/linking/chrome/mock_router.mjs               |  479 +++++++
+ tests/linking/chrome/page_scripts.mjs              |  254 ++++
+ tests/linking/chrome/run_linking_check.mjs         | 1484 ++++++++++++++++++++
+ tests/linking/example_web.mjs                      |  503 +++++++
+ .../caller_site/.well-known/nsdeploy-agent.json    |    7 +
+ .../fixtures/caller_site/.well-known/nsdeploy.json |   18 +
+ .../fixtures/caller_site/agent-manifest.json       |   75 +
+ tests/linking/fixtures/caller_site/agent-mcp.json  |    7 +
+ .../fixtures/caller_site/bridge/action-bridge.html |   16 +
+ .../caller_site/bridge/agent-manifest.json         |   10 +
+ tests/linking/fixtures/caller_site/index.html      |   38 +
+ tests/linking/fixtures/caller_site/links.json      |    6 +
+ .../caller_site/marrow_point_visitor_desk.hocon    |  120 ++
+ .../marrow_point_visitor_desk.network.json         |   52 +
+ tests/linking/fixtures/caller_site/site-actions.js |   65 +
+ tests/linking/fixtures/caller_site/site.js         |   65 +
+ .../partner_site/.well-known/nsdeploy-agent.json   |    7 +
+ .../partner_site/.well-known/nsdeploy.json         |   18 +
+ .../fixtures/partner_site/agent-manifest.json      |   75 +
+ tests/linking/fixtures/partner_site/agent-mcp.json |    7 +
+ .../partner_site/bridge/action-bridge.html         |   16 +
+ .../partner_site/bridge/agent-manifest.json        |   10 +
+ tests/linking/fixtures/partner_site/index.html     |   38 +
+ tests/linking/fixtures/partner_site/links.json     |    6 +
+ .../partner_site/marrow_point_harbor_tours.hocon   |  121 ++
+ .../marrow_point_harbor_tours.network.json         |   52 +
+ .../linking/fixtures/partner_site/site-actions.js  |   78 +
+ tests/linking/fixtures/partner_site/site.js        |   65 +
+ tests/linking/linking.test.mjs                     |  857 +++++++++++
+ .../agentify-website/runtime/engine.test.mjs       |  164 +++
+ .../skills/agentify-website/runtime/fake_sites.mjs |  308 ++++
+ .../agentify-website/scripts/bare_server.mjs       |   74 +
+ .../scripts/build_network.test.mjs                 |  812 +++++++++++
+ .../scripts/check_partner.test.mjs                 |  849 +++++++++++
+ .../fixtures/linked_site/agent-manifest.json       |   72 +
+ .../fixtures/linked_site/seaside_desk.hocon        |   76 +
+ .../agentify-website/scripts/serve_site.test.mjs   |  441 ++++++
+ 156 files changed, 28457 insertions(+), 221 deletions(-)
+=== 04f600a 2026-11-12 Default the agentified examples and the skill to hosted Otari
+
+ examples/guesthouse_agentified/README.md           |  4 +++-
+ examples/guesthouse_agentified/agent-manifest.json |  4 ++--
+ examples/guesthouse_agentified/runtime/README.md   | 27 ++++++++++++++++++----
+ examples/guesthouse_agentified/runtime/llm.js      | 14 +++++++----
+ .../tidewhistle_guesthouse.hocon                   |  3 ++-
+ .../tidewhistle_guesthouse.network.json            |  2 +-
+ examples/pizza_restaurant_agentified/README.md     | 21 +++++++++++------
+ .../agent-manifest.json                            |  4 ++--
+ ...pizza_restaurant_website_assistant.network.json | 14 +----------
+ .../pizza_restaurant_agentified/runtime/llm.js     | 13 +++++++----
+ .../references/bundle_and_hosting.md               |  6 +++--
+ skills/agentify-website/runtime/README.md          |  3 +++
+ skills/agentify-website/runtime/llm.js             | 14 +++++++----
+ .../agentify-website/templates/agent-manifest.json |  4 ++--
+ skills/agentify-website/templates/network.hocon    |  3 ++-
+ 15 files changed, 88 insertions(+), 48 deletions(-)
+=== a0ce046 2026-11-12 Rebuild the pizza static example with hosted Otari as the default
+
+ examples/pizza_restaurant_website_assistant.hocon  |  10 +-
+ .../agent-manifest.json                            |   4 +-
+ ...pizza_restaurant_website_assistant.network.json |  14 +-
+ .../runtime/engine.js                              |   6 +-
+ .../runtime/generated/agent-runner.bundle.js       | 264 ++++++++++----------
+ .../runtime/index.js                               |   5 +-
+ .../runtime/kernel.js                              |  12 +
+ .../runtime/langchain-runner.mjs                   |   8 +-
+ .../runtime/llm.js                                 |  23 +-
+ .../runtime/model.js                               |  33 +++
+ .../runtime/provider-error.js                      |  92 +++++++
+ .../runtime/runner.js                              |  13 +-
+ .../runtime/ui.js                                  | 265 ++++++++++++++++++---
+ 13 files changed, 555 insertions(+), 194 deletions(-)
+=== 5ae89a3 2026-11-12 Merge pull request #12 from cognizant-ai-labs/worktree-hosted-otari-browser
+=== e39f141 2026-11-12 Document hosted Otari working from the browser
+
+ skills/agentify-website/references/bundle_and_hosting.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== 3119a8d 2026-11-11 Fix CRUSE for pizza restaurant
+
+ examples/pizza_restaurant_agentified/README.md     |  7 +++
+ .../pizza_restaurant_agentified/runtime/cruse.js   |  4 +-
+ .../pizza_restaurant_agentified/runtime/runner.js  | 25 ++++++++++-
+ .../tests/restaurant.test.mjs                      | 52 ++++++++++++++++++----
+ 4 files changed, 77 insertions(+), 11 deletions(-)
+=== 0b3204c 2026-11-11 Remove unnecessary WebMCP references from pizza restaurant agentified
+
+ examples/pizza_restaurant_agentified/README.md                    | 4 ++--
+ .../pizza_restaurant_website_assistant.network.json               | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+=== 65a89a7 2026-11-11 Simplify pizza restaurant agent instructions
+
+ examples/pizza_restaurant_agentified/README.md        | 19 ++++++++++---------
+ .../pizza_restaurant_website_assistant.network.json   | 14 +++++++-------
+ 2 files changed, 17 insertions(+), 16 deletions(-)
+=== d4905e6 2026-11-11 Explain why the skill's runtime is an edited copy of nsdeploy's
+
+ skills/agentify-website/runtime/README.md | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+=== 7b51b13 2026-11-11 Merge main into the agentify-website branch
+=== 0a8aceb 2026-11-11 Add the guesthouse site agentified with the skill
+
+ .../.well-known/nsdeploy-agent.json                |    7 +
+ .../.well-known/nsdeploy.json                      |   18 +
+ examples/guesthouse_agentified/README.md           |  161 ++
+ examples/guesthouse_agentified/agent-manifest.json |   83 +
+ examples/guesthouse_agentified/agent-mcp.json      |    7 +
+ examples/guesthouse_agentified/favicon.svg         |    5 +
+ examples/guesthouse_agentified/index.html          |  189 ++
+ examples/guesthouse_agentified/js/app.js           |   27 +
+ examples/guesthouse_agentified/js/booking-facts.js |  290 +++
+ examples/guesthouse_agentified/js/booking-page.js  |  818 +++++++
+ examples/guesthouse_agentified/js/calendar.js      |   84 +
+ .../guesthouse_agentified/js/guesthouse-data.js    |  252 +++
+ .../guesthouse_agentified/js/house-policies.js     |   85 +
+ .../guesthouse_agentified/js/price-calculator.js   |  104 +
+ .../guesthouse_agentified/js/reservation-book.js   |  284 +++
+ examples/guesthouse_agentified/js/stay-rules.js    |  156 ++
+ examples/guesthouse_agentified/links.json          |    6 +
+ examples/guesthouse_agentified/policies.html       |  135 ++
+ examples/guesthouse_agentified/runtime/LICENSE.txt |  176 ++
+ examples/guesthouse_agentified/runtime/README.md   |   35 +
+ .../guesthouse_agentified/runtime/action-bridge.js |    2 +
+ .../runtime/action-transport.js                    |  226 ++
+ examples/guesthouse_agentified/runtime/actions.js  |  155 ++
+ examples/guesthouse_agentified/runtime/byok.js     |  243 +++
+ .../guesthouse_agentified/runtime/cruse-render.js  |  206 ++
+ examples/guesthouse_agentified/runtime/cruse.js    |  166 ++
+ .../runtime/discovered-actions.js                  |  130 ++
+ examples/guesthouse_agentified/runtime/engine.js   |  602 +++++
+ .../runtime/execution-stream.js                    |  205 ++
+ .../guesthouse_agentified/runtime/form-actions.js  |  242 +++
+ .../runtime/generated/agent-runner.bundle.js       |  332 +++
+ .../runtime/generated/graph.gen.mjs                |   83 +
+ .../runtime/generated/sly_data.gen.mjs             |   42 +
+ .../runtime/generated/validation.gen.mjs           |   70 +
+ examples/guesthouse_agentified/runtime/hocon.js    |  262 +++
+ examples/guesthouse_agentified/runtime/index.js    |   98 +
+ examples/guesthouse_agentified/runtime/kernel.js   |  225 ++
+ .../runtime/langchain-runner.mjs                   |  146 ++
+ examples/guesthouse_agentified/runtime/llm.js      |  218 ++
+ examples/guesthouse_agentified/runtime/mcp.js      |  185 ++
+ examples/guesthouse_agentified/runtime/model.js    |   11 +
+ examples/guesthouse_agentified/runtime/remote.js   |   60 +
+ examples/guesthouse_agentified/runtime/runner.js   |  613 ++++++
+ .../runtime/sandbox-worker.js                      |  125 ++
+ examples/guesthouse_agentified/runtime/sandbox.js  |  126 ++
+ examples/guesthouse_agentified/runtime/trace.js    |   68 +
+ .../guesthouse_agentified/runtime/turn-control.js  |  128 ++
+ .../guesthouse_agentified/runtime/turn-status.js   |   68 +
+ examples/guesthouse_agentified/runtime/ui.js       | 1447 +++++++++++++
+ .../guesthouse_agentified/runtime/web-crypto.js    |   69 +
+ examples/guesthouse_agentified/site-actions.js     |  437 ++++
+ examples/guesthouse_agentified/site.js             |  289 +++
+ examples/guesthouse_agentified/styles.css          |  161 ++
+ .../tests/agentified.test.mjs                      | 2291 ++++++++++++++++++++
+ .../guesthouse_agentified/tests/scripted_model.mjs |   85 +
+ .../guesthouse_agentified/tests/stub_dialog.mjs    |   69 +
+ .../guesthouse_agentified/tests/stub_document.mjs  |  159 ++
+ .../guesthouse_agentified/tests/stub_element.mjs   |  294 +++
+ .../guesthouse_agentified/tests/stub_option.mjs    |   21 +
+ .../tidewhistle_guesthouse.hocon                   |  109 +
+ .../tidewhistle_guesthouse.network.json            |   49 +
+ 61 files changed, 13439 insertions(+)
+=== 043b7eb 2026-11-11 Add a plain guesthouse booking site
+
+ examples/guesthouse/README.md              | 103 ++++++++
+ examples/guesthouse/favicon.svg            |   5 +
+ examples/guesthouse/index.html             | 171 ++++++++++++
+ examples/guesthouse/js/app.js              |  21 ++
+ examples/guesthouse/js/booking-page.js     | 408 +++++++++++++++++++++++++++++
+ examples/guesthouse/js/calendar.js         |  84 ++++++
+ examples/guesthouse/js/guesthouse-data.js  | 252 ++++++++++++++++++
+ examples/guesthouse/js/price-calculator.js | 104 ++++++++
+ examples/guesthouse/js/reservation-book.js | 250 ++++++++++++++++++
+ examples/guesthouse/js/stay-rules.js       | 156 +++++++++++
+ examples/guesthouse/policies.html          | 134 ++++++++++
+ examples/guesthouse/styles.css             |  84 ++++++
+ 12 files changed, 1772 insertions(+)
+=== efa0458 2026-11-11 Improve the agentify-website skill from three test runs
+
+ skills/agentify-website/SKILL.md                   |  81 +++--
+ .../references/bundle_and_hosting.md               | 204 ++++++++---
+ .../agentify-website/references/live_url_mode.md   |   8 +-
+ .../agentify-website/references/network_design.md  |  87 +++--
+ skills/agentify-website/references/site_actions.md | 145 ++++++--
+ skills/agentify-website/scripts/build_network.mjs  |  97 +++++-
+ .../agentify-website/templates/agent-manifest.json |   2 +-
+ .../templates/assistant-section.html               |   6 +-
+ skills/agentify-website/templates/assistant.css    |  57 ++-
+ .../agentify-website/templates/content-actions.js  |   4 +
+ skills/agentify-website/templates/network.hocon    |  40 +--
+ skills/agentify-website/templates/site-actions.js  |  23 +-
+ skills/agentify-website/templates/site.js          | 228 ++++++++++--
+ .../templates/tests/agentified.test.mjs            | 386 +++++++++++++++++++--
+ .../templates/tests/stub_dialog.mjs                |  69 ++++
+ .../templates/tests/stub_document.mjs              | 104 ++++--
+ .../templates/tests/stub_element.mjs               |  85 ++++-
+ .../templates/tests/stub_option.mjs                |  21 ++
+ 18 files changed, 1375 insertions(+), 272 deletions(-)
+=== 006674b 2026-11-11 Refresh the skill's runtime and stop Enter from confirming actions
+
+ skills/agentify-website/runtime/README.md          | 30 +++++++----
+ .../agentify-website/runtime/action-transport.js   |  8 ++-
+ skills/agentify-website/runtime/byok.js            | 63 +++++++++++++++++++++-
+ skills/agentify-website/runtime/cruse.js           |  1 +
+ skills/agentify-website/runtime/engine.js          |  1 +
+ skills/agentify-website/runtime/index.js           | 45 +++++++++-------
+ skills/agentify-website/runtime/model.js           |  2 +-
+ skills/agentify-website/runtime/runner.js          |  1 +
+ skills/agentify-website/runtime/ui.js              | 58 +++++++++++---------
+ 9 files changed, 151 insertions(+), 58 deletions(-)
+=== c866511 2026-11-10 Generate discovery files and explain how others find the site
+
+ skills/agentify-website/SKILL.md                   |  20 ++--
+ .../references/bundle_and_hosting.md               |  54 ++++++++-
+ skills/agentify-website/runtime/README.md          |   3 +
+ skills/agentify-website/scripts/build_network.mjs  | 131 +++++++++++++++++----
+ .../agentify-website/templates/agent-manifest.json |   8 ++
+ 5 files changed, 181 insertions(+), 35 deletions(-)
+=== 4000e0a 2026-11-10 Remove unused nsdeploy files from the agentify-website skill
+
+ skills/agentify-website/SKILL.md                         |  5 ++---
+ skills/agentify-website/references/bundle_and_hosting.md | 12 +++---------
+ skills/agentify-website/templates/agent-manifest.json    |  8 --------
+ skills/agentify-website/templates/agent-mcp.json         |  7 -------
+ 4 files changed, 5 insertions(+), 27 deletions(-)
+=== 9a30e03 2026-11-10 Bundle the browser runtime in the agentify-website skill
+
+ skills/agentify-website/SKILL.md                   |   19 +-
+ .../references/bundle_and_hosting.md               |   53 +-
+ skills/agentify-website/references/site_actions.md |    5 +-
+ skills/agentify-website/runtime/LICENSE.txt        |  176 +++
+ skills/agentify-website/runtime/README.md          |   22 +
+ skills/agentify-website/runtime/action-bridge.js   |    2 +
+ .../agentify-website/runtime/action-transport.js   |  222 +++
+ skills/agentify-website/runtime/actions.js         |  155 +++
+ skills/agentify-website/runtime/byok.js            |  182 +++
+ skills/agentify-website/runtime/cruse-render.js    |  206 +++
+ skills/agentify-website/runtime/cruse.js           |  165 +++
+ .../agentify-website/runtime/discovered-actions.js |  130 ++
+ skills/agentify-website/runtime/engine.js          |  601 ++++++++
+ .../agentify-website/runtime/execution-stream.js   |  205 +++
+ skills/agentify-website/runtime/form-actions.js    |  242 ++++
+ .../runtime/generated/agent-runner.bundle.js       |  332 +++++
+ .../runtime/generated/graph.gen.mjs                |   83 ++
+ .../runtime/generated/sly_data.gen.mjs             |   42 +
+ .../runtime/generated/validation.gen.mjs           |   70 +
+ skills/agentify-website/runtime/hocon.js           |  262 ++++
+ skills/agentify-website/runtime/index.js           |   89 ++
+ skills/agentify-website/runtime/kernel.js          |  225 +++
+ .../agentify-website/runtime/langchain-runner.mjs  |  146 ++
+ skills/agentify-website/runtime/llm.js             |  218 +++
+ skills/agentify-website/runtime/mcp.js             |  185 +++
+ skills/agentify-website/runtime/model.js           |   11 +
+ skills/agentify-website/runtime/remote.js          |   60 +
+ skills/agentify-website/runtime/runner.js          |  612 +++++++++
+ skills/agentify-website/runtime/sandbox-worker.js  |  125 ++
+ skills/agentify-website/runtime/sandbox.js         |  126 ++
+ skills/agentify-website/runtime/trace.js           |   68 +
+ skills/agentify-website/runtime/turn-control.js    |  128 ++
+ skills/agentify-website/runtime/turn-status.js     |   68 +
+ skills/agentify-website/runtime/ui.js              | 1441 ++++++++++++++++++++
+ skills/agentify-website/runtime/web-crypto.js      |   69 +
+ 35 files changed, 6717 insertions(+), 28 deletions(-)
+=== c5de51e 2026-11-10 Merge pull request #6 from cognizant-ai-labs/worktree-provider-docs-followup
+=== 1a206ad 2026-11-10 Make agentic pizza ordering widget nicer
+
+ examples/pizza_restaurant_agentified/README.md     |  7 +++-
+ ...pizza_restaurant_website_assistant.network.json |  8 ++--
+ examples/pizza_restaurant_agentified/runtime/ui.js | 24 ++++++++---
+ examples/pizza_restaurant_agentified/styles.css    | 47 ++++++++++++++++++++++
+ .../tests/restaurant.test.mjs                      | 10 ++++-
+ 5 files changed, 82 insertions(+), 14 deletions(-)
+=== cc4a4ea 2026-11-10 Add agentify-website skill
+
+ skills/agentify-website/SKILL.md                   | 163 +++++++
+ .../references/bundle_and_hosting.md               | 113 +++++
+ .../agentify-website/references/live_url_mode.md   |  90 ++++
+ .../agentify-website/references/network_design.md  | 144 ++++++
+ skills/agentify-website/references/site_actions.md | 124 +++++
+ skills/agentify-website/scripts/build_network.mjs  | 542 +++++++++++++++++++++
+ .../agentify-website/templates/agent-manifest.json |  73 +++
+ skills/agentify-website/templates/agent-mcp.json   |   7 +
+ .../templates/assistant-section.html               |  20 +
+ skills/agentify-website/templates/assistant.css    |  33 ++
+ .../agentify-website/templates/content-actions.js  | 241 +++++++++
+ skills/agentify-website/templates/links.json       |   6 +
+ skills/agentify-website/templates/network.hocon    | 130 +++++
+ skills/agentify-website/templates/site-actions.js  | 146 ++++++
+ skills/agentify-website/templates/site.js          |  67 +++
+ .../templates/standalone-index.html                |  24 +
+ .../templates/tests/agentified.test.mjs            | 255 ++++++++++
+ .../templates/tests/scripted_model.mjs             |  85 ++++
+ .../templates/tests/stub_document.mjs              |  97 ++++
+ .../templates/tests/stub_element.mjs               | 223 +++++++++
+ 20 files changed, 2583 insertions(+)
+=== 6c0f620 2026-11-10 Refresh example runtime from nsdeploy main
+
+ .../pizza_restaurant_agentified/runtime/byok.js    | 63 +++++++++++++++++++++-
+ .../pizza_restaurant_agentified/runtime/index.js   | 36 +++++++------
+ .../pizza_restaurant_agentified/runtime/model.js   |  2 +-
+ examples/pizza_restaurant_agentified/runtime/ui.js | 33 +++++-------
+ .../runtime/byok.js                                | 63 +++++++++++++++++++++-
+ .../runtime/index.js                               | 36 +++++++------
+ .../runtime/model.js                               |  2 +-
+ .../runtime/ui.js                                  | 33 +++++-------
+ 8 files changed, 190 insertions(+), 78 deletions(-)

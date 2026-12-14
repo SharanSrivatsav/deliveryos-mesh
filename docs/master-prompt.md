@@ -50,7 +50,7 @@ What I already know (VERIFY each item against docs/hackathon-rules.md; do not tr
 
 Dates:
 - The Submission Period ends Monday, January 11, 2027, 8:00 am Pacific Time (9:30 PM IST). The Submission cannot be changed afterward.
-- My internal deadline is January 8, 2027.
+- My internal deadline is January 4, 2027.
 - The Judging Period ends Monday, January 18, 2027, 5:00 pm Pacific Time. The Project must be available free of charge and without restriction until then.
 
 What must be built:
@@ -234,4 +234,164 @@ DevOps site screens:
 1. Command Center: active incidents, failed deployments, delivery health, mesh status (which peers are reachable), open blockers, upcoming milestones, recent agent activity, an interactive health chart and an incident timeline.
 2. Deployments: pipeline runs with the eight stages, status per stage, logs.
 3. Incidents: severity, status, owner, investigation results, timestamps, resolution history.
-4. Live Investigation: the timeline described in section 7, with requests, respons
+4. Live Investigation: the timeline described in section 7, with requests, responses, findings, evidence, recommendations and the approval controls.
+5. Mesh Network: every peer as a node showing identity, published capabilities, availability, policy status and call history. Highlight sender, recipient and message flow only from real events recorded in the communication history. Allow inspecting a peer's profile and capabilities.
+6. Delivery Health: the section 8 engine, with weight configuration.
+7. Audit Log: every approval, rejection, escalation and action, plus every cross-site call.
+8. Settings: the optional LLM and key configuration interface the rules describe (visitor BYOK), plus demo controls.
+
+Each analyst site (Testing, Repo, Tasks): a standalone view of its own data; a view of its agent's capabilities and published manifest; a view of requests it has served; and an interface for a user to ask its agent questions directly.
+
+No placeholder buttons. No dead navigation links. No fake charts. No hardcoded numbers presented as live data. No unexplained scores.
+
+---
+
+10. DEMO MODE AND SEED DATA
+
+The whole project must be demonstrable with zero external credentials.
+
+Seed realistic synthetic data, labeled as simulated everywhere it appears:
+- At least 3 software projects, 15 tasks, 10 pull requests, 20 commits, 15 test executions, 8 pipeline executions, 6 team members, and multiple incidents.
+- Data split across the sites according to ownership: pipelines in DevOps, test runs in Testing, commits and PRs in Repo, tasks and workload in Tasks. Cross-references (PR to task, failing test to commit) must be consistent across sites.
+
+At least three interactive scenarios:
+- Scenario 1: Failed deployment investigation (the signature scenario).
+- Scenario 2: Delivery deadline risk. Several overdue dependencies and an overloaded developer; the agents identify the bottleneck and recommend corrective actions.
+- Scenario 3: Pull request quality investigation. A pull request associated with failing tests; Repo and Testing collaborate and DevOps produces a consolidated finding.
+
+Also seed adversarial cases: a commit message and a task description that contain instructions aimed at the agents, to prove prompt-injection defenses.
+
+Provide a Reset Demo Data control. Clearly label simulated integrations and seeded events. Never present simulated GitHub or CI/CD activity as real external data. Never invent successful API responses.
+
+---
+
+11. TECHNICAL ARCHITECTURE
+
+The stack is decided by Phase 0 research, not by this prompt.
+
+- Follow the official agentify-website skill and the working examples for how a site is structured, built, served and published. Prefer plain, standards-based web technologies (HTML, CSS, JavaScript, JSON, HTTPS, CORS) as the spec describes.
+- Add tooling (TypeScript, bundlers, component libraries, charting libraries) ONLY where it does not break the official build and serve scripts or the spec's publication requirements. Justify each addition in the design.
+- Do not assume a server database, a backend framework or Docker. If the official model is static hosting plus browser-executed agents, design for that and work out where persistent state (incidents, audit log, approvals, settings) can legitimately live. Document the options and trade-offs, including browser storage, and what survives a page reload.
+- Inference: the network runs through the official runtime with a site default router and model plus optional visitor BYOK. Design so judges can use the site with no key and no cost to them, without exposing my keys in client code, and without uncontrolled cost to me. Find out what the Otari credits can be used for. Include rate limiting or other cost controls. Provide a deterministic or scripted fallback mode for demos when no model is available, clearly labeled as such, and never presented as live AI output.
+- Integrations: a read-only GitHub adapter (optional, token-gated) for the Repo site; clearly labeled simulation adapters for everything else. Credentials must stay out of the repo and out of client code.
+- Modular structure: shared code (evidence-contract schema and validation, design tokens, evidence components) must live in one place with a documented copy or package strategy, not be duplicated carelessly across four sites.
+
+---
+
+12. DATA MODEL
+
+Design the data models for the seeded and persisted data, appropriate to the storage approach chosen in Phase 0. At minimum: projects, team members, tasks and dependencies, repositories, commits, pull requests, test executions and results, pipeline executions and stages, deployments, incidents, investigations, findings, recommendations, approval decisions, audit events, peer registry entries (from discovered manifests), cross-site messages, delivery health snapshots and settings.
+
+Include: stable IDs, relationships and cross-site references, timestamps, status enums, validation rules, and a version for the evidence contract. Persist investigation history and the communication log wherever the chosen approach legitimately allows, and document what is lost on reload.
+
+---
+
+13. SECURITY AND TRUST
+
+Implement and test:
+- All peer responses and all data fields (commit messages, task descriptions, test names, logs) are untrusted input. Defend against prompt injection, and prove it with the seeded adversarial cases.
+- Validate every cross-site response against the shared schema before use. Reject or quarantine invalid responses and show that in the UI.
+- Agents may use only the tools their own site exposes. No arbitrary code execution, no unrestricted data access.
+- Recommendations are never executable by themselves. Consequential actions require an explicit human click, and a test must prove the rollback cannot run without it.
+- Respect the spec's rules on what private context may return to a caller.
+- No secrets in the repo or in client code. Provide .env.example where needed. Never log keys.
+- Input validation, safe HTML rendering (no injecting untrusted strings as markup), strict CORS configured as the spec requires and no broader, and a clear statement of what each site exposes publicly.
+- Audit logging for approvals, rejections, escalations and cross-site calls.
+- Do not use dependencies with licenses or terms that conflict with the rules.
+
+---
+
+14. KIRO DEVELOPMENT WORKFLOW
+
+Use Kiro as the primary engineering environment. Do not start writing application code first.
+
+After Phase 0 is approved:
+
+Steering documents (in .kiro/steering/), each with real project-specific content: product vision; architecture standards; coding conventions; agent development guidelines; security requirements; UI design standards; testing standards; hackathon compliance rules.
+
+Kiro specs (the source of truth for implementation):
+- Requirements: functional and non-functional requirements, user stories, acceptance criteria, agent behavior specifications, end-to-end workflow requirements.
+- Design: system architecture, site and component architecture, data model, evidence contract and message formats, sequence diagrams (including every failure path), security architecture, hosting architecture.
+- Tasks: small, ordered, independently verifiable tasks with dependencies, including testing tasks.
+
+Hooks where they add value: linting, type checking if TypeScript is used, running site build and validation scripts, running relevant tests, detecting TODOs, stubs and placeholder content, checking consistency after major changes.
+
+Use specialized agent roles where useful: Backend/Platform Architect, Frontend Engineer, Multi-Agent Systems Engineer, QA Engineer, Security Reviewer. Use MCP integrations only when they provide genuine development value.
+
+Do not create empty documents to claim that Kiro features were used.
+
+---
+
+15. ENGINEERING QUALITY REQUIREMENTS
+
+Mandatory:
+- Strict typing wherever TypeScript is used.
+- Reusable components, separation of concerns, no enormous monolithic files, no unnecessary duplication.
+- Centralized error handling, meaningful logging, consistent response formats, no silently swallowed errors.
+- Schema validation on every boundary.
+- Tests: unit tests for analysis logic, scoring and schema validation; integration tests for the cross-site call path; an end-to-end test of the signature scenario including a peer-failure case; a security test for prompt injection; a test proving rollback requires approval.
+- Run every validation and check script the official repo provides and report results honestly. The README says an official validation script is still coming, so check the official repo for it before every milestone.
+- Setup documentation, a README per site, an architecture document, and a description of the evidence contract.
+- Accessibility checks: contrast, keyboard navigation, labels.
+
+Prohibited:
+- Placeholder buttons, dead links, fake charts, hardcoded statistics presented as live data, fabricated agent communication, unexplained scores, exposed secrets, silent failures.
+
+---
+
+16. IMPLEMENTATION PHASES
+
+Stop and wait for my approval at every gate. Every gate report includes the compliance matrix rows relevant to that phase, with evidence.
+
+Phase 0: Research and compliance (read-only). Do this phase now.
+Phase 1: Foundation. Steering documents, specs, evidence contract schema, architecture and sequence diagrams, shared conventions.
+Phase 2: One analyst site end to end (Testing). Prove the official build, serve and validate flow on a real conforming site, including its manifest, network, runtime and a working interface.
+Phase 3: DevOps site. UI, agent network, website actions, approval flow, delivery health engine, using clearly labeled temporary peer stubs only.
+Phase 4: Repo and Tasks sites.
+Phase 5: Real cross-site integration. Replace stubs with real calls through the official mechanism. Run check_partner and follow the patterns of the linked official examples. Implement and test every failure path.
+Phase 6: Demo mode, scenarios, analytics, polish, accessibility, security tests including prompt injection.
+Phase 7: Public deployment. HTTPS hosting for all four sites, CORS verified from a different origin, manifests and network files reachable, URLs correct, validation run against the deployed URLs, clean-browser test with no login and no keys, uptime plan through January 18, 2027, final line-by-line compliance report, and the complete submission checklist (description, screenshots, video script under 2 minutes, license).
+
+---
+
+17. PHASE 0 INSTRUCTIONS (DO THIS NOW)
+
+Do NOT write application code, specs, steering files or any site files. Create only these four files in D:\deliveryos-mesh\docs\ and then STOP.
+
+1. docs/compliance-matrix.md, as defined in section 3.
+
+2. docs/submission-checklist.md: all non-code deliverables (Devpost text, video script outline for under 2 minutes, screenshots, license, hosting ownership and uptime plan, judge testing instructions, English-language check) with the January 4, 2027 internal deadline.
+
+3. docs/judging-map.md: for Stage One and each Stage Two criterion, quote the rule's wording, list the concrete features that earn points, and flag where we are weak.
+
+4. docs/research-report.md: quote exact spec and skill text (with file, section, and commit or checkout noted) for every normative claim. Answer:
+ a. Which files must a conforming site publish, at which URLs? Show the manifest schema with a real example from the repo.
+ b. How is a network defined and built (HOCON to resolved JSON; build_network.mjs inputs, outputs, flags)?
+ c. How does the browser runtime load and run it? What must the site include?
+ d. How are website actions and tools exposed (website_* tools, WebMCP/MCP)?
+ e. Cross-site calls: discovery, peer-link and peer-policy metadata, permissions, CORS, the bridge page, check_partner.mjs. Walk through harbor_tours_agentified and guesthouse_agentified, and explain what "peer agents run in the caller's browser" means for where data and actions live.
+ f. Inference: default router and model versus visitor BYOK; what the Otari credits can be used for; how to avoid exposing keys and uncontrolled cost.
+ g. What the scripts validate today, and what is missing.
+ h. Where persistent state can legitimately live under this architecture, and what survives a reload.
+ i. Hosting needs for public HTTPS and CORS, and options that stay up through January 18, 2027 without a login.
+ j. The official repo's license and what it requires of derivative work.
+ k. Conflicts or gray areas between my design and the rules or spec, each written as "Needs clarification from organizers" with the exact question.
+ End with "Open questions and risks" and a proposed folder layout for sites/deliveryos-devops.
+
+When all four files are written, stop. Do not start Phase 1. Wait for my review.
+
+---
+
+18. DEFINITION OF DONE (for the whole project)
+
+- All four sites are publicly reachable and independently valid under the spec; DevOps passes Stage One alone.
+- The signature scenario runs live across real separate origins with real requests and responses.
+- Peer unreachable, timeout, schema violation, policy denial and prompt injection are each handled and demonstrated.
+- Rollback cannot execute without explicit human approval, proven by a test.
+- All official validation and check scripts pass, with output saved to docs/validation/.
+- Every row in the compliance matrix is verified with evidence.
+- No secrets in the repository or its history.
+- The README and architecture docs let a stranger reproduce the build.
+- The video, screenshots and description are ready by January 4, 2027.
+
+

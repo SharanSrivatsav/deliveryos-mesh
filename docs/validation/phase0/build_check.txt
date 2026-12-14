@@ -1,0 +1,65 @@
+=== harbor_tours_agentified
+Network: marrow_point_harbor_tours
+Front agent: harbor_tours_assistant
+Agents: 3
+Toolbox agents for website actions: 10, 10 of them added by this build for names agents list
+  - harbor_tours_assistant: 4996 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_tours_state, website_get_good_to_know, website_find_departures, website_look_up_reservation, website_book_departure, website_cancel_tour_booking, tours_basket, tours_reservations, http://127.0.0.1:8080/tidewhistle_guesthouse, http://[::1]:8083/little_oven_pizza]
+  - tours_basket: 2175 instruction chars (+1678 CRUSE context added by the runtime); tools: [website_get_tours_state, website_find_departures, website_add_trip_to_basket, website_remove_trip_from_basket, website_reserve_basket]
+  - tours_reservations: 1710 instruction chars (+1678 CRUSE context added by the runtime); tools: [website_cancel_reservation]
+  - website_get_tours_state: toolbox agent for the website action get_tours_state (added)
+  - website_get_good_to_know: toolbox agent for the website action get_good_to_know (added)
+  - website_find_departures: toolbox agent for the website action find_departures (added)
+  - website_look_up_reservation: toolbox agent for the website action look_up_reservation (added)
+  - website_book_departure: toolbox agent for the website action book_departure (added)
+  - website_cancel_tour_booking: toolbox agent for the website action cancel_tour_booking (added)
+  - website_add_trip_to_basket: toolbox agent for the website action add_trip_to_basket (added)
+  - website_remove_trip_from_basket: toolbox agent for the website action remove_trip_from_basket (added)
+  - website_reserve_basket: toolbox agent for the website action reserve_basket (added)
+  - website_cancel_reservation: toolbox agent for the website action cancel_reservation (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: tidewhistle_guesthouse -> http://127.0.0.1:8080/tidewhistle_guesthouse ("Tidewhistle Guesthouse")
+  Before hosting: http://127.0.0.1:8080/tidewhistle_guesthouse works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: little_oven_pizza -> http://[::1]:8083/little_oven_pizza ("Little Oven Pizza")
+  Before hosting: http://[::1]:8083/little_oven_pizza works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - examples\harbor_tours_agentified\marrow_point_harbor_tours.network.json
+  - examples\harbor_tours_agentified\agent-mcp.json
+  - examples\harbor_tours_agentified\.well-known\nsdeploy.json
+  - examples\harbor_tours_agentified\.well-known\nsdeploy-agent.json
+  - examples\harbor_tours_agentified\bridge\action-bridge.html
+  - examples\harbor_tours_agentified\bridge\agent-manifest.json
+exit=0
+=== guesthouse_agentified
+Network: tidewhistle_guesthouse
+Front agent: tidewhistle_assistant
+Agents: 2
+Toolbox agents for website actions: 8, 8 of them added by this build for names agents list
+  - tidewhistle_assistant: 4995 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_guesthouse_state, website_get_house_policies, website_search_rooms, website_quote_stay, website_fill_booking_form, website_look_up_booking, tidewhistle_bookings, http://localhost:8081/marrow_point_harbor_tours, http://[::1]:8083/little_oven_pizza]
+  - tidewhistle_bookings: 2073 instruction chars (+1678 CRUSE context added by the runtime); tools: [website_get_guesthouse_state, website_get_house_policies, website_look_up_booking, website_place_booking, website_cancel_booking]
+  - website_get_guesthouse_state: toolbox agent for the website action get_guesthouse_state (added)
+  - website_get_house_policies: toolbox agent for the website action get_house_policies (added)
+  - website_search_rooms: toolbox agent for the website action search_rooms (added)
+  - website_quote_stay: toolbox agent for the website action quote_stay (added)
+  - website_fill_booking_form: toolbox agent for the website action fill_booking_form (added)
+  - website_look_up_booking: toolbox agent for the website action look_up_booking (added)
+  - website_place_booking: toolbox agent for the website action place_booking (added)
+  - website_cancel_booking: toolbox agent for the website action cancel_booking (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: marrow_point_harbor_tours -> http://localhost:8081/marrow_point_harbor_tours ("Marrow Point Harbor Tours")
+  Before hosting: http://localhost:8081/marrow_point_harbor_tours works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: little_oven_pizza -> http://[::1]:8083/little_oven_pizza ("Little Oven Pizza")
+  Before hosting: http://[::1]:8083/little_oven_pizza works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - examples\guesthouse_agentified\tidewhistle_guesthouse.network.json
+  - examples\guesthouse_agentified\agent-mcp.json
+  - examples\guesthouse_agentified\.well-known\nsdeploy.json
+  - examples\guesthouse_agentified\.well-known\nsdeploy-agent.json
+  - examples\guesthouse_agentified\bridge\action-bridge.html
+  - examples\guesthouse_agentified\bridge\agent-manifest.json
+exit=0
+=== reference clone status after:
+(end)

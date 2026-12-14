@@ -1,0 +1,3 @@
+a0ceda3 2026-11-18 #41 Fix broken links and typos in spec
+fd872b9 2026-11-10 Update worldwide_agentic_web_mvp_spec.md
+a793734 2026-11-09 Add wwaw mvp spec

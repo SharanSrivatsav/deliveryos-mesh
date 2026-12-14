@@ -4,7 +4,7 @@ Source of truth: `docs/hackathon-rules.md` (Open Agentic Web Challenge Official 
 
 Status legend: NOT STARTED · IN PROGRESS · VERIFIED (ran a check and saw it pass) · BLOCKED · NEEDS CLARIFICATION.
 
-All rows are NOT STARTED at Phase 0 except where this document records a Phase 0 finding. "Verified" requires saved evidence under `docs/validation/`.
+Rows start NOT STARTED. A row is VERIFIED only when evidence is saved under `docs/validation/`, and the evidence file is named in the row. Section K lists the evidence saved so far (Phase 0 tooling logs and the Phase 1 contract validation). Section J records the design decisions D-1 to D-13. Dates: the internal deadline is Monday, January 4, 2027. The submission deadline is Monday, January 11, 2027, 8:00 am PT.
 
 > Note on dates: `docs/hackathon-rules.md` §1 reads "Submission Period: Wednesday, November 11, 2026 (8:00 pm Pacific Time) – Monday, January 11, 2027 (8:00 am Pacific Time)". The Submission Period **starts** Wednesday, November 11, 2026, 8:00 pm PT and **ends Monday, January 11, 2027, 8:00 am PT (9:30 pm IST)**. The Judging Period runs January 11, 2027, 10:00 am PT – January 18, 2027, 5:00 pm PT.
 
@@ -12,7 +12,7 @@ All rows are NOT STARTED at Phase 0 except where this document records a Phase 0
 
 | ID | Rule text (abbrev.) + section | Deliverable that satisfies it | Verification | Phase gate | Status |
 | --- | --- | --- | --- | --- | --- |
-| D1 | "Submission Period: Wednesday, November 11, 2026 (8:00 pm Pacific Time) – Monday, January 11, 2027 (8:00 am Pacific Time)" (§1); "Once the Submission Period has ended, you may not make any changes or alterations to your Submission" (§5) | All submission materials entered on Devpost before Monday, January 11, 2027, 8:00 am PT (9:30 pm IST); internal deadline January 8, 2027 | Devpost submission timestamp screenshot | Phase 7 | NOT STARTED |
+| D1 | "Submission Period: Wednesday, November 11, 2026 (8:00 pm Pacific Time) – Monday, January 11, 2027 (8:00 am Pacific Time)" (§1); "Once the Submission Period has ended, you may not make any changes or alterations to your Submission" (§5) | All submission materials entered on Devpost before Monday, January 11, 2027, 8:00 am PT (9:30 pm IST); internal deadline January 4, 2027 | Devpost submission timestamp screenshot | Phase 7 | NOT STARTED |
 | D2 | "Judging Period: … – Monday, January 18, 2027 (5:00 pm Pacific Time)" (§1); Testing: "available free of charge and without any restriction … until the Judging Period ends" | All four sites publicly reachable, no login, through Jan 18 2027 5:00 pm PT | Uptime log + clean-browser reachability check dated within judging window | Phase 7 | NOT STARTED |
 | D3 | "Winners Announced: on or around Tuesday, January 19, 2027" (§1) | None (informational) | n/a | n/a | VERIFIED (no action) |
 
@@ -20,8 +20,8 @@ All rows are NOT STARTED at Phase 0 except where this document records a Phase 0
 
 | ID | Rule text (abbrev.) + section | Deliverable | Verification | Phase gate | Status |
 | --- | --- | --- | --- | --- | --- |
-| E1 | "Employees of the Sponsor, the Partners … Employee Entrants are eligible to win the Employee Prize only." (§3) | Entrant self-identifies as Cognizant (Sponsor) employee; targets Employee Prize | Written confirmation from entrant of employment status | Phase 1 | NEEDS CLARIFICATION (confirm Cognizant = Sponsor employee status and that Employee Prize is the only eligible prize) |
-| E2 | "Employee Entrants may not submit a Project developed as part of their job duties or using Sponsor or Partner resources that are not available to all Entrants." (§4 Financial/Preferential Support) | Project built on entrant's own time, only with resources available to all entrants (public repo, own machine, own/BYOK keys, public hosting) | Declaration in README + provenance notes; no employer code/data/accounts | Every phase | IN PROGRESS (design intent recorded; must hold through build) |
+| E1 | "Employees of the Sponsor, the Partners … Employee Entrants are eligible to win the Employee Prize only." (§3) | Entrant self-identifies as Cognizant (Sponsor) employee; targets Employee Prize | Written confirmation from entrant of employment status | Phase 1 | NEEDS CLARIFICATION (Q3 UNANSWERED: Employee Prize only. Safe option in force.) |
+| E2 | "Employee Entrants may not submit a Project developed as part of their job duties or using Sponsor or Partner resources that are not available to all Entrants." (§4 Financial/Preferential Support) | Project built on entrant's own time, only with resources available to all entrants (public repo, own machine, own/BYOK keys, public hosting) | Declaration in README + provenance notes; no employer code/data/accounts | Every phase | IN PROGRESS (rule recorded in `.kiro/steering/hackathon-compliance.md`; must hold through build. Q3 UNANSWERED.) |
 | E3 | "Individuals who are residents of … a country … where the laws of the United States or local law prohibits participating" excluded (§3) | Entrant confirms eligible jurisdiction | Entrant confirmation | Phase 1 | NEEDS CLARIFICATION (confirm entrant jurisdiction) |
 | E4 | "must appoint … one individual (the 'Representative')" for a Team/Org (§3, Submission Requirements) | If solo, N/A; if team, named Representative | Submission form | Phase 7 | NOT STARTED |
 
@@ -43,7 +43,7 @@ All rows are NOT STARTED at Phase 0 except where this document records a Phase 0
 | U3 | "a `runtime` file that can run the agent network in the browser" | `runtime/` copied unchanged from the skill | Site boots and runs the network in-browser | Phase 2, 7 | NOT STARTED |
 | U4 | "an interface that allows users or agents to interact with the agent network" | Assistant UI mounted in the DevOps page + the investigation UI | Manual + scripted interaction | Phase 3, 7 | NOT STARTED |
 | U5 | "an optional interface that allows users to configure LLMs and keys" | ⚙ AI model settings panel (BYOK), provided by runtime | Panel visible; BYOK path works | Phase 3, 7 | NOT STARTED |
-| U6 | "the agent network should be able to interact with the website, optionally with other agentic websites, and/or be called by other agentic websites" | website_* actions + cross-site calls to Testing/Repo/Tasks + bridge so peers can be called | Live cross-site investigation; `check_partner.mjs` both directions | Phase 5, 7 | NOT STARTED |
+| U6 | "the agent network should be able to interact with the website, optionally with other agentic websites, and/or be called by other agentic websites" | website_* actions + cross-site calls to Testing/Repo/Tasks + bridge so peers can be called | Live cross-site investigation; `check_partner.mjs` both directions | Phase 5, 7 | NOT STARTED. The evidence contract is designed and its schema is validated (EV-1 to EV-3). No site exists yet. |
 | U7 | "Include a text description that … explain[s] the features and functionality" | Devpost description | Drafted + proofread (English) | Phase 7 | NOT STARTED |
 | U8 | "demonstration video … less than two (2) minutes … footage … running in a web browser … Entrant explaining … uploaded … publicly visible on YouTube" | <2-min YouTube video + script | Video length < 120 s; public link; shows browser; narrated | Phase 7 | NOT STARTED |
 | U9 | "must not include third party trademarks, or copyrighted music or other material unless the Entrant has permission" | Original/licensed assets only in video | Asset provenance checklist | Phase 7 | NOT STARTED |
@@ -65,6 +65,7 @@ All rows are NOT STARTED at Phase 0 except where this document records a Phase 0
 | O1 | "be the original work of the Entrant, be solely owned by the Entrant, and not violate the IP rights of any other person or entity." | Original code; no employer IP; third-party under license | IP/provenance declaration | Every phase | IN PROGRESS |
 | O2 | "may submit … open source software … provided the Entrant complies with applicable open source licenses and … creates software that enhances and builds upon the … open source product." | Runtime/skill used under Apache-2.0 with required notices; substantial original work built on top (4-site investigation mesh) | License-notice audit (row P4); diff showing original work | Phase 1, 7 | NOT STARTED |
 | O3 | "must not have been developed … with financial or preferential support from the Sponsor or Administrator." | No Sponsor funding/contract/commercial license for this project | Declaration | Phase 1 | IN PROGRESS |
+| O4 | AI coding tools. The rules do not mention them (checked: `docs/hackathon-rules.md` has no reference to AI coding tools or generated code). The relevant text is "Be the original work of the Entrant, be solely owned by the Entrant" (§4) and "An Entrant may contract with a third party for technical assistance to create the Submission provided the Submission components are solely the Entrant's work product and the result of the Entrant's ideas and creativity, and the Entrant owns all rights to them." (§4, Intellectual Property) | AI-assisted development is disclosed in the Devpost description. The entrant reviews, understands and owns every file and makes the design decisions. | Disclosure present in the submission text; review record | Phase 7 | NEEDS CLARIFICATION (Q6 UNANSWERED; safe option in force) |
 
 ## G. Judging (§6)
 
@@ -86,13 +87,54 @@ All rows are NOT STARTED at Phase 0 except where this document records a Phase 0
 
 | ID | Rule text (abbrev.) | Deliverable | Verification | Phase gate | Status |
 | --- | --- | --- | --- | --- | --- |
-| C1 | "Entrants will receive information on accessing Otari credits upon registration"; README: "first 100 registrants get free Otari credits" | Decide whether Otari is the default inference router; if used, redeem credits per billing page | Research-report §f conclusion; hosting/inference plan | Phase 1, 7 | IN PROGRESS (Otari is a candidate default router; credits limited to first 100 registrants — availability unconfirmed) |
+| C1 | "Entrants will receive information on accessing Otari credits upon registration"; README: "first 100 registrants get free Otari credits" | Decide whether Otari is the default inference router; if used, redeem credits per billing page | Research-report §f conclusion; hosting/inference plan | Phase 1, 7 | NEEDS CLARIFICATION (the Otari credit question is part of Q5, UNANSWERED. Credits are limited to the first 100 registrants per the official README. No design depends on them.) |
 
-## Gray areas requiring organizer clarification (carried to research-report §k)
+## J. Design decisions (D-1 to D-13)
 
-| ID | Question |
-| --- | --- |
-| Q1 | Is a **multi-site network under one submission URL** acceptable for Stage One, where the submitted DevOps site conforms on its own and the other three are peer agentic websites it calls? (Design decision in master prompt.) |
-| Q3 | Employee Prize: confirm Cognizant employment makes the entrant an "Employee Entrant" and that this is the only eligible prize, and that building on personal time with only publicly-available resources satisfies §4 Financial/Preferential Support. |
-| Q4 | Do the other three peer sites (Testing/Repo/Tasks) each also need to independently pass Stage One, or does only the submitted URL get judged for conformance? |
-| Q5 | Does a publisher-funded default inference proxy (so judges need no key) count as a disallowed "server-side agent runtime," or is it acceptable since agents still execute in the browser? (Spec allows default router; confirm for judging.) |
+These are the project's own binding decisions. Rows are keyed `DEC-n` so they do not collide with the date rows `D1` to `D3`. The label in the first column is the decision's `D-n` name used in the steering files. D-1 to D-7 were set by the entrant. D-8 to D-13 were added in Phase 1 and are listed with their rejected alternatives in the Pass 1 gate report. Status is verification status, not "decision recorded": every decision is recorded in `.kiro/steering/`, and none of them is verifiable until the thing it governs exists, except where an evidence file is named.
+
+| ID | Decision | Rule or spec basis | Verification (when it can be proven) | Phase gate | Status |
+| --- | --- | --- | --- | --- | --- |
+| DEC-1 (D-1) | One submitted URL: DevOps. It passes Stage One alone. Testing, Repo and Tasks are optional peers. | Rules section 4 "the URL to your (public) open agentic web site"; section 6 Stage One. Depends on Q1 and Q4. | DevOps passes `build_network.mjs --check` and `check_partner.mjs`, and the signature scenario still completes with every peer stopped | Phase 3, 5, 7 | NEEDS CLARIFICATION (Q1, Q4 UNANSWERED; safe option in force) |
+| DEC-2 (D-2) | Four genuinely different origins. Same-origin hosting is not accepted for the signature scenario. | Spec section 3.4: same-origin hosting is permitted but exercises neither CORS nor the consent card. | Deployed check: four distinct origins, CORS from another origin, the consent card appears for each peer | Phase 7 | NOT STARTED |
+| DEC-3 (D-3) | `allowed_peers` holds real origins. `actions.bridge` is present on every site with actions. `agent_mcp.available` is `false` on static sites. No WebMCP claim anywhere. | Skill `bundle_and_hosting.md` (manifest, peer policy); README (WebMCP is future work). | A repo check over every manifest, plus a search for WebMCP claims | Phase 2, 5, 7 | NOT STARTED |
+| DEC-4 (D-4) | The official `runtime/` is copied unmodified, with Apache-2.0 attribution. | Rules section 4 (open-source use must comply with licences); Apache-2.0 section 4; skill `SKILL.md` ("Do not edit `runtime/`"). | Byte comparison of each site's `runtime/` with the skill's; `runtime/LICENSE.txt` present | Phase 2, 7 | NOT STARTED |
+| DEC-5 (D-5) | The no-key path is a clearly labelled scripted mode. A publisher-funded router is allowed only if the rules and organizers permit it, and it is an optional add-on. Scripted output is never presented as live AI. | Rules section 4 "Testing" (free of charge, without restriction); spec section 4 "Default inference". Depends on Q5. | Clean-browser test with no key; the scripted label is visible on every screen that shows scripted output | Phase 6, 7 | NEEDS CLARIFICATION (Q5 UNANSWERED; safe option in force) |
+| DEC-6 (D-6) | Recommendations are advice only. Consequential actions need an explicit human Approve click. They are declared `irreversible`, and the UI has its own Approve step. | Spec section 3.1 (writes are shown first; the edited runtime does not do this for plain `write`, per skill `SKILL.md`). | A test proves the rollback cannot run without approval, and fails when the gate is removed | Phase 3, 6 | NOT STARTED. The contract already has `advisoryOnly: true` on every recommendation: see EV-3. |
+| DEC-7 (D-7) | All data is synthetic and labelled simulated everywhere. | Project rule; employer-independence rule (E2). | Seed-data review; a UI check that every screen shows the SIMULATED badge | Phase 3, 6 | IN PROGRESS: both contract messages require `simulated: true`, and a message with `false` is rejected (EV-3). Seed data and UI labels do not exist yet. |
+| DEC-8 (D-8) | The simulated rollback is not an agent tool. It is registered `irreversible`, absent from `actions.agentTools` and from every agent's `tools`, and runs only from the UI Approve handler. | Supports D-6. Spec section 5 "User-owned writes". | Manifest and network check that the action is not exposed; the approval test (DEC-6) | Phase 3 | NOT STARTED |
+| DEC-9 (D-9) | Star topology: DevOps calls the peers. Peers do not call each other. | Skill `linking.md` limits (4 partner calls and 1 per partner network per message). | The signature scenario makes at most 3 partner calls per message | Phase 5 | NOT STARTED |
+| DEC-10 (D-10) | The browser validator is a small hand-written implementation of the 27 keywords the contract uses, with the contract's examples as its conformance corpus. | Spec section 4 advises minimizing third-party scripts on the origin that holds the BYOK key. | The shared validator passes the same examples and mutations that the independent Python check passes | Phase 1 (mesh-foundation), 2 | NOT STARTED. The keyword subset is checked: 27 of 27 used (EV-1). |
+| DEC-11 (D-11) | JavaScript with JSDoc and `// @ts-check`. No TypeScript. | Official runtime and examples are plain ES modules. | Repo check that every module starts with `// @ts-check` | Phase 2 | NOT STARTED |
+| DEC-12 (D-12) | Hand-written SVG charts and the system font stack. No chart library, no web fonts. | Rules section 4 (third-party code needs authorization); spec section 4. | A scan for third-party script and font URLs | Phase 6 | NOT STARTED |
+| DEC-13 (D-13) | Shared code is copied into each site with a drift check. It is not an npm package and not a cross-origin import. | Each site must be independently publishable (D-1, D-2). | The drift check exits 0 | Phase 1 (mesh-foundation), 2 | NOT STARTED |
+
+## K. Phase 1 evidence
+
+Evidence files exist for the claims below. Nothing here says a site conforms: no site exists yet. Every claim is about the tooling, the spec or the evidence contract.
+
+| ID | Claim | Evidence file | Result | Status |
+| --- | --- | --- | --- | --- |
+| EV-1 | `specs/evidence-contract.schema.json` is a valid JSON Schema draft 2020-12 document. All 60 `$ref`s resolve. Only the 27 documented keywords are used. | `docs/validation/2026-12-14-evidence-contract-jsonschema.txt` (command `python tools/validate_contract.py`, exit 0, jsonschema 4.26.0) | `check_schema` PASS; 60 refs, 32 definitions, no problems | VERIFIED |
+| EV-2 | The 11 tagged examples in `specs/evidence-contract.md` behave as documented: V1-V4 and S1 are accepted, I1-I6 are rejected, each on exactly its tagged keyword. | same file | 11 of 11 as expected | VERIFIED |
+| EV-3 | 45 single-defect mutations are rejected for the intended keyword, and 7 valid variants are accepted. This covers the rules in contract section 5 and `simulated: false`. | same file | 45 of 45 rejected; 7 of 7 accepted | VERIFIED. This is one independent engine (Python `jsonschema`). A second engine, and the browser validator, are not yet run. |
+| EV-4 | The official `build_network.mjs --check` passes on both official linked examples on this machine. | `docs/validation/phase0/build_check.txt` | exit 0 for each; the clone was unchanged afterwards | VERIFIED (tooling only) |
+| EV-5 | The official `check_partner.mjs` passes across two local origins in both forms, and an unknown network name fails closed. | `docs/validation/phase0/check_partner.txt` | exit 0, exit 0, exit 1 as expected | VERIFIED (tooling only) |
+| EV-6 | Spec Profile 0.3 differs from 0.2 only in the version line, two repointed links and two typo fixes. The spec file did not change between `a0ceda3` and `be495ff`. | `docs/validation/phase0/spec_diff_fd_a0.txt`, `spec_diff_a0_head_stat.txt` (empty), `spec_history.txt` | The diff has 5 hunks. The later `--stat` is empty. | VERIFIED. That the differences are editorial is a reading of the saved diff. |
+| EV-7 | The skill, runtime, scripts and examples all post-date the spec commit. `skills/` has no files at `fd872b9`. 449 commits follow it. | `docs/validation/phase0/after_fd_summary.txt` | "files: 0" at `fd872b9`; 449 commits | VERIFIED |
+
+**Not yet verified, so no row above claims them:** that a model can produce valid contract JSON (O-1 to O-5 in `specs/evidence-contract.md` section 11); that the browser validator and the validator rules S-1 to S-11 hold; every property of a site, since none exists.
+
+**Development tool recorded for P4.** `jsonschema` 4.26.0 (MIT licence) was installed with `python -m pip install --user jsonschema` on the developer's machine for `tools/validate_contract.py`. It is dev-only. No site imports it and it is not in the repository.
+
+## Gray areas requiring organizer clarification
+
+Posted on the Devpost discussion board as four posts. The log, with reply tracking, is `docs/organizer-qa.md`. All are UNANSWERED. Q2 was withdrawn (the rules answer it).
+
+| ID | Post | Question | Status |
+| --- | --- | --- | --- |
+| Q1 | P2 | Is a **multi-site network under one submission URL** acceptable for Stage One, where the submitted DevOps site conforms on its own and the other three are peer agentic websites it calls? | UNANSWERED. Safe option: DevOps passes alone (DEC-1). |
+| Q3 | P1 | Employee Prize: does Cognizant employment make the entrant an "Employee Entrant", is this the only eligible prize, and does building on personal time with only publicly available resources satisfy section 4 Financial/Preferential Support? | UNANSWERED. Safe option: Employee Prize only, no employer or non-public resources. |
+| Q4 | P2 | Do the other three peer sites each also need to independently pass Stage One, or does only the submitted URL get judged for conformance? | UNANSWERED. Safe option: build and check all four to the same standard. |
+| Q5 | P4 | Default inference: do the scripted mode and an optional publisher-funded router conflict with the "no server-side agent runtime" model or any judging rule? Are there limits on Otari credits? | UNANSWERED. Safe option: scripted mode is the default, a proxy is optional, nothing depends on Otari credits (DEC-5). |
+| Q6 | P3 | Are AI coding tools allowed when building a submission, and is there anything to disclose? | UNANSWERED. Safe option: disclose AI-assisted development; the entrant reviews and owns every file (O4). |
