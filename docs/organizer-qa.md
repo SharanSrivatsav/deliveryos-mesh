@@ -26,6 +26,7 @@ The Q numbers are the ones used in `docs/compliance-matrix.md` and `docs/researc
 | P2 | Q4 | 2026-12-15 | same topic | **UNANSWERED** | All four sites are built and checked to the same standard. |
 | P3 | Q6 | 2026-12-15 | same topic | **UNANSWERED** | The entrant reviews and understands every file and owns the result. All licences are followed. AI-assisted development is disclosed in the submission (our own choice, see Q6). |
 | P4 | Q5 | 2026-12-15 | same topic | **UNANSWERED** | The labelled scripted mode is the default no-key path. A publisher-funded router is an optional add-on that nothing depends on. BYOK is always available. No design depends on Otari credits. |
+| (draft) | Q7 | **Not posted.** Drafted 2026-12-15. | none | **UNANSWERED** | No host change after the deadline. During judging, redeploy only to restore what the video and description show, on the same host. |
 
 ## The post, verbatim
 
@@ -96,6 +97,27 @@ Posted: *"Since the project must be free and unrestricted for judges, is it acce
 - **What the posted question does not mention.** A static site can offer a publisher-funded router only through a small proxy that the entrant controls (skill `bundle_and_hosting.md`, "Paying for visitors' model calls"). The post does not describe that mechanism or the "server-side agent runtime" concern. A "yes" to (b) is read as covering the proxy, but if the reply is conditional or silent on the mechanism, ask a follow-up before building it.
 - **Safe option (decision D-5).** (a) is the default and needs no proxy. (b) is built only if the reply allows it, and stays an optional add-on that nothing depends on. Scripted output is never presented as live AI. No design depends on Otari credits.
 - **Reply:** none yet.
+
+## Drafted questions (not posted)
+
+These are drafts for the entrant to post. Nothing here has been sent to the organizers. A draft is UNANSWERED by definition.
+
+### Q7 (draft): Hosting changes and redeploys after the deadline
+
+Draft text: *"May the submitted URL's host change after the deadline, and may we redeploy fixes during judging?"*
+
+- **Status:** UNANSWERED. **Not posted.** Drafted 2026-12-15.
+- **Why it matters.** `docs/hosting-plan.md` sections 6 and 7 depend on the answer. The rules do not address either question.
+- **Rule text** (line numbers in `docs/hackathon-rules.md`):
+  - Line 131: "Once the Submission Period has ended, you may not make any changes or alterations to your Submission, but you may continue to update the Project in your Devpost portfolio."
+  - Line 135: "The Sponsor and Devpost may permit you to modify part of your Submission after the Submission Period for the purpose of adding, removing or replacing material that potentially infringes a third party mark or right, discloses personally identifiable information, or is otherwise inappropriate."
+  - Line 72: "The Project must be publicly accessible, run consistently in a current web browser, and function as depicted in the video and/or expressed in the text description."
+  - Line 106: "The Entrant must make the Project available free of charge and without any restriction, for testing, evaluation and use by the Sponsor, Administrator and Judges until the Judging Period ends."
+  - Line 264: "If at any time prior to the deadline, an Entrant or prospective Entrant believes that any term in the Official Rules is or may be ambiguous, they must submit a written request for clarification."
+- **What is ambiguous.** Line 131 bars changes to the Submission, which includes the URL (line 81). It does not say whether the live site behind that URL may be redeployed, or moved to another host at the same URL, during judging. Lines 72 and 106 require the site to keep working until the Judging Period ends.
+- **Deadline for asking.** Line 264 requires the request before the deadline: Monday, January 11, 2027, 8:00 am PT. Post it well before then.
+- **Safe option until a reply exists.** Plan no host change after the deadline. During judging, redeploy only to restore behavior the video and description already show, on the same host, and record each redeploy in `docs/validation/`.
+- **Reply:** none. The question has not been posted.
 
 ## Reply log
 
