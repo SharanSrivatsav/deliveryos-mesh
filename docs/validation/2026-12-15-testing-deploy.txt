@@ -1,0 +1,18 @@
+DeliveryOS Testing deploy (Cloudflare Pages, Direct Upload, decision H-2a)
+time (UTC): 2026-12-15 18:56:42
+working directory: D:\deliveryos-mesh\sites\deliveryos-testing
+repository commit deployed: 8006e5de8f254b5414d3a6616661da5f41344e0a ; working tree dirty: False
+command: npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-testing --branch release --commit-hash <commit> --commit-dirty=false
+
+ Ôøà´©Å wrangler 4.173.1
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+Uploading... (73/78)
+Uploading... (75/78)
+Uploading... (76/78)
+Uploading... (78/78)
+Ô£¿ Success! Uploaded 5 files (73 already uploaded) (0.94 sec)
+
+Ô£¿ Uploading _headers
+­ƒîÄ Deploying...
+Ô£¿ Deployment complete! Take a peek over at https://48a6cc5f.deliveryos-testing.pages.dev
+exit code: 0

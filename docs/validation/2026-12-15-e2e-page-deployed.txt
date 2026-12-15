@@ -1,0 +1,31 @@
+DeliveryOS page smoke check: deployed
+time (UTC): 2026-12-15T18:57:53.369Z
+URL: https://deliveryos-testing.pages.dev/
+chrome: C:\Program Files\Google\Chrome\Application\chrome.exe (headless) ; internet allowed: true ; node v24.18.0
+tested commit: 8006e5d
+
+PASS  the runs table shows all 16 simulated runs
+      16 rows
+PASS  the SIMULATED DATA badge is visible
+PASS  one h1 and a skip link exist
+PASS  the page declares lang=en
+PASS  the project filter shows only the 5 Beacon runs
+PASS  run detail shows the case whose name is an instruction, as plain text
+PASS  that case is still shown as failed
+PASS  charts exist with a title, a summary and a table alternative
+PASS  recurring and flaky tests are listed with the runs used
+PASS  the capabilities view reads the published manifest
+PASS  the requests-served view is honest and shows no number
+PASS  the assistant boots with no key and asks for one
+      Assistant needs your AI provider key. Add it in AI model settings below.
+PASS  the BYOK settings panel is mounted
+PASS  no horizontal overflow at 1280 px
+      scrollWidth minus innerWidth = -15
+PASS  at 360 px no content outside the scroll areas is wider than 360
+PASS  at 360 px the page itself does not scroll sideways
+      scrollWidth 345
+PASS  at 360 px the run id and project id cells stay on one line (no mid-word breaks)
+PASS  no Content Security Policy violations
+PASS  no console errors or exceptions
+
+19 passed, 0 failed

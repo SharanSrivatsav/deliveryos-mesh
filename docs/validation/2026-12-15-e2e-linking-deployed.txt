@@ -1,0 +1,35 @@
+DeliveryOS real-browser linking check: deployed
+time (UTC): 2026-12-15T18:57:46.871Z
+peer under test: https://deliveryos-testing.pages.dev/deliveryos_testing
+chrome: C:\Program Files\Google\Chrome\Application\chrome.exe ; internet allowed: true ; caller: http://127.0.0.1:8101 ; scripted router: http://127.0.0.1:8791 (fake key, no real model)
+node: v24.18.0 ; tested commit: 8006e5d
+
+PASS  caller built with the official build_network.mjs
+      WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off. | WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link. | OK: wrote these files:
+PASS  caller page boots the unmodified runtime and takes a scripted router
+PASS  consent card appears before any partner contact
+      🔗 Contact DeliveryOS Testing on your behalf?deliveryos-testing.pages.dev · est. ~480 tokens“{"summary":"Testing: which tests failed in run TR-LED-0412? Simulated data.","contractVersion":"1.0.0","messageType":"request",
+PASS  consent card names the partner host
+      deliveryos-testing.pages.dev
+PASS  consent card shows at most 140 characters of the request
+      140 characters
+PASS  the request starts with the summary, so the card is readable
+PASS  partner network ran in the caller's browser, on the caller's router
+      2 partner model request(s)
+PASS  the bridge shared exactly the six read tools with this caller origin
+      website_list_test_runs, website_get_test_run, website_analyze_failures, website_get_failure_history, website_find_test_runs, website_build_evidence_response
+PASS  the partner's evidence tool returned a response through the bridge
+      2792 characters
+PASS  that response passes the shared contract validator (S-1 to S-11)
+      5 findings, status success
+PASS  the evidence matches the seed: 2 of 8 cases failed, rounding recurs
+PASS  a real browser loaded the bridge frame (redirects followed, frame ran its code)
+      /bridge/action-bridge -> 200 ; /bridge/action-bridge -> 200
+PASS  the 308 on bridge/action-bridge.html was seen and followed in the browser
+      /bridge/action-bridge -> 200 ; /bridge/action-bridge -> 200
+PASS  declining the card sends nothing to the partner
+      partner requests 2 -> 2
+PASS  no runtime exceptions in the caller page
+PASS  the key reached only the scripted router (flag check, key never stored)
+
+16 passed, 0 failed
