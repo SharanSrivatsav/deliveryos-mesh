@@ -4,9 +4,10 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 
 ## Phase and pass
 
-- **Phase 1 (Foundation) is COMPLETE, Pass 3 included.** Gate report: `docs/phase1-gate-report.md`.
-- **Phase 2 begins Friday 2026-12-18** (the entrant's plan), with task **0a (SPIKE-1)** and task **0b (BYOK-1)**. Nothing in Phase 2, and no site code, starts before then.
-- No application code exists (`sites/deliveryos-*/` hold only `.gitkeep`). Every design and spec statement is NOT TESTED.
+- **Phase 1 (Foundation) is COMPLETE.** Gate report: `docs/phase1-gate-report.md`.
+- **Phase 2 is IN PROGRESS (updated 2026-12-15).** Done: SPIKE-1, H-7 (Pages), the Testing site built and deployed at https://deliveryos-testing.pages.dev, official-flow checks, compliance matrix section L. **Open: BYOK-1 (task 0b) and the Phase 2 close (summary file, STOP POINT 3).**
+- Only `sites/deliveryos-testing/` has code. The devops, repo and tasks sites are `.gitkeep` only.
+- Local commits are 5 ahead of `origin/main` (`cf1af30`). **Nothing is pushed.** Push only after STOP POINT 3 and the entrant's OK.
 
 ## Done, with commits
 
@@ -19,23 +20,26 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 | `1ab5072` | Organizer replies logged; D-5 revised; BYOK-1 gate; runtime-head evidence |
 | Pass 3 commit | Step 0 alignment, 7 Kiro specs (21 files), hooks proposal, full decision log, gate report, five stale texts aligned with D-5 |
 
-## Next step: Friday 2026-12-18
+## Next step: finish BYOK-1 (task 0b), then close Phase 2
 
-1. The entrant creates a personal Cloudflare account with two-factor sign-in.
-2. **0a. SPIKE-1:** Pages versus Workers Static Assets (`docs/hosting-plan.md` section 8.1). Output: `docs/validation/2026-12-18-spike-1.txt`. Then H-7 is decided.
-3. **0b. BYOK-1:** BYOK from a static site with two providers: **OpenRouter and Anthropic direct**, personal keys with a low spending limit (`docs/inference-plan.md` section 4.1; `docs/decisions.md` section 4). Output: `docs/validation/2026-12-18-byok-1.txt`, with no key material.
-4. Then Phase 2 build order: MF-1, MF-2, MF-3, TS-1, TS-2, TS-3 (`docs/phase1-gate-report.md` section 4). Hooks in `docs/hooks-proposal.md` are proposals only, none installed.
+BYOK-1 results so far (OBSERVED, entrant's browser, keys never in files or chat):
+
+- **OpenRouter, "Connect with OpenRouter" on the Testing page:** the connect flow worked and the key was saved. Three attempts, on `google/gemma-4-31b-it:free` and probably `z-ai/glm-5.3:free` (the second model change is unconfirmed), all ended with HTTP 429 "Provider returned error". Result: **INCONCLUSIVE**, not a pass. Free models share rate limits. A paid model such as `openai/gpt-oss-20b` needs credit on the entrant's account.
+- **Anthropic direct:** NOT TESTED. Whether the entrant's Anthropic organization allows browser calls is UNKNOWN. Steps: Testing page, ⚙ AI model settings, click Anthropic, paste the key into the page field only, Save and start, send "Which tests failed in run TR-LED-0412?". Record PASS or FAIL with the exact error and any Console lines.
+- **Partner call with a live model:** NOT TESTED. A caller page is deployed at https://deliveryos-spike-pages.pages.dev (it calls the Testing network; ask "Ask Testing which tests failed in run TR-LED-0412."). Accept the consent card.
+- After the tests: write `docs/validation/<date>-byok-1.txt` (no key material, PASS or FAIL per provider), update `docs/inference-plan.md` section 4.1, commit locally. If Anthropic fails, fall back to OpenRouter plus one other OpenAI-compatible provider. Then delete the saved setups in the browser and revoke or cap the keys.
+- Then close Phase 2: STATUS under 120 lines, `docs/validation/phase2-summary.txt`, final secret scan, STOP POINT 3.
 
 ## Open items
 
 | ID | Item | State |
 | --- | --- | --- |
-| **SPIKE-1** | Pages versus Workers | Gate, Fri 2026-12-18 |
-| **BYOK-1** | BYOK with OpenRouter and Anthropic direct | Gate, Fri 2026-12-18. Whether the entrant's Anthropic organization allows browser calls is UNKNOWN. |
+| **SPIKE-1** | Pages versus Workers | DONE 2026-12-15; Pages chosen (H-7) |
+| **BYOK-1** | BYOK with OpenRouter and Anthropic direct | OPEN. OpenRouter inconclusive (HTTP 429 on free models). Anthropic direct untested; whether the entrant's organization allows browser calls is UNKNOWN. |
 | **RULES-1** | Live rules re-capture. The fetch returned HTTP 403 on 2026-12-15. | PENDING: entrant to paste the page text |
 | **Otari credits** | **ENTRANT TO CONFIRM: were any received? yes/no.** If no, the independence declaration wording needs a fix (not edited here). | PENDING |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |
-| H-7 | Cloudflare product | UNDECIDED, settled by SPIKE-1 |
+| H-7 | Cloudflare product | DECIDED by the entrant: Pages (2026-12-15) |
 | DV-O1, MF-O1, MF-O3, XS-O1, XS-O2, RL-O1 | Spec decisions | DEFERRED to the start of their specs. None blocks Dec 18. |
 | IP-S1 | Scripted router spike | Optional, not a gate. UNVERIFIED. |
 | A-1 to A-5, O-1 to O-5, P-1 | Runtime and contract unknowns | UNKNOWN or UNVERIFIED; settled in `cross-site-integration` |
@@ -47,7 +51,7 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 
 - **D-5 revised:** BYOK is the judge path ("Judges will have their own LLM keys. Fallback is optional.", organizer comment, discussions lines 7-10, not a rule; rules line 106 unchanged). Scripted mode is an OPTIONAL stretch and the **first** scope cut; the health score is the **second**. No funded proxy.
 - D-1 to D-13 with rejected alternatives. TOOL-1.
-- H-1 to H-6 ACCEPTED by the entrant (2026-12-15). H-7 UNDECIDED. H-8 DECIDED: no coded-tool bundle.
+- H-1 to H-6 ACCEPTED by the entrant (2026-12-15). H-7 DECIDED (Pages). H-8 DECIDED: no coded-tool bundle.
 - DH-1 ACCEPTED. IP-D0 and IP-D3 ACCEPTED. IP-D1 and IP-D2 apply only if the scripted mode is kept.
 
 ## Organizer questions (`docs/organizer-qa.md`)
@@ -87,8 +91,8 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 - **P2-1b STOP POINT 1 reached 2026-12-15:** SPIKE-1 written up in `docs/validation/2026-12-15-spike1-h7-recommendation.md`. Recommendation: Cloudflare Pages (all checks pass; Workers NOT tested, no `workers.dev` subdomain). Waiting for the entrant's H-7 decision, then BYOK-1 (task 0b).
 - P2-1a done 2026-12-15: SPIKE-1 Pages half. Test projects `deliveryos-spike-pages` and `deliveryos-spike-pages-control` deployed; evidence in `docs/validation/2026-12-15-spike1-*.txt`. Next: the two Workers deploys, blocked on the entrant registering a `workers.dev` subdomain (no CLI command exists); then the H-7 recommendation (STOP POINT 1).
 
-- P2-2 done 2026-12-15: H-7 recorded (Pages). Testing site built in `sites/deliveryos-testing/` and deployed to https://deliveryos-testing.pages.dev. Official build, `--check`, `check_partner.mjs` (local and deployed, both forms) all exit 0. Real-browser linking check passes against the deployed site (308 on `bridge/` followed by Chrome). Foundation tools and 51 tests green; mutation check proves 5 safeguards. Next: BYOK-1 pages, then STOP POINT 2/3.
+- P2-2 done 2026-12-15: H-7 recorded (Pages). Testing site built in `sites/deliveryos-testing/` and deployed to https://deliveryos-testing.pages.dev. Official build, `--check`, `check_partner.mjs` (local and deployed, both forms) all exit 0. Real-browser linking check passes against the deployed site (308 on `bridge/` followed by Chrome). Foundation tools and 57 tests green (rerun at `eb5d6a5`, clean tree); mutation check proves 5 safeguards. Compliance matrix section L has the evidence (commit `8f74b43`).
 
 ## Resume note
 
-A fresh session re-reads this file and `docs/phase1-gate-report.md`. Work resumes on Friday 2026-12-18 with tasks 0a and 0b, and not before.
+A fresh session re-reads this file and `docs/master-prompt.md`, then resumes BYOK-1 (see "Next step"). Items to flag at STOP POINT 3: H-2a (Direct Upload instead of Git integration, needs the entrant's confirmation); no LICENSE file for our own code; the "No cruse block" build warning is expected; the Workers half of SPIKE-1 was not measured; `callerOrigins` holds the unreserved `https://deliveryos-devops.pages.dev` plus two test origins to remove before submission (SEC-20-cleanup); peer links on the page are deferred; the Testing analysis is rule-based, never call it "AI analysis"; Python's default User-Agent is blocked by Cloudflare (error 1010). The wrangler login is still active; `npx wrangler logout` is optional later.
