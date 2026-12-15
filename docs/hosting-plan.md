@@ -61,7 +61,7 @@ Nothing is deployed and no hosting account exists (`docs/STATUS.md`). This plan 
 
 - R-4 is met by the default `*` (OBSERVED).
 - R-5 cannot be met. Every file gets `*`. All our files are public static files, so nothing private is exposed, but SEC-17 would need a recorded deviation.
-- R-6 cannot be met. The runtime creates the sandbox worker only when it runs a coded-tool bundle (`sandbox.js` lines 36-38 and 66-67, OBSERVED, evidence section 4). Without the CSP, the worker refuses to run tool code: "Refusing to run untrusted tool code" (`sandbox-worker.js` lines 69-74). ASSUMPTION: DeliveryOS ships no coded-tool bundle. No steering file or spec records that, so it needs a decision (H-8). If the assumption holds, the missing CSP fails closed and costs nothing, though it still departs from the skill's hosting instructions. If a coded tool is ever added, GitHub Pages cannot host it.
+- R-6 cannot be met. The runtime creates the sandbox worker only when it runs a coded-tool bundle (`sandbox.js` lines 36-38 and 66-67, OBSERVED, evidence section 4). Without the CSP, the worker refuses to run tool code: "Refusing to run untrusted tool code" (`sandbox-worker.js` lines 69-74). Decided (H-8): DeliveryOS ships no coded-tool bundle (see `docs/architecture.md`). So the missing CSP fails closed and costs nothing, though it still departs from the skill's hosting instructions. If a coded tool is ever added, GitHub Pages cannot host it.
 - R-7 is met: no framing header was seen (OBSERVED).
 - R-8 is only partly met. A `<meta>` CSP is possible, but "This directive [`frame-ancestors`] is not supported in the `<meta>` element" (SOURCED, S-24). Pages other than `bridge/` therefore cannot refuse framing.
 
@@ -346,7 +346,7 @@ Run against each deployed HTTPS origin.
 | H-5 | Early test deploy of the Testing site in Phase 2 | Yes. It settles the unknowns in section 5.4 cheaply. |
 | H-6 | If the fallback is ever used, accept the SEC-17, SEC-19 and SEC-21 deviations | Record them in `docs/decisions.md` at that point |
 | H-7 | Cloudflare Pages or Workers Static Assets | UNDECIDED. Choose before Phase 2 ends, from the SPIKE-1 output (section 8.1). |
-| H-8 | Does DeliveryOS ship a coded-tool bundle? | The plan assumes no (section 3.2). Confirm, or GitHub Pages stops being a usable fallback. |
+| H-8 | Does DeliveryOS ship a coded-tool bundle? | Decided: no coded-tool bundle (see architecture.md) |
 
 ## 10. UNKNOWN and UNVERIFIED items
 
@@ -362,7 +362,6 @@ Run against each deployed HTTPS origin.
 - Whether Cloudflare's free plan is free without a payment card, and what its terms say (no page checked).
 - Whether GitHub organizations are free to create (no page checked).
 - Whether GitHub Pages serves dot-folders when branch-published without `.nojekyll` (S-3 is partial).
-- Whether DeliveryOS ships a coded-tool bundle (ASSUMPTION: no; decision H-8).
 - The default domain forms on Netlify and Vercel.
 - What Netlify's "Private by default until you publish" means for new projects.
 - Whether Vercel Hobby use counts as commercial for a prize entry.

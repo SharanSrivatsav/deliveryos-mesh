@@ -27,6 +27,7 @@ The Q numbers are the ones used in `docs/compliance-matrix.md` and `docs/researc
 | P3 | Q6 | 2026-12-15 | same topic | **UNANSWERED** | The entrant reviews and understands every file and owns the result. All licences are followed. AI-assisted development is disclosed in the submission (our own choice, see Q6). |
 | P4 | Q5 | 2026-12-15 | same topic | **UNANSWERED** | The labelled scripted mode is the default no-key path. A publisher-funded router is an optional add-on that nothing depends on. BYOK is always available. No design depends on Otari credits. |
 | (draft) | Q7 | **Not posted.** Drafted 2026-12-15. | none | **UNANSWERED** | No host change after the deadline. During judging, redeploy only to restore what the video and description show, on the same host. |
+| (draft) | Q5a | **Not posted.** Drafted 2026-12-15. | none | **UNANSWERED** | Scripted mode with `mock: true` stays the planned no-key default, if gate IP-S1 passes (`docs/inference-plan.md` section 3.5). |
 
 ## The post, verbatim
 
@@ -117,6 +118,16 @@ Draft text: *"May the submitted URL's host change after the deadline, and may we
 - **What is ambiguous.** Line 131 bars changes to the Submission, which includes the URL (line 81). It does not say whether the live site behind that URL may be redeployed, or moved to another host at the same URL, during judging. Lines 72 and 106 require the site to keep working until the Judging Period ends.
 - **Deadline for asking.** Line 264 requires the request before the deadline: Monday, January 11, 2027, 8:00 am PT. Post it well before then.
 - **Safe option until a reply exists.** Plan no host change after the deadline. During judging, redeploy only to restore behavior the video and description already show, on the same host, and record each redeploy in `docs/validation/`.
+- **Reply:** none. The question has not been posted.
+
+### Q5a (draft follow-up to Q5): `mock: true` for the scripted mode
+
+Draft text: *"For a clearly labeled no-key scripted mode, may the submitted site's agent-manifest.json set `llm_router.mock: true` with a scripted router on the site's own origin, given that the official agentify-website skill tells authors to use `mock: false` for a real site? Would that affect Stage One?"*
+
+- **Status:** UNANSWERED. **Not posted.** Drafted 2026-12-15.
+- **Why it matters.** The planned scripted mode needs `mock: true` (`docs/inference-plan.md` sections 3 and 3.5). The skill's `references/bundle_and_hosting.md`, "The manifest", says "`mock: false` for a real site". Declaring the scripted router `publisher_funded` instead would tell visitors the site pays for an AI, which is false.
+- **Relation to Q5.** Q5 asks whether a "clearly labeled scripted or mock mode" is acceptable at all. Q5a asks about the manifest flag that mode needs. Post it as a follow-up in the same topic.
+- **Safe option until a reply exists.** Keep `mock: true` with full labeling, if gate IP-S1 passes on Friday 2026-12-18. If a reply says it affects Stage One, stop and decide with the entrant before changing any design.
 - **Reply:** none. The question has not been posted.
 
 ## Reply log

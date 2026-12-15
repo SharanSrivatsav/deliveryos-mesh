@@ -1,92 +1,118 @@
 # DeliveryOS Mesh: project status
 
-Accurate as of commit `3dd6bee` (pushed to `origin/main`). If this file disagrees with the rules or a source file, the source file wins. Update this file at the end of every pass.
+Accurate as of the end of Phase 1 Pass 2 (2026-12-15). This file is committed in the Pass 2 docs commit, which follows `4c7010c`. If this file disagrees with the rules or a source file, the source file wins. Update it at the end of every pass.
 
 ## Phase and pass
 
-- **Phase 1 (Foundation), Pass 1 is DONE and pushed. Pass 2 is NOT started and waits for the user's go-ahead.**
+- **Phase 1 (Foundation), Pass 2 is DONE.** Pass 3 is NOT started and waits for the entrant.
 - No application code exists. `sites/deliveryos-*/` hold only `.gitkeep`.
-- The independence declaration is committed in `3dd6bee`. It is the entrant's declaration, not verified.
+- Nothing in Pass 2 was run against a site of ours. Every design statement in the Pass 2 docs is NOT TESTED.
 
 ## Done, with commits
 
 | Commit | What |
 | --- | --- |
-| `e80e8d7` | Repo structure |
-| `5d0c24b` | Official rules snapshot (`docs/hackathon-rules.md`); `reference/` git-ignored |
-| `1dc32f8` | Phase 0: compliance matrix, submission checklist, judging map, research report |
-| `b4ac45a` | Phase 1 pass 1: 8 steering files, evidence contract (schema and doc), validation evidence, Phase 0 logs, `docs/decisions.md` (TOOL-1), matrix sections J and K, internal deadline January 4 |
-| `8d0a931` | Organizer forum topic link |
-| `1f9eb55` | Posted organizer questions (verbatim, dated 2026-12-15), matrix Q rows, research-report section k note, `hackathon-compliance.md` link |
-| `3dd6bee` | Independence declaration (`organizer-qa.md`, matrix E1 and E2), `docs/STATUS.md`, `.kiro/steering/project-state.md`. Pushed. |
+| `e80e8d7`, `5d0c24b`, `1dc32f8` | Repo structure, rules snapshot, Phase 0 research and compliance docs |
+| `b4ac45a`, `8d0a931`, `1f9eb55`, `3dd6bee`, `91d436f` | Phase 1 Pass 1: steering, evidence contract, organizer Q&A, independence declaration, STATUS |
+| `4c7010c` | Pass 2: `docs/hosting-plan.md`, `docs/validation/2026-12-15-hosting-headers.txt`, Q7 draft |
+| Pass 2 docs commit | `docs/architecture.md`, `sequence-diagrams.md`, `inference-plan.md`, `data-model.md`, `delivery-health-model.md`, H-8 decided, Q5a draft, this file |
 
-## In progress and exact next step
+## Next step: the Friday 2026-12-18 gate
 
-- Nothing is in progress. The working tree was clean after `3dd6bee`.
-- **Next step: Phase 1 Pass 2, deliverable C.** Write these six files in `docs/`, then stop for review: `architecture.md`, `sequence-diagrams.md` (8 Mermaid diagrams), `hosting-plan.md`, `inference-plan.md`, `data-model.md`, `delivery-health-model.md`. Do not start until the user says so.
-- Later in Pass 2, not started: D Kiro specs under `.kiro/specs/` (mesh-foundation, testing-site, devops-site, repo-site, tasks-site, cross-site-integration, demo-and-release). E proposed hooks list. F.2 matrix update, F.3 full `docs/decisions.md`. Gate report with the first three testing-site tasks.
+1. The entrant creates a personal Cloudflare account with two-factor sign-in (`docs/hosting-plan.md` section 7).
+2. Run **SPIKE-1** (Pages versus Workers Static Assets, `docs/hosting-plan.md` section 8.1).
+3. Run **IP-S1** (service-worker scripted router with the unmodified runtime, `docs/inference-plan.md` section 3.3).
+4. Save both outputs under `docs/validation/`. Then decide H-7 and, if IP-S1 fails, IP-D2.
 
-## Decision IDs
+**No other site code starts before both results are saved.**
 
-D-1 to D-13 are rows `DEC-1` to `DEC-13` in `docs/compliance-matrix.md` lines 98-110. `docs/decisions.md` holds only TOOL-1 (line 11) today.
+Remaining Phase 1 work, not started (ASSUMPTION: Pass 3, as the entrant decides): D Kiro specs under `.kiro/specs/`; E hooks proposal; F.2 compliance-matrix update; F.3 full `docs/decisions.md` with IP-D1, DH-1 and H-8; contract v1.1.0 with `metrics[]` (DH-1); the gate report.
 
-- D-1 One submitted URL, DevOps; it passes Stage One alone.
-- D-2 Four genuinely different origins.
-- D-3 `allowed_peers` are real origins; `actions.bridge` on every site with actions; `agent_mcp.available` false; no WebMCP claim.
-- D-4 Official `runtime/` copied unmodified, Apache-2.0 attribution.
-- D-5 No-key path is a labeled scripted mode; a proxy is optional (Q5).
-- D-6 Recommendations are advice; consequential actions are `irreversible` with a UI Approve step; a test proves it.
-- D-7 All data synthetic and labeled simulated.
-- D-8 Rollback is not an agent tool; runs only via `approveAndRollback(approvalId)` from the UI Approve handler.
-- D-9 Star topology: DevOps calls peers; peers never call each other.
-- D-10 Hand-written browser validator for the 27 schema keywords.
-- D-11 JavaScript with JSDoc and `// @ts-check`.
-- D-12 Hand-written SVG charts and system fonts.
-- D-13 Shared code copied into each site with a drift check.
-- TOOL-1 `tools/validate_contract.py` is dev-only Python (`jsonschema` 4.26.0, MIT).
+## Open items
 
-## Organizer questions
+| ID | Item | State |
+| --- | --- | --- |
+| **SPIKE-1** | Pages versus Workers: headers, 404, `.html` redirects, browser check on automated clients | Gate, Friday 2026-12-18 |
+| **IP-S1** | Can a same-origin service worker act as a `mock: true` scripted router for the unmodified runtime? | Gate, Friday 2026-12-18. UNVERIFIED. |
+| **A-1** | How faithfully a live model relays a peer answer into `website_record_peer_response`. That text is relayed by the model, not proof of the peer's exact words. | UNKNOWN. Measure in Phase 2. |
+| **DH-1** | Peer health metrics: contract v1.1.0 adds `metrics[]`. Schema not written yet. The health score is the first scope cut. | ACCEPTED |
+| H-7 | Cloudflare Pages or Workers Static Assets | UNDECIDED until SPIKE-1 |
+| IP-D1 | `mock: true` on the submitted site, against the skill's "`mock: false` for a real site" | Proposed, if IP-S1 passes. Q5a drafted. |
+| A-2 to A-4 | Trace signals for failed calls and consent; whether a hostile answer can stop the recorder call | UNVERIFIED or NOT TESTED |
+| O-1 to O-5 | Contract open items (`specs/evidence-contract.md` section 11) | UNKNOWN |
+| P-1 | Whether the build accepts a partner origin missing from `allowed_peers` | UNVERIFIED |
 
-One Devpost topic, posted 2026-12-15 (entrant wrote "15-12-26", read as day-month-year): `forum_topics/46206`. Verbatim text in `docs/organizer-qa.md`. All **UNANSWERED as reported by the entrant**. The assistant cannot read the topic (HTTP 403).
+## Decisions
 
-| Q | Post | Topic | Safe option in force |
-| --- | --- | --- | --- |
-| Q1 | P2 | One submitted URL for four sites | DevOps passes alone |
-| Q3 | P1 | Employee eligibility | Employee Prize only; no employer or non-public resources |
-| Q4 | P2 | Peers assessed for Stage One? | All four built to the same standard |
-| Q5 | P4 | Default inference, Otari credit limits | Scripted mode default; proxy optional; nothing depends on credits |
-| Q6 | P3 | AI coding tools | Entrant reviews and owns every file; AI use disclosed |
+- **D-1 to D-13** are compliance-matrix rows DEC-1 to DEC-13 (`docs/compliance-matrix.md`). In brief:
+  - D-1: one URL, DevOps.
+  - D-2: four distinct origins.
+  - D-3: manifest rules.
+  - D-4: runtime unmodified.
+  - D-5: labeled scripted no-key mode.
+  - D-6: humans approve consequential actions.
+  - D-7: all data simulated.
+  - D-8: rollback is not an agent tool.
+  - D-9: star topology.
+  - D-10: hand-written validator.
+  - D-11: JSDoc and `@ts-check`.
+  - D-12: SVG charts and system fonts.
+  - D-13: shared code copied with a drift check.
+- **TOOL-1** (`docs/decisions.md`): dev-only Python contract check.
+- **Hosting** (`docs/hosting-plan.md` section 9):
+  - H-1: Cloudflare primary, with GitHub Pages as fallback before the submission is final only.
+  - H-7: Pages versus Workers is UNDECIDED.
+  - H-8 is decided: no coded-tool bundle.
+  - H-2 to H-6 are recommendations awaiting the entrant.
+- **Inference** (`docs/inference-plan.md` section 7):
+  - IP-D1: `mock: true` if IP-S1 passes.
+  - IP-D2: fallback, decided only if IP-S1 fails.
+  - IP-D3: no funded proxy while Q5 is unanswered.
+  - IP-D4: keep the template's BYOK default.
+- **Health:** DH-1 ACCEPTED, as above.
+
+## Organizer questions (`docs/organizer-qa.md`)
+
+| Q | State |
+| --- | --- |
+| Q1, Q3, Q4, Q5, Q6 | Posted 2026-12-15 in forum topic 46206. **UNANSWERED** as reported by the entrant. The assistant cannot read the topic (HTTP 403). |
+| Q7 | Drafted 2026-12-15: host changes and redeploys after the deadline. **Not posted. UNANSWERED.** |
+| Q5a | Drafted 2026-12-15: `mock: true` for scripted mode versus the skill's `mock: false`. **Not posted. UNANSWERED.** |
 
 Q2 was withdrawn.
 
-## Open risks and UNKNOWN items
-
-- Contract open items (`specs/evidence-contract.md` lines 636-640): O-1 where peers publish capability ids; O-2 whether a model emits exactly one valid JSON object; O-3 how a real peer timeout is enforced; O-4 any hook between a peer answer and the calling model; O-5 whether the model can alter the request text.
-- UNKNOWN: bridge-frame storage partitioning; host headers and CSP support; whether the build accepts a manifest without a `cruse` block; whether CRLF breaks `build_network.mjs --check`; dark theme over runtime light defaults; whether the official validation script is published; licenses of the four `jsonschema` dependencies; whether Kiro is an AWS product and AWS counts as a Partner (rules section 2).
-- Validator rules S-1 to S-11 are designed, not implemented.
-- The edited runtime runs `read` and `write` actions without a dialog (spec 3.1 gap). Only `irreversible` prompts.
-- Otari credits are "limited to the first 100 registrants" (official README). The independence wording "provided to all entrants" needs the entrant's check.
-- No hosting or model-provider account exists yet.
-- Four polished sites is a large scope for one entrant.
-
 ## Facts never to forget
 
-- Submission ends **Monday, January 11, 2027, 8:00 am PT** (`docs/hackathon-rules.md` line 9). It cannot change afterward.
-- Internal deadline: **January 4, 2027** (`docs/master-prompt.md` line 53).
-- Judging ends Jan 18, 2027, 5:00 pm PT. All sites stay public, free, no login until then.
-- **DevOps is the single submitted URL.** Four distinct origins.
-- Official runtime unmodified. Scripted mode always labeled; never presented as live AI.
-- Rollback runs only via the UI Approve click. All data synthetic and labeled.
-- Never push. Never commit without being told. Never claim "verified" without saved output. Never invent values; mark UNKNOWN and ask.
-- Spec target: MVP Profile 0.2 at `fd872b9`, compatible with 0.3.
+- **Deadlines.**
+  - Submission ends **Monday, January 11, 2027, 8:00 am PT** (`docs/hackathon-rules.md` line 9). The Submission cannot change afterward except as rules line 135 permits.
+  - Internal deadline: **January 4, 2027**.
+  - Judging ends Monday, January 18, 2027, 5:00 pm PT. Every site stays public, free and login-free until then.
+- **Hosting.**
+  - **DevOps is the single submitted URL.** Four distinct origins.
+  - No fallback host can rescue the submitted URL after the deadline.
+- **Runtime and evidence.**
+  - The official runtime is unmodified.
+  - A peer's answer reaches the DevOps model before our code can validate it. Containment is the defense (`docs/architecture.md` section 8).
+- **Labeling.**
+  - Scripted mode is always labeled and never presented as live AI.
+  - All data is synthetic and labeled simulated.
+- **Approval.** The rollback runs only from a trusted Approve click.
+- **Ways of working.**
+  - Never push without asking.
+  - Never commit without being told.
+  - Never claim "verified" without saved output.
+  - Never invent values. Mark them UNKNOWN and ask.
+- **Spec target.** MVP Profile 0.2 at `fd872b9`, compatible with 0.3.
 
 ## File map
 
-- `docs/master-prompt.md` build instructions. `docs/hackathon-rules.md` official rules.
-- `docs/compliance-matrix.md` rows, evidence, D-1 to D-13 (section J), EV-1 to EV-7 (section K).
-- `docs/organizer-qa.md` posted questions and reply log. `docs/decisions.md` tool decisions.
-- `docs/research-report.md` Phase 0 research. `docs/judging-map.md`. `docs/submission-checklist.md`.
-- `docs/validation/` saved evidence and `phase0/` logs.
-- `specs/evidence-contract.md` and `.schema.json` the cross-site contract. `tools/validate_contract.py` dev check.
-- `.kiro/steering/` 8 files plus `project-state.md`. Always: product-vision, architecture-standards, security-requirements, hackathon-compliance, project-state.
-- `reference/agentic-web` read-only official clone (git-ignored). Original at `D:\agentic-web-official`.
+- **Instructions and rules:** `docs/master-prompt.md`, `docs/hackathon-rules.md`.
+- **Compliance and decisions:** `docs/compliance-matrix.md`, `docs/decisions.md`, `docs/organizer-qa.md`.
+- **Phase 0:** `docs/research-report.md`, `docs/judging-map.md`, `docs/submission-checklist.md`.
+- **Pass 2 design:**
+  - `docs/hosting-plan.md`, `docs/architecture.md` and `docs/sequence-diagrams.md`.
+  - `docs/inference-plan.md`, `docs/data-model.md` and `docs/delivery-health-model.md`.
+- **Evidence:** `docs/validation/`, including `2026-12-15-hosting-headers.txt` and the `phase0/` logs.
+- **Contract:** `specs/evidence-contract.md` and `.schema.json` (v1.0.0). `tools/validate_contract.py` is the dev-only check.
+- **Steering:** `.kiro/steering/`, 9 files. Always included: product-vision, architecture-standards, security-requirements, hackathon-compliance, project-state.
+- **Official repo:** `reference/agentic-web`, a read-only clone, git-ignored.
