@@ -41,7 +41,7 @@ flowchart LR
     G[Repo files and bridge]
     K[Tasks files and bridge]
   end
-  M[Model router: scripted, BYOK or funded]
+  M[Model router: BYOK, or optional scripted mode]
   V --> P
   P <--> R
   P <--> S
@@ -73,7 +73,7 @@ flowchart LR
 | Peer shared reads | A hidden frame loading `bridge/action-bridge.html` from the peer origin | SOURCED (skill `bundle_and_hosting.md`, "Static hosting") |
 | Orchestration, validation, RCA assembly, health scoring, approvals | DevOps page code (JavaScript modules), never a model | NOT TESTED |
 | Incidents, investigations, communication history, approvals, audit log, settings | DevOps origin storage: `localStorage` or IndexedDB, key `deliveryos.deliveryos-devops.<store>`, each with `schemaVersion` | NOT TESTED (architecture-standards section 5) |
-| Model calls | The router the DevOps runtime selects: scripted, BYOK or an optional funded proxy | `docs/inference-plan.md` |
+| Model calls | The router the DevOps runtime selects: BYOK, the judge path, or the optional scripted mode. No funded proxy is planned. | `docs/inference-plan.md` (D-5 revised 2026-12-15) |
 | Anything after the tab closes | Nothing. Spec section 1.1: "The browser runtime operates for the lifetime of the page." | SOURCED (spec, quoted in `docs/research-report.md` section h) |
 
 ## 4. Anatomy of one site
@@ -90,7 +90,7 @@ Every site follows the skill's output layout (`architecture-standards.md` sectio
 | `runtime/` | The official runtime, byte for byte (D-4). | NOT TESTED (copy and byte check come in Phase 2) |
 | `shared/` | Copied from the repository's `shared/`: the contract validator, content policy, design tokens, evidence card, logger, clock. A drift check guards the copies (D-13). | NOT TESTED |
 | `data/` | The site's own slice of seed data, simulated (`docs/data-model.md` section 8). | NOT TESTED |
-| Scripted router (service worker) | Answers model calls in scripted mode, on the site's own origin (`docs/inference-plan.md` section 3). | NOT TESTED. Feasibility UNVERIFIED until gate IP-S1, which runs on Friday 2026-12-18 with SPIKE-1, before any other site code. |
+| Scripted router (service worker) | OPTIONAL stretch, and the first scope cut (D-5 revised). If built, it answers model calls in scripted mode on the site's own origin (`docs/inference-plan.md` section 3). | NOT TESTED. Feasibility UNVERIFIED (IP-S1, optional, no longer a gate). |
 
 ## 5. DevOps components
 
@@ -105,7 +105,7 @@ Every site follows the skill's output layout (`architecture-standards.md` sectio
 | Call deadline | A timer per pending request. When it fires, page code writes a `caller_synthesized` `timeout` response (SEC-27). | Page code | NOT TESTED |
 | Evidence store | Holds only validated findings and recommendations, per correlation. | Page code | NOT TESTED |
 | RCA builder | Assembles root cause, confidence, impact and next steps from validated findings. Every statement cites finding ids. Model prose is shown apart and labeled "model-written, unverified". | Page code with model prose beside it | NOT TESTED |
-| Health engine | `docs/delivery-health-model.md`. It is the first scope cut if the schedule slips (DH-1). | Page code | NOT TESTED |
+| Health engine | `docs/delivery-health-model.md`. It is the second scope cut if the schedule slips, after the scripted mode (DH-1, D-5). | Page code | NOT TESTED |
 | Approval gate | `approveAndRollback(approvalId)`: the only path to the simulated rollback (SEC-11 to SEC-14). | Page code | NOT TESTED |
 | Audit log | Append-only records of approvals, rejections, escalations, executions and every cross-site call. | Page code | NOT TESTED |
 | Timeline | Built only from events that happened: history records plus runtime trace events (section 9). | Page code | NOT TESTED |
@@ -141,7 +141,7 @@ This is the weakest point of the design, so it is stated plainly.
 
 - **The peer's answer reaches the DevOps model before our code can validate it.** The runtime hands it to the model as a tool result (step 6). Site code is not in that path. We do not modify the runtime (D-4), so we cannot filter it there. Contract open item O-4 asks whether a hook exists. Until one is found, assume none. (SOURCED, `specs/evidence-contract.md` section 7; containment in section 8 below.)
 - **Page code does not receive the full answer from the runtime on its own.** The runtime publishes its trace on `window.__nsweb.trace` (`runtime/index.js` line 113), a `TraceBus` that dispatches each event (`runtime/trace.js` line 22). For a partner call it records only `responsePreview: result.text.slice(0, 300)` (`runtime/engine.js` line 675), and for a network run `answerPreview: result.text.slice(0, 300)` (line 615). 300 characters cannot hold a response of up to 16,384 bytes. (SOURCED, `be495ff`. What the events contain at run time is NOT TESTED.)
-- **So the full answer reaches page code only if the DevOps agent passes it to `website_record_peer_response`, and what arrives there is relayed by the model, not proof of the peer's exact words.** In scripted mode the script is designed to copy the text exactly, but that is still a relay, not proof (NOT TESTED). With a live model, the model might shorten, alter or omit it, or skip the call after reading a hostile answer. Rule S-5 catches changed ids, not changed words. The trace preview gives a 300-character cross-check of the start of the text (NOT TESTED). How faithfully a live model copies the answer is UNKNOWN (open item A-1).
+- **So the full answer reaches page code only if the DevOps agent passes it to `website_record_peer_response`, and what arrives there is relayed by the model, not proof of the peer's exact words.** If the optional scripted mode is built, its script is designed to copy the text exactly, but that is still a relay, not proof (NOT TESTED). With a live model, the model might shorten, alter or omit it, or skip the call after reading a hostile answer. Rule S-5 catches changed ids, not changed words. The trace preview gives a 300-character cross-check of the start of the text (NOT TESTED). How faithfully a live model copies the answer is UNKNOWN (open item A-1).
 - **What page code can see reliably** is that a partner call started and ended, and when. It gets this from trace spans `remote_fetch` (`engine.js` lines 472 and 494) and `remote_call` (lines 650 and 675). The timeline and the call deadline use these. Whether the span fields carry an error status for a failed call is UNVERIFIED (A-2).
 
 ## 8. Containment: what a hostile answer can and cannot do
@@ -186,7 +186,7 @@ Stored state is treated as untrusted on load. It is versioned and falls back to 
 
 **Hosting.** Cloudflare is the primary host, with the product UNDECIDED between Pages and Workers Static Assets (H-7, decided by SPIKE-1 before Phase 2 ends). GitHub Pages is the fallback, usable only before the submission is final. No fallback can rescue the submitted URL after January 11, 2027, 8:00 am PT. Details and sources: `docs/hosting-plan.md` sections 4 and 6.
 
-**Inference.** The no-key default is a labeled scripted mode. BYOK is always available. A publisher-funded router is optional and is built only if Q5 allows it. Details: `docs/inference-plan.md`.
+**Inference (D-5 revised 2026-12-15).** "Judges will have their own LLM keys. Fallback is optional." That is SOURCED from an organizer comment (`docs/validation/2026-12-15-devpost-discussions.txt` lines 7-10, an entrant-copied file). It is not a rule, and rules line 106 is unchanged. BYOK is the judge path, gated by BYOK-1 on Friday 2026-12-18 with SPIKE-1. The labeled scripted mode is an OPTIONAL stretch and the first scope cut. No publisher-funded router is planned. Details: `docs/inference-plan.md`.
 
 **No coded tools (H-8).** The entrant's instruction of 2026-12-15 sets H-8 to "no coded-tool bundle". No site ships one, so the runtime's sandbox worker never starts (`runtime/sandbox.js` lines 36-38 and 66-67, OBSERVED in `docs/validation/2026-12-15-hosting-headers.txt` section 4). `docs/hosting-plan.md` section 9 records the decision.
 
@@ -216,5 +216,7 @@ Stored state is treated as untrusted on load. It is versioned and falls back to 
 | O-1 to O-5 | Contract open items (`specs/evidence-contract.md` section 11) | UNKNOWN |
 | H-7 | Cloudflare Pages or Workers Static Assets (`docs/hosting-plan.md` section 9) | UNDECIDED |
 | H-8 | Coded-tool bundle: none, per the entrant's instruction of 2026-12-15. Recorded in `docs/hosting-plan.md` section 9. | Decided by the entrant |
-| IP-S1 | Whether the scripted router can be a service worker the unmodified runtime talks to (`docs/inference-plan.md` section 3.3). It is a gate: it runs on Friday 2026-12-18 with SPIKE-1, before any other site code. | UNVERIFIED |
-| DH-1 | Peer inputs to the health score. ACCEPTED 2026-12-15 by the entrant: contract v1.1.0 adds `metrics[]` (`docs/delivery-health-model.md` section 6). The schema change is not made yet. The health score is the first scope cut. | ACCEPTED |
+| BYOK-1 | BYOK works from a static site with at least two providers (`docs/inference-plan.md` section 4.1). It is a gate on Friday 2026-12-18, run with SPIKE-1. | NOT TESTED |
+| IP-S1 | Whether the scripted router can be a service worker the unmodified runtime talks to (`docs/inference-plan.md` section 3.3). It is optional and no longer gates site code (D-5 revised). | UNVERIFIED |
+| DH-1 | Peer inputs to the health score. ACCEPTED 2026-12-15 by the entrant: contract v1.1.0 adds `metrics[]` (`docs/delivery-health-model.md` section 6). The schema change is not made yet. The health score is the second scope cut, after the scripted mode. | ACCEPTED |
+| A-5 | Stage 1 "checks that the page asks before an irreversible one" (discussions file line 243). The registered `irreversible` rollback action therefore needs a confirmation dialog in `site.js` as well as the Approve flow. | SOURCED (entrant-copied file); NOT TESTED |

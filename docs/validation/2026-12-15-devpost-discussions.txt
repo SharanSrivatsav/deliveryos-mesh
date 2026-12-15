@@ -1,0 +1,281 @@
+Copied by entrant from Devpost discussions on 2026-12-15 (manual copy-paste, no URLs, no capture time)
+Will judges test with their own API key?
+Our in-browser assistant runs on the visitor's own Otari key and shows 'API key required' without one. Will judges have a key to test with, or should we provide a fallback demo path so the core flow is visible without a key?
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   about 14 hours ago
+
+Judges will have their own LLM keys. Fallback is optional.
+
+Clarification: does "a voiceover tool is fine" (office hour Q&A) allow AI/TTS narration in the demo video?
+Hi organizers,
+
+I need written clarification on the demo video narration requirement, because two official sources say different things:
+
+1. The rules page ("What to Submit") says the video *"must include the Entrant explaining the Project (not AI generated)."*
+2. The office hour Q&A summary (24 Nov) answered Q7 with: *"A voiceover tool is fine."*
+
+My question: if I use a text-to-speech voiceover tool to narrate my demo video — with footage of the project running in the browser, demonstrated by me — does that satisfy the requirement? Or must the explanation be spoken in my own recorded voice?
+
+Please confirm in writing which of the two governs, so I can produce a compliant video before the 11 January deadline. Thank you.
+
+— Erwin
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   21 days ago
+
+Clarification: voice over is fine. Feel free to use a text-to-speech voiceover tool.
+The "not AI generated" rule applies to the images themselves: we want to see real footage of the project running in a browser, and NOT an AI generated video of a website.
+
+
+
+Georges-Hendrik Olouwatobi ZOUNON
+Georges-Hendrik Olouwatobi ZOUNON   •   21 days ago
+
+AI
+Are participants allowed to use AI coding assistants to build their project?
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   21 days ago
+
+Yes
+
+
+
+Komal Vardhan Lolugu   •   16 days ago
+
+Is a public source repo required, or is the public site enough?
+Hi, a quick clarification on open source.
+
+The Resources FAQ says "you can use any model or API, as long as your project itself is open source." The Official Rules list the submission requirements (public site URL, the network JSON, a runtime file, an interface, description, video, screenshots) but don't mention a source repository.
+
+My site is static, so its HTML, JavaScript, agent networks and instructions are all served publicly and readable by anyone. My question:
+
+1. Is that enough, or do you also expect a public repository with the full source (build scripts, tests)?
+2. If a repository is expected, does it need to be public by the submission deadline, or only at the time judging starts?
+3. Is any particular license expected?
+
+Thanks!
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   15 days ago
+
+1. Yes that's enough. No need to open source your repo.
+2. N/A: no repo is required
+3. N/A: no repo is required
+We've updated the Resources FAQ to remove "as long as your project itself is open source".
+
+
+ Back to all discussions
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi   •   12 days ago
+
+Video language: Arabic narration by the entrant with English subtitles, is it eligible?
+Our AgentPassport demo video is narrated in Arabic by me, the actual entrant, using my own natural voice, with accurate English subtitles throughout.
+
+Does this fully satisfy the hackathon's video submission requirements, or must the spoken narration itself be in English?
+
+We can also provide a complete English transcript if required.
+
+Please confirm whether our current video is eligible without re-recording the narration.
+
+2 comments
+ Email me when new comments are added
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi   •   12 days ago
+
+Hello,
+
+During today's Open Agentic Web Challenge office hours, I asked whether our AgentPassport demo video, narrated in Arabic using my own natural voice with accurate English subtitles throughout, satisfies the submission requirements.
+
+A meeting guest responded positively, but I would appreciate official confirmation from the organizing team.
+
+Could you please confirm whether Arabic narration with English subtitles is acceptable, or whether spoken English narration is mandatory?
+
+Thank you for your clarification.
+
+
+Olivier Francon
+Olivier Francon Manager   •   12 days ago
+
+I confirm Arabic narration with English subtitles is acceptable. Thanks!
+
+ Back to all discussions
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi   •   12 days ago
+
+Video language: Arabic narration by the entrant with English subtitles, is it eligible?
+Our AgentPassport demo video is narrated in Arabic by me, the actual entrant, using my own natural voice, with accurate English subtitles throughout.
+
+Does this fully satisfy the hackathon's video submission requirements, or must the spoken narration itself be in English?
+
+We can also provide a complete English transcript if required.
+
+Please confirm whether our current video is eligible without re-recording the narration.
+
+2 comments
+ Email me when new comments are added
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi
+Ahmed Abdel Fattah Kamal Hassanein Alsharqwi   •   12 days ago
+
+Hello,
+
+During today's Open Agentic Web Challenge office hours, I asked whether our AgentPassport demo video, narrated in Arabic using my own natural voice with accurate English subtitles throughout, satisfies the submission requirements.
+
+A meeting guest responded positively, but I would appreciate official confirmation from the organizing team.
+
+Could you please confirm whether Arabic narration with English subtitles is acceptable, or whether spoken English narration is mandatory?
+
+Thank you for your clarification.
+
+
+Olivier Francon
+Olivier Francon Manager   •   12 days ago
+
+I confirm Arabic narration with English subtitles is acceptable. Thanks!
+
+
+Submission form bug: Employee of Cognizant/Mozilla/AWS checkbox is required with no "No" option
+Hi organizers, on the Additional info step of the submission form, the field "Are you or any of your team members an employee of Cognizant, Mozilla or AWS?" is currently a single required checkbox with no Yes/No choice. Non-employees cannot leave it unchecked without blocking final submission ("Please complete required fields in Additional info before submitting"). Could you please change this field to a Yes/No selection or make the checkbox optional? Thank you!
+
+1 comment
+ Email me when new comments are added
+Paul Edward Jarratt
+Paul Edward Jarratt Manager   •   6 days ago
+
+Apologies, we have now made this field optional.
+
+
+
+ Back to all discussions
+Jaymin Patel
+Jaymin Patel   •   5 days ago
+
+Are coded-tool bundles allowed? build_network --check rejects class tools
+Hi! I'd like to use sly_data (private context) between agent networks in my open agentic website. For example, a utility's agent hands a customer's new address to a partner city's agent, and a tool in the partner's network checks it without the address ever reaching the LLM.
+
+The MVP spec seems to allow this:
+
+§3.3 lists an "Optional coded-tool bundle: self-contained JavaScript module… run in an isolated browser Web Worker"
+§5 says private-context fields pass to a peer only when "explicitly named… under an applicable allow rule"
+
+The runtime in skills/agentify-website/runtime supports it too: coded_tools.bundle in the manifest, the Web Worker sandbox, and allow.to_downstream.sly_data.
+
+However, build_network.mjs --check (at the latest commit) fails any network that has a coded tool: "toolbox/class tools cannot run in a static browser bundle. Use a website action or an MCP URL."
+
+Questions:
+
+Will a site that uses a coded-tool bundle pass the Stage 1 conformance check, or will the upcoming validation script reject it the way build_network --check does?
+If coded tools aren't accepted, is passing sly_data to an MCP server on the partner's origin (through http_headers) the recommended way to show private context crossing between networks?
+
+Thanks!
+
+1 comment
+ Email me when new comments are added
+Noravee
+Noravee Manager   •   20 minutes ago
+
+Hi! Thanks for reading the spec so closely.
+
+**1. Will coded tools pass the Stage 1 check?** Yes. The spec makes coded tools optional (§2.2, §3.3, §5), and the check follows the spec, not `build_network.mjs`.
+
+- The check warns only when a network has a coded tool (an entry with `class`) but the manifest declares no `coded_tools.bundle`.
+- A coded tool that an agent lists counts as the site's grounded capability.
+
+`build_network.mjs --check` is the agentify-website skill's build check, not the conformance check. It's stricter because the skill's template is made for hosts like GitHub Pages, where coded tools can't run. You can write your network file without it.
+
+Before you choose coded tools, three things to know:
+
+- **Hosting.** The sandbox needs `runtime/sandbox-worker.js` served with a Content-Security-Policy header. "Static hosting" in `skills/agentify-website/references/bundle_and_hosting.md` explains how. GitHub Pages can't send that header, so there the tool is refused. If nothing else grounds the page, the page check then fails.
+- **The calling site needs the header too.** The worker comes from the site the visitor is on. So the city's coded tool runs only if the utility's site also sends the header, and the city must serve its bundle with CORS.
+- **No network access, public code.** The tool runs in the visitor's browser and can't make network requests. Its bundle is public. It can check the address against data inside the bundle, but not against the city's own records.
+
+For the private field to reach the tool, two rules must name it:
+
+- the utility's calling agent, in `allow.to_downstream.sly_data`;
+- the coded tool's own entry, in its `allow` block. In this runtime a coded tool gets only the fields its entry names.
+
+**2. Is MCP with `http_headers` the recommended way?** No. sly_data reaches an MCP server only as HTTP headers, from `sly_data.http_headers[]`. Those are for the server's credentials, such as an auth token. They aren't a way to pass data. The MCP tool's arguments are what the model writes, so an address sent that way would go through the model.
+
+To pass the address without the model seeing it, use a site action on the city's site:
+
+- The city registers an action whose `slyData.reads` names the field, and the city's agent lists it.
+- The utility's calling agent forwards the field with `allow.to_downstream.sly_data`.
+- The call runs on the city's own page through the action bridge, so it can use the city's own backend. The model sees only the result.
+- The harbor tours example (`examples/harbor_tours_agentified/bridge/`) passes a private booking code this way. See "Keep private values from the model" in `skills/agentify-website/references/site_actions.md`.
+- Offer the action, or another tool, on the city's own page too, since the Stage 1 check grounds each site on its own page.
+
+A coded tool works as well, with the hosting points in part 1.
+
+PRushi00 Rushi   •   4 days ago
+
+Which validation script is the official Stage One check, and what format must actions.json use?
+Hello organisers,
+
+The 24 Nov office hour mentioned that an actions.json is needed when agents act on a site, and that validation scripts are in skills/agentify-website/scripts in the agentic-web repo (for example build_network.mjs --check and check_partner.mjs).
+
+1. Which script, or scripts, is the official Stage One check?
+2. What is the required path and format of actions.json?
+3. Will a simpler official validator be released before the deadline, and if so, when?
+
+Thank you.
+
+1 comment
+ Email me when new comments are added
+Noravee
+Noravee Manager   •   4 days ago
+
+1. Neither. build_network.mjs --check and check_partner.mjs are the agentify skill's build and test helpers. They still catch a lot, as the README says, but build_network.mjs also enforces the skill's own conventions, so it can flag things the spec allows. The official Stage 1 check is the validation script the README promises. It isn't in the repo yet. Participants and judges will run the same script.
+
+2. No actions.json is required, and the spec defines no such file. The spec asks a site to register each action with the browser runtime, with its handler (§1.2, §3.1). With the reference runtime, put an actions block in agent-manifest.json:
+- "version": 1
+- "module": a script on your own origin that exports registerActions
+- "agentTools": the actions your agents may call. Each one becomes a website_ tool.
+- "bridge": "./bridge/action-bridge.html", if other sites will call your network. Without it, a calling site waits 10 seconds, asks its visitor to open a popup, and your network never runs.
+Start from the skill's templates/agent-manifest.json, templates/site-actions.js and references/site_actions.md. List each website_ in the tools of every agent that calls it, and the skill's build adds the matching toolbox entry to the network file. A copy of runtime/ from before 11 December stops such an agent with "Duplicate website tool", so you, and any site that calls yours, need the current one. Set each action's effect carefully, since Stage 1 checks that the page asks before an irreversible one.
+
+3. An official validation script will be in this repo before the challenge deadline, as the README says. We can't give a date yet. You run it on your site's URL, and its guide lists what Stage 1 checks. We'll announce it when it's in. After that, it changes only for critical bug fixes, each announced.
+
+
+
+Demo video narration requirement
+Our demo is a 56-second screen recording of the live site. Does the narration need to be the entrant's own voice, or is a clear voiceover explaining what we built, who it's for, and showing real data enough? Is there a preferred length?
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   about 15 hours ago
+
+A clear voiceover is enough. Video should be less that 2 minutes. There's no minimum length requirement.
+
+
+
+Where to enter the Otari credit email?
+We received the Mozilla Otari credit voucher note, but I couldn't find a dedicated Otari email field in the Devpost draft. Where should we enter it so the credit is applied?
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   about 14 hours ago
+
+Clicking the link takes you to the otari.ai page where you can redeem the voucher in your account, but apparently all the credits have already been claimed.
+
+
+
+Will judges test with their own API key?
+Our in-browser assistant runs on the visitor's own Otari key and shows 'API key required' without one. Will judges have a key to test with, or should we provide a fallback demo path so the core flow is visible without a key?
+
+1 comment
+ Email me when new comments are added
+Olivier Francon
+Olivier Francon Manager   •   about 14 hours ago
+
+Judges will have their own LLM keys. Fallback is optional.

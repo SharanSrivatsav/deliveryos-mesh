@@ -1,0 +1,50 @@
+DeliveryOS Mesh: runtime clone HEAD, 2026-12-15 (UTC)
+
+Purpose: record which official checkout the runtime copies will come from. A forum reply
+(docs/validation/2026-12-15-devpost-discussions.txt line 243, line 242 before the header
+line was added) says runtime copies from before 11 December fail with "Duplicate website tool".
+The clone was not modified. Command 3 only reads the remote ref.
+utc: 2026-12-15T16:31:32Z
+project repo commit: ab45ae3 (dirty: True)
+node: v24.18.0
+
+=== command 1 (requested)
+cwd: D:\deliveryos-mesh\reference\agentic-web
+command: git log -1
+exit: 0
+commit be495ff20bb06af2034dd466513d21cba6d7f4e5
+Merge: bbd9712 0d81292
+Author: Noravee <150005712+Noravee@users.noreply.github.com>
+Date:   Mon Dec 14 06:01:00 2026 -0800
+
+    Merge pull request #213 from KomalSrinivasan/fix/192-redact-key
+
+    Remove the visitor's key from a provider's error reply
+
+=== command 2 (extra: last commit that touched the runtime folder)
+cwd: D:\deliveryos-mesh\reference\agentic-web
+command: git log -1 --format='%h %cI %s' -- skills/agentify-website/runtime
+exit: 0
+0d81292 2026-12-13T21:15:10+05:30 Remove the visitor's key from a provider's error reply
+
+=== command 3 (extra: is the clone current with upstream main?)
+cwd: D:\deliveryos-mesh\reference\agentic-web
+command: git ls-remote https://github.com/cognizant-ai-labs/agentic-web refs/heads/main
+exit: 0
+9fd1342f0d7886870e56e4c71dad7f695631a347	refs/heads/main
+local clone HEAD (git rev-parse HEAD): be495ff20bb06af2034dd466513d21cba6d7f4e5
+
+=== check 4 (extra: what changed upstream since the clone)
+utc: 2026-12-15T16:33:41Z
+method: web fetch (not a shell command) of
+  https://api.github.com/repos/cognizant-ai-labs/agentic-web/compare/be495ff20bb06af2034dd466513d21cba6d7f4e5...9fd1342f0d7886870e56e4c71dad7f695631a347
+  then regex extraction of "ahead_by", "behind_by", "total_commits" and every "filename"/"status" pair
+  from the saved response (113,655 bytes). The response itself is not stored in this repository.
+ahead_by: 21
+behind_by: 0
+total_commits: 21
+--- files
+modified docs/agentic_websites.md
+reading: upstream main is 21 commits ahead of the clone, and only docs/agentic_websites.md changed.
+No file under skills/agentify-website/runtime changed, so a runtime copied from be495ff matches upstream
+main 9fd1342 for the runtime folder as of this check.
