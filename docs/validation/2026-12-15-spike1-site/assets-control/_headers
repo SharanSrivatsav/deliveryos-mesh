@@ -1,0 +1,22 @@
+# CONTROL VARIANT: block 1 (the removal of Access-Control-Allow-Origin) is deliberately absent.
+# 2. CORS on the six public agent files only (R-4).
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/deliveryos_testing.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+
+# 3. Coded-tool sandbox (R-6, SEC-18).
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+# 4. Page CSP on "/" only, never "/*" (so it cannot reach sandbox-worker.js or bridge/).
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'

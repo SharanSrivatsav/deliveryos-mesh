@@ -1,0 +1,105 @@
+DeliveryOS Mesh: upstream check for a published official validation script and runtime changes
+time (UTC): 2026-12-15 17:47:48
+working directory: d:\deliveryos-mesh
+tested commit (this repo): cf1af30 ; dirty tree: False
+node: v24.18.0
+
+command 1: git ls-remote https://github.com/cognizant-ai-labs/agentic-web refs/heads/main
+4d220d407d544ef53e53922edd5831db558bbdf4	refs/heads/main
+exit code: 0
+
+command 2: GET https://api.github.com/repos/cognizant-ai-labs/agentic-web/compare/be495ff20bb06af2034dd466513d21cba6d7f4e5...4d220d407d544ef53e53922edd5831db558bbdf4
+status: ahead ahead_by: 61 behind_by: 0 total_commits: 61
+files changed in the range (count 1; API may cap at 300):
+  modified  docs/agentic_websites.md
+commit subjects in the range:
+  dd88873 Add AgentContract to the Agentic Websites directory
+  6b0d4f0 Add Pinjam Aman and Cek Izin Pindar
+  f044085 Add RightsMesh Desk and StatuteClock to Agentic Websites
+  64fef0e Preserve the complete Agentic Websites directory
+  0ac8ae7 List Forge Arena in Agentic Websites
+  c059b80 Add Svitlo Planner and Power Corner (demo) to the agentic websites list
+  b120f0a Add SpecDrift Desk to docs/agentic_websites.md
+  f6015ee docs: add Prazo Certo to agentic websites (after AccordWeb)
+  5d81b35 Merge pull request #216 from DesignMaster-Solutions/add-prazo-certo
+  5b9eed5 Merge branch 'main' into patch-1
+  3c2fbf3 Merge pull request #217 from zainal-abidin-assegaf/patch-1
+  a4c035e Merge branch 'main' into add-rightsmesh-directory
+  b9e4804 Merge pull request #218 from iksanpolo/add-rightsmesh-directory
+  9a3bb1e Merge branch 'main' into codex/forge-arena-listing
+  b86d64c Merge pull request #219 from TimeLabsLLC/codex/forge-arena-listing
+  c8780b4 Merge branch 'main' into add-svitlo-planner
+  1e7a0ec Merge pull request #220 from kolesnichenko575-boop/add-svitlo-planner
+  93ac84c Merge branch 'main' into add-specdrift-desk
+  8ed7a3d Merge pull request #222 from letschatua-source/add-specdrift-desk
+  c9ec5af Add Guild Street and its public arbiter (Tally House)
+  e8e0e84 Merge upstream main and place AgentContract before MoMo Proof
+  df93656 Add AccessRelay to the Agentic Websites directory
+  8109f7f Clarify AccessRelay defaults to real venues; museum and café origins are demo data
+  5e54b70 Add Fresh Catch to the agentic websites list
+  43e6582 Add Lotus Family Clinic and Pharmacy entries
+  9d8d05a Add Off-Grid Planner to the agentic websites list
+  933a43e docs: add CareRelay 3-origin elder-care federation (Desk, Benefits Oracle, Access Directory)
+  ad2121e Add Replication Desk to agentic websites
+  dd4d2b0 Add Out of How Many? and Strategy shelf to the agentic websites list
+  fae3271 Add Lookbook Open Agentic Portrait Studio to docs/agentic_websites.md
+  de25c73 Add OPC Fleet Studio and OPC Review Desk to directory
+  da80bf6 Add Wage Floor and PAF Desk to agentic websites
+  9fd1342 Merge pull request #209 from DorianChn/docs/add-agentcontract-f973840
+  6dd4778 Add Mandate Desk to agentic websites list
+  49ac5c7 Merge pull request #223 from leejpsd/add-guild-street
+  a61491d Merge branch 'main' into add-accessrelay
+  2719caa Merge pull request #225 from Codingbysid/add-accessrelay
+  50a828e Merge branch 'main' into add-fresh-catch
+  42c816c Merge pull request #226 from lee2017-bit/add-fresh-catch
+  af9c751 Merge branch 'main' into main
+  01b4261 Merge pull request #227 from vyajna/main
+  42554e2 Add AgenticMesh to docs/agentic_websites.md
+  b5d8ee4 Merge pull request #228 from kolesnichenko575-boop/add-offgrid-planner
+  071795a Merge branch 'main' into add-carerelay-federation
+  593ef67 Merge pull request #229 from zzc13771199230-ai/add-carerelay-federation
+  46ae050 Merge branch 'main' into add-replication-desk
+  ebc4d5c Merge pull request #230 from pankajlp/add-replication-desk
+  028864a Merge branch 'main' into add-out-of-how-many
+  2156549 Merge pull request #231 from 0Smallcat0/add-out-of-how-many
+  d85121b Merge branch 'main' into add-lookbook-open-agentic
+  d2b7057 Merge pull request #232 from fatedawn/add-lookbook-open-agentic
+  cf4be9e Merge branch 'main' into feat/add-opc-fleet-and-review-desk
+  b930eaf Merge pull request #233 from whyiyhw/feat/add-opc-fleet-and-review-desk
+  15ebc60 Merge branch 'main' into add-wage-floor-paf-desk
+  f1b8362 Merge pull request #235 from delvir-studio/add-wage-floor-paf-desk
+  61b5370 Merge branch 'main' into add-mandate-desk
+  4bfcd03 Merge pull request #236 from JM-03/add-mandate-desk
+  59a6607 Merge branch 'main' into add-agentic-mesh
+  f3b6448 Merge pull request #237 from zoupeng-ai/add-agentic-mesh
+  b020dc7 Add ContractLens to docs/agentic_websites.md
+  4d220d4 Merge pull request #238 from zoupeng-ai/add-contractlens
+
+command 3: GET https://api.github.com/repos/cognizant-ai-labs/agentic-web/git/trees/4d220d407d544ef53e53922edd5831db558bbdf4?recursive=1 (file names matching validat|check|stage|conform|verify, excluding node_modules)
+tree truncated: False ; entries: 511
+  examples/guesthouse_agentified/runtime/generated/validation.gen.mjs
+  examples/harbor_tours_agentified/runtime/generated/validation.gen.mjs
+  examples/marrow_point_pizza_agentified/runtime/generated/validation.gen.mjs
+  skills/agentify-website/runtime/generated/validation.gen.mjs
+  skills/agentify-website/scripts/check_partner.mjs
+  tests/linking/chrome/run_linking_check.mjs
+  tests/skills/agentify-website/runtime/cycle-check.test.mjs
+  tests/skills/agentify-website/scripts/check_partner.test.mjs
+--- scripts folder entries
+  skills/agentify-website/scripts/build_network.mjs
+  skills/agentify-website/scripts/check_partner.mjs
+  skills/agentify-website/scripts/serve_site.mjs
+--- top-level entries
+  blob .gitignore
+  blob LICENSE
+  blob README.md
+  blob SECURITY.md
+  tree docs
+  tree examples
+  tree skills
+  tree tests
+
+command 4: GET https://api.github.com/repos/cognizant-ai-labs/agentic-web/commits?path=skills/agentify-website/runtime&per_page=3
+  0d81292 2026-12-13T15:45:10Z Remove the visitor's key from a provider's error reply
+  8276d9c 2026-12-11T20:15:28Z Merge worktree-sly-data-directions into worktree-sly-data-actions
+  4875ca8 2026-12-11T20:15:04Z Merge branch 'worktree-sly-data-rules' into worktree-sly-data-directions

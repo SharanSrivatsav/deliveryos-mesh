@@ -188,6 +188,16 @@ The first run of the independent engine found a real bug. Python's `$` matches j
 
 ---
 
+## 2b. TOOL-2. Wrangler is used through `npx`, as a dev tool only
+
+- **Date:** 2026-12-15 (UTC). **Status:** ACCEPTED on the entrant's instruction to run SPIKE-1 and deploy (Phase 2 brief).
+- **Decision.** `wrangler` 4.173.1 (licence `MIT OR Apache-2.0`, from `npm view wrangler`) deploys the test and release builds to Cloudflare. It runs as `npx --yes wrangler@<exact version>`. It is **not** added to any `package.json`, not vendored, not shipped, and not imported by any site. Credentials are stored by wrangler in the entrant's user profile, never in the repository.
+- **Rejected.** Adding `wrangler` as a repository dev dependency (a `package.json` and lockfile for one deploy command). Dashboard drag-and-drop upload (not repeatable, nothing records what was deployed). Cloudflare's Git integration for the spike (needs repository access and a push).
+- **Constraints.** Pin the version in every command and evidence file. Never save account ids or e-mail addresses in evidence (the spike scripts strip them). The entrant can revoke the login with `npx wrangler logout`. The OAuth login requested broad scopes, including billing write (OBSERVED in the `login` URL the entrant pasted). Use `logout` when deploy work is done for the day if that matters.
+- **Evidence.** `docs/validation/2026-12-15-spike1-deploy-log.txt`.
+
+---
+
 ## 3. Hosting (`docs/hosting-plan.md` section 9)
 
 H-1 to H-6 were accepted by the entrant on 2026-12-15. H-7 stays UNDECIDED until SPIKE-1. H-8 is decided.

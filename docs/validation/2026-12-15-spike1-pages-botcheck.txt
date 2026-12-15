@@ -1,0 +1,18 @@
+SPIKE-1 supplementary bot-check: pages
+URL under test: https://deliveryos-spike-pages.pages.dev/agent-manifest.json
+time (UTC): 2026-12-15 18:03:02
+tested commit: cf1af30 ; node v24.18.0 ; python Python 3.15.2
+
+curl default                                  -> 200
+python-urllib default (Python-urllib/3.15)    -> 403
+python-requests style                         -> 200
+node-fetch/undici style                       -> 200
+Go http client                                -> 200
+browser-like (Chrome)                         -> 200
+empty User-Agent                              -> 200
+
+--- body of the Python urllib refusal (first 300 chars), fetched by urllib itself:
+HTTP 403 Forbidden
+server header: cloudflare
+cf-mitigated header: None
+body: error code: 1010

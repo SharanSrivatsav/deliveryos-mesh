@@ -80,6 +80,13 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 - Evidence: `docs/validation/` (`2026-12-15-hosting-headers.txt`, `2026-12-15-runtime-head.txt`, `2026-12-15-devpost-discussions.txt`, `2026-12-14-evidence-contract-jsonschema.txt`, `phase0/`).
 - Steering: `.kiro/steering/`, 9 files. Official repo: `reference/agentic-web`, read-only, git-ignored.
 
+## Phase 2 progress
+
+- P2-0 done 2026-12-15: preflight. HEAD `cf1af30` equals origin/main, clean tree. Upstream `main` is `4d220d4`, 61 commits ahead of the clone, only `docs/agentic_websites.md` changed; no official validation script exists; runtime last changed `0d81292` (`docs/validation/2026-12-15-upstream-check.txt`). Next: SPIKE-1, blocked on the entrant's `wrangler login`.
+
+- **P2-1b STOP POINT 1 reached 2026-12-15:** SPIKE-1 written up in `docs/validation/2026-12-15-spike1-h7-recommendation.md`. Recommendation: Cloudflare Pages (all checks pass; Workers NOT tested, no `workers.dev` subdomain). Waiting for the entrant's H-7 decision, then BYOK-1 (task 0b).
+- P2-1a done 2026-12-15: SPIKE-1 Pages half. Test projects `deliveryos-spike-pages` and `deliveryos-spike-pages-control` deployed; evidence in `docs/validation/2026-12-15-spike1-*.txt`. Next: the two Workers deploys, blocked on the entrant registering a `workers.dev` subdomain (no CLI command exists); then the H-7 recommendation (STOP POINT 1).
+
 ## Resume note
 
 A fresh session re-reads this file and `docs/phase1-gate-report.md`. Work resumes on Friday 2026-12-18 with tasks 0a and 0b, and not before.

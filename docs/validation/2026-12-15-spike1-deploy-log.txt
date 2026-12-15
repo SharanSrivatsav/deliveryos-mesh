@@ -1,0 +1,149 @@
+SPIKE-1 deploy log (wrangler 4.173.1 via npx, nothing installed in the repo)
+working directory: d:\deliveryos-mesh\docs\validation\2026-12-15-spike1-site
+tested commit: cf1af30 ; dirty tree: True (new evidence files not yet committed)
+Account id and any line containing an e-mail address were removed by the script that wrote the logs.
+Parts: (1) first deploy run, 18:00 UTC; (2) Pages control run, 18:04 UTC; (3) Workers retry, 18:09 UTC.
+Result: three Pages deployments succeeded (two projects). Both Workers deployments failed twice, because the account has no workers.dev subdomain.
+Projects created in the entrant's Cloudflare account: deliveryos-spike-pages, deliveryos-spike-pages-control. No Worker was created.
+
+================ part 1 : spike-deploy-raw.txt ================
+time (UTC): 2026-12-15 18:00:31
+wrangler: 4.173.1 via npx (nothing installed in the repo)
+
+### 1. Pages: wrangler pages project create deliveryos-spike-pages --production-branch main
+npm notice run npx
+npm notice run ^"wrangler^" pages project create deliveryos-spike-pages --production-branch main
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+Ã”Â£Â¿ Successfully created the 'deliveryos-spike-pages' project. It will be available at https://deliveryos-spike-pages.pages.dev/ once you create your first deployment.
+To deploy a folder of assets, run 'wrangler pages deploy [directory]'.
+exit: 0
+
+### 2. Pages: wrangler pages deploy assets --project-name deliveryos-spike-pages --branch main --commit-dirty=true
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy assets --project-name deliveryos-spike-pages --branch main --commit-dirty=true
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+Uploading... (0/13)
+Uploading... (4/13)
+Uploading... (8/13)
+Uploading... (13/13)
+Ã”Â£Â¿ Success! Uploaded 13 files (1.61 sec)
+
+Ã”Â£Â¿ Uploading _headers
+Â­Æ’Ã®Ã„ Deploying...
+Ã”Â£Â¿ Deployment complete! Take a peek over at https://9c06383e.deliveryos-spike-pages.pages.dev
+exit: 0
+
+### 3. Workers (default html_handling): wrangler deploy --config wrangler-default.jsonc
+npm notice run npx
+npm notice run ^"wrangler^" deploy --config wrangler-default.jsonc
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+[33mÃ”Ã»â–“ [43;33m[[43;30mWARNING[43;33m][0m [1mYou need to register a workers.dev subdomain before publishing to workers.dev[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+? Would you like to register a workers.dev subdomain now?
+Â­Æ’Ã±Ã» Using fallback value in non-interactive context: no
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mYou can either deploy your worker to one or more routes by specifying them in your wrangler.jsonc file, or register a workers.dev subdomain here:[0m
+System.Management.Automation.RemoteException
+  [4mhttps://dash.cloudflare.com/[account-id removed]/workers/onboarding[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Â­Æ’Â¬Ã  Logs were written to "C:\Users\VICTUS\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-15_18-00-54_565.log"
+exit: 1
+
+### 4. Workers (html_handling none): wrangler deploy --config wrangler-nohtml.jsonc
+npm notice run npx
+npm notice run ^"wrangler^" deploy --config wrangler-nohtml.jsonc
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+[33mÃ”Ã»â–“ [43;33m[[43;30mWARNING[43;33m][0m [1mYou need to register a workers.dev subdomain before publishing to workers.dev[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+? Would you like to register a workers.dev subdomain now?
+Â­Æ’Ã±Ã» Using fallback value in non-interactive context: no
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mYou can either deploy your worker to one or more routes by specifying them in your wrangler.jsonc file, or register a workers.dev subdomain here:[0m
+System.Management.Automation.RemoteException
+  [4mhttps://dash.cloudflare.com/[account-id removed]/workers/onboarding[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Â­Æ’Â¬Ã  Logs were written to "C:\Users\VICTUS\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-15_18-00-58_913.log"
+exit: 1
+
+================ part 2 : pagesctl-out.txt ================
+time (UTC): 2026-12-15 18:04:50
+### Pages control: wrangler pages project create deliveryos-spike-pages-control --production-branch main
+npm notice run npx
+npm notice run ^"wrangler^" pages project create deliveryos-spike-pages-control --production-branch main
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+Ã”Â£Â¿ Successfully created the 'deliveryos-spike-pages-control' project. It will be available at https://deliveryos-spike-pages-control.pages.dev/ once you create your first deployment.
+To deploy a folder of assets, run 'wrangler pages deploy [directory]'.
+exit: 0
+### Pages control: wrangler pages deploy assets-control --project-name deliveryos-spike-pages-control --branch main --commit-dirty=true
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy assets-control --project-name deliveryos-spike-pages-control --branch main --commit-dirty=true
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+Uploading... (0/13)
+Uploading... (5/13)
+Uploading... (9/13)
+Uploading... (13/13)
+Ã”Â£Â¿ Success! Uploaded 13 files (1.16 sec)
+
+Ã”Â£Â¿ Uploading _headers
+Â­Æ’Ã®Ã„ Deploying...
+Ã”Â£Â¿ Deployment complete! Take a peek over at https://2ee01944.deliveryos-spike-pages-control.pages.dev
+exit: 0
+
+================ part 3 : wdeploy-out.txt ================
+time (UTC): 2026-12-15 18:09:32
+### Workers default: wrangler deploy --config wrangler-default.jsonc
+npm notice run npx
+npm notice run ^"wrangler^" deploy --config wrangler-default.jsonc
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+[33mÃ”Ã»â–“ [43;33m[[43;30mWARNING[43;33m][0m [1mYou need to register a workers.dev subdomain before publishing to workers.dev[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+? Would you like to register a workers.dev subdomain now?
+Â­Æ’Ã±Ã» Using fallback value in non-interactive context: no
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mYou can either deploy your worker to one or more routes by specifying them in your wrangler.jsonc file, or register a workers.dev subdomain here:[0m
+System.Management.Automation.RemoteException
+  [4mhttps://dash.cloudflare.com/[account-id removed]/workers/onboarding[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Â­Æ’Â¬Ã  Logs were written to "C:\Users\VICTUS\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-15_18-09-34_428.log"
+exit: 1
+### Workers html_handling none + control assets: wrangler deploy --config wrangler-nohtml.jsonc
+npm notice run npx
+npm notice run ^"wrangler^" deploy --config wrangler-nohtml.jsonc
+
+ Ã”Ã¸Ã Â´Â©Ã… wrangler 4.173.1
+Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡Ã”Ã¶Ã‡
+[33mÃ”Ã»â–“ [43;33m[[43;30mWARNING[43;33m][0m [1mYou need to register a workers.dev subdomain before publishing to workers.dev[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+? Would you like to register a workers.dev subdomain now?
+Â­Æ’Ã±Ã» Using fallback value in non-interactive context: no
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mYou can either deploy your worker to one or more routes by specifying them in your wrangler.jsonc file, or register a workers.dev subdomain here:[0m
+System.Management.Automation.RemoteException
+  [4mhttps://dash.cloudflare.com/[account-id removed]/workers/onboarding[0m
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+Â­Æ’Â¬Ã  Logs were written to "C:\Users\VICTUS\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-15_18-09-39_017.log"
+exit: 1

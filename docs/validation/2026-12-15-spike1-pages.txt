@@ -1,0 +1,286 @@
+SPIKE-1 raw output: pages
+URL under test: https://deliveryos-spike-pages.pages.dev
+time (UTC): 2026-12-15 18:02:11
+working directory: d:\deliveryos-mesh\docs\validation\2026-12-15-spike1-site
+tested commit: cf1af30 ; dirty tree: True
+node: v24.18.0 ; curl: curl 8.23.0 (Windows) libcurl/8.23.0 Schannel zlib/1.3.2 WinIDN WinLDAP
+deployed content: docs/validation/2026-12-15-spike1-site/assets (13 files)
+
+##### A. curl -sS -I with Origin: https://caller.example (no redirects followed)
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:13 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "a30fd0f9bf8af5b81d2e3635c07972b9"
+content-security-policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=o9Hbnv0Mgvq51WHWvTObktMQj4m7cu9pcZZ93yxzWtNkye%2BfcfWeYrwjS1QSNlwWRjCu7UGLOO5cVr0mIEMjS%2Fx2L75blgQVxqpXv79dy%2FGwye18azY%2BrB858JyXLR1JW0WHacP%2BVAL1S5h1Dn0K73uZow%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75baa5f04178b-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/index.html
+HTTP/1.1 308 Permanent Redirect
+Date: Tue, 15 Dec 2026 18:02:13 GMT
+Connection: keep-alive
+Location: /
+referrer-policy: strict-origin-when-cross-origin
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=JZ%2BOz7EVGbvDx%2F6XUYSt3aaDTjJ5VADrukzsiFRJ16UlNiE%2BcJ8U%2FnCucEeL5MxMrdl%2Fz2S1eN3WwF9SIBvnG3hfvdHTwK3OU3fHaJRJpbAYS8xfImoucnr66c%2BB3Q9W4Ll0zUML6BtgyEl6hMujbDyW3g%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75baccb7a17a2-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/agent-manifest.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:14 GMT
+Content-Type: application/json
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "79c7c1189af9e0bba57e8931a4261f64"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=M5GRsvWPu9k5QtlERvD2BYhFTTyUNrZ8HNEIEkyiiS2i2VP0uKX8YoHF6HcEgaATjHc%2BV%2Bj1LrNHA1rH9KadRneIdLAuG8DVl1QPRjttrwq8gS55B6ohZq%2FX%2FZuceucmeuM8xSjVYeBRg9rg2QBIjgitkQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bad590e7fad-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/deliveryos_testing.network.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:14 GMT
+Content-Type: application/json
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "79c7c1189af9e0bba57e8931a4261f64"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GEQ3jV56E1Jl14ZrzJUtQm5pLsi4pKdfbD3dDS2X1nebsuRLdyGPtwrf0hNXiwBRzAtqb4iveoM6ru%2BPYrJOOGYhRVe%2BBm5XyowdgBsKW9rxaWOmH3XiFf7dZJOlEqlM3d0lWhZi5eWWreLLWq4Mli6w2g%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb0d870f5d2-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/links.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:14 GMT
+Content-Type: application/json
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "79c7c1189af9e0bba57e8931a4261f64"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=osxi9rH1vC8bmvVUsKJrnOonf1GVdWn%2FEWj2J6Uf3jftlBusKj4B%2FQyDlbhPMO%2ByJz5shs7fgrwIFnQXjEmESlKiXHMdmonls1YNNAxvAZMqiS5EvRsdfAXPl97Ai4%2FhruTcdBO9RuDSyoium6eI%2F%2B5G6A%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb19dc29be1-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/agent-mcp.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:14 GMT
+Content-Type: application/json
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "79c7c1189af9e0bba57e8931a4261f64"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=foiMWW6m7rsbekCvCMQ78wBDu3SXt6lZeVLNo29jVwwWblpsySBZKVNcq5s7YOuqgiq%2Fkqo6VfqRTgV2fpB%2Fl44pW8TqrRXbAAfbLE5rhQURh4PIePcYJY9j2RRhH5O4I6yZW2CMRKeB19HGsxT2TddJMg%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb25bf523aa-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/.well-known/nsdeploy.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:14 GMT
+Content-Type: application/json
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "79c7c1189af9e0bba57e8931a4261f64"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ieA0XkAOSQmWiRARbOugsmIWVVLEGxgRVkCq%2BVwfJulpmLiMXA%2BJXlo8dfU1Q4PM6UGG%2Fj9wApFzbTdgFKZGGYH1996PJYPQYLRtIK5e5ha%2FB6Atz4HTPWkg3WP1F5MBXzRXewA6vExQN%2FVHO1QFeN50JQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb2ddcb7637-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/.well-known/nsdeploy-agent.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:14 GMT
+Content-Type: application/json
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "79c7c1189af9e0bba57e8931a4261f64"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2FVb3wRbbbTJN59ufFvgu0flvUbMfDX4Njux8ilFPSX4NVI5RY2u9nT%2BHtw3sSxu99jWJxxhBLKlXvXVB1EjYpbugF8qQ5NAB4mgqGDrUYA7OrQgQttWwB3xfzzyyPVMzZ1a6tfkK2GrVw31119Xivdp8vg%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb37a297e84-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/runtime/sandbox-worker.js
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:15 GMT
+Content-Type: application/javascript
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "71d793211d78aeb5e7a0640f955a5534"
+content-security-policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=7DpL1UMpZHucTyeIuE5nW5xTsBiYMnOUtLc2QF8%2BNKWcd0UITbu6WER1c5JL89tj3QkFoCnYx9hdGjkxBt7Q6VxceTRMU3bc4S%2BoeHaUXRAG%2Bol8nl8r%2FEiDfEndriY1kp4Gk6ehRZO6%2FtzE6cg0vl4RWg%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb3edb58b04-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/bridge/action-bridge.html
+HTTP/1.1 308 Permanent Redirect
+Date: Tue, 15 Dec 2026 18:02:15 GMT
+Connection: keep-alive
+Location: /bridge/action-bridge
+referrer-policy: strict-origin-when-cross-origin
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sET1QjAMNSQQa1j1RL0hBT%2BZSWx8%2FX3d3pC6%2FCRaoxENzHhKihiYIWkW16BHsh%2FqTFm%2B1MXUHhRVe2FxqYy3rRna7IgXYjnojG3IDxv6%2Fvh2Z%2BKn%2F8zLs78sSzOCQZrbRlTWPDgomNImbbRlO8G4cBbhpw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb6d939182b-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/bridge/action-bridge
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:15 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=zV6%2Bgp5yC5o53CPsho9s2ZbsGXNH%2Bp5Pvej016zLoonJlQd6vmQ7dLNMVZIZuSyFHkXTXCHHEnAxO%2BGJGkaJYUhB9iEyjrfe1zdqwTBegNDwRqDOlQvM6vsnT9Rs46LPhNci%2B514LmSg%2BZMUPDJbuEY5FA%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb77fc47e87-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/styles.css
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:16 GMT
+Content-Type: text/css; charset=utf-8
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "4e65397acb829f80026570069159a5b5"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ADP4s8DUEAsU7h5TrKQniI%2F73Jzw4kb%2BrGOV%2F9uOVdrnEtlyD2LPapBo9DQQCk5Tk45yDqGYbIzMB0y0cbfsPlRqInuCxUZirIYMdf85bGRQXHjFh0FBmbmwj61bRxpA84odfiWyVE2w4SVPTYWLNtkZzA%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bb9ef6fad28-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/js/app.js
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:16 GMT
+Content-Type: application/javascript
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "e313e427b1ad709ca1d5a1575cc6c833"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4j5ItvNLQGugT4OrZJpa1yf%2FqHKtwRbSmOPeCGwtJf0hE6Sis5lMQkOIYCVOPjZnU6YIca1%2BqvJckp8KOErEK%2FthFIT7vtFAyLKjKfRN%2FJ85rxyCXbxKlcXX%2FWYZw8Bq0dWTvcSseVooTh9%2FBaWhtF6lwg%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bbc5a957f87-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+--- command: curl.exe -sS -I --max-time 30 -H "Origin: https://caller.example" https://deliveryos-spike-pages.pages.dev/data/other.json
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 18:02:17 GMT
+Content-Type: application/json
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "7e8dd21ba489d7321c19dabe2bb37837"
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9PR9ZVxx3uZqp5cT4gLM8Gjvw0MvXR%2BnNom%2F8xmwkFH6RDPtM3ysS1O7%2B0x%2BrXIprFfKZ8gNfUfAOXz6St59wIbC1ZaubqiC1FRRMqo%2FhV8lzHSOYoV2%2FEMhRLvWUY0sydsiRFr1zY2Z0UgsNvHxLAqYAQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a75bc068d87f44-MAA
+alt-svc: h3=":443"; ma=86400
+
+exit: 0
+
+##### B. Missing paths (status, content type, redirect target)
+command: curl.exe -sS -o NUL -w ... https://deliveryos-spike-pages.pages.dev/missing.json
+result: 404 content-type=text/html; charset=utf-8 redirect=
+command: curl.exe -sS -o NUL -w ... https://deliveryos-spike-pages.pages.dev/missing-page
+result: 404 content-type=text/html; charset=utf-8 redirect=
+command: curl.exe -sS -o NUL -w ... https://deliveryos-spike-pages.pages.dev/missing/deep/path.js
+result: 404 content-type=text/html; charset=utf-8 redirect=
+
+GET /missing-page body (first 120 chars):
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SPIKE-1 404</title></head><body><h1>SPIKE-1 custom 404
+GET /missing.json body (first 120 chars):
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SPIKE-1 404</title></head><body><h1>SPIKE-1 custom 404
+
+##### C. Does / serve index.html? GET / body (first 100 chars)
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DeliveryOS SPIKE-1 test page</titl
+contains 'SPIKE-1 test page': True
+
+##### D. .html redirects followed (curl -L), final status and URL
+command: curl.exe -sS -o NUL -L -w ... https://deliveryos-spike-pages.pages.dev/index.html
+result: final=200 url=https://deliveryos-spike-pages.pages.dev/ redirects=1
+command: curl.exe -sS -o NUL -L -w ... https://deliveryos-spike-pages.pages.dev/bridge/action-bridge.html
+result: final=200 url=https://deliveryos-spike-pages.pages.dev/bridge/action-bridge redirects=1
+
+##### E. Default-UA clients on / and /agent-manifest.json
+curl default User-Agent / -> 200
+curl default User-Agent /agent-manifest.json -> 200
+--- command: node client-check.mjs https://deliveryos-spike-pages.pages.dev
+node-fetch / -> 200 content-type=text/html; charset=utf-8 acao=null location=null bodyStart="<!doctype html>\n<html lang=\"en\">\n<head><"
+node-fetch /agent-manifest.json -> 200 content-type=application/json acao=* location=null bodyStart="{}\n"
+node-fetch /.well-known/nsdeploy.json -> 200 content-type=application/json acao=* location=null bodyStart="{}\n"
+node-fetch /bridge/action-bridge.html -> 308 content-type=null acao=null location=/bridge/action-bridge bodyStart=""
+node-fetch summary: 0 request(s) with status >= 400 or an error
+exit: 0
+--- command: python py-check.py https://deliveryos-spike-pages.pages.dev
+python-urllib / -> HTTP 403 Forbidden
+python-urllib /agent-manifest.json -> HTTP 403 Forbidden
+exit: 0
