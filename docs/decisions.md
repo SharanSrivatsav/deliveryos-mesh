@@ -25,12 +25,13 @@ Entry format: ID, status, decision, alternatives rejected, reason, evidence or s
 | D-13 | Shared code copied with a drift check | ACCEPTED |
 | TOOL-1 | Dev-only Python contract check | ACCEPTED |
 | H-1 to H-6 | Hosting choices | ACCEPTED (entrant, 2026-12-15) |
-| H-7 | Cloudflare Pages or Workers Static Assets | UNDECIDED, settled by SPIKE-1 |
+| H-7 | Cloudflare Pages or Workers Static Assets | DECIDED: Cloudflare Pages (entrant, 2026-12-15) |
 | H-8 | No coded-tool bundle | DECIDED |
 | BYOK-1 providers | OpenRouter and Anthropic direct | ACCEPTED (entrant, 2026-12-15) |
 | IP-D0, IP-D3 | D-5 revised; no funded proxy | ACCEPTED |
 | IP-D1, IP-D2, IP-D4 | Scripted router details; BYOK default | Conditional or JUDGMENT |
 | DH-1 | Contract v1.1.0 `metrics[]` | ACCEPTED |
+| Section 8 | Phase 2 decisions: TS-D1, TS-D2, D-11a, H-2a, TOOL-3 | ACCEPTED or needs the entrant (H-2a) |
 | Section 7 | Open decisions raised by the Pass 3 specs | DEFERRED to the start of their specs; none blocks Dec 18 |
 
 D-1 to D-7 were set by the entrant in the master prompt and Phase 0. D-8 to D-13 were recorded in Phase 1 Pass 1 (commit `b4ac45a`) and committed on the entrant's instruction. The exact acceptance date of each is not recorded.
@@ -200,7 +201,7 @@ The first run of the independent engine found a real bug. Python's `$` matches j
 
 ## 3. Hosting (`docs/hosting-plan.md` section 9)
 
-H-1 to H-6 were accepted by the entrant on 2026-12-15. H-7 stays UNDECIDED until SPIKE-1. H-8 is decided.
+H-1 to H-6 were accepted by the entrant on 2026-12-15. H-7 was decided by the entrant on 2026-12-15: Cloudflare Pages. H-8 is decided.
 
 | ID | Decision | Status | Alternatives rejected and why |
 | --- | --- | --- | --- |
@@ -210,7 +211,7 @@ H-1 to H-6 were accepted by the entrant on 2026-12-15. H-7 stays UNDECIDED until
 | H-4 | Buy a custom domain | ACCEPTED (entrant, 2026-12-15) as written in `docs/hosting-plan.md` section 9, where it is the entrant's call. Whether to buy one was not stated in the acceptance. ASSUMPTION: none is bought in the baseline; the entrant confirms. A domain could let the submitted URL point at another host (ASSUMPTION, NOT TESTED). Whether that is allowed during judging is UNKNOWN (Q7 drafted, not posted). | n/a |
 | H-5 | Early test deploy of Testing in Phase 2 | ACCEPTED (entrant, 2026-12-15) | JUDGMENT: deploying only at Phase 7: host unknowns surface too late. |
 | H-6 | If the fallback is used, record the SEC-17, SEC-19 and SEC-21 deviations here at that point | ACCEPTED (entrant, 2026-12-15) | n/a |
-| H-7 | Cloudflare Pages or Workers Static Assets | UNDECIDED. Settled by the SPIKE-1 output (`docs/hosting-plan.md` section 8.1), run Friday 2026-12-18. | n/a |
+| H-7 | Cloudflare Pages or Workers Static Assets | **DECIDED by the entrant, 2026-12-15: Cloudflare Pages.** Reasons: every SPIKE-1 check passed on Pages (CORS only on the six agent files with the removal block, exact sandbox CSP, no framing header on `bridge/`, `/` serves the index, real 404; `docs/validation/2026-12-15-spike1-pages.txt` and `-pages-control.txt`, OBSERVED); each Pages project is a distinct site because `pages.dev` is a public suffix (OBSERVED, `2026-12-15-hosting-headers.txt` section 2). **The Workers half was not measured** (no `workers.dev` subdomain) and the entrant accepted that. Costs accepted: the `.html` to extensionless 308 on `bridge/` has no off switch (to be tested first on the real Testing site, and work stops if the runtime or `check_partner.mjs` does not follow it); Cloudflare's bot check blocks Python's default `urllib` user-agent (error 1010); new projects have a 48-hour limit (create the four early). Recommendation file: `docs/validation/2026-12-15-spike1-h7-recommendation.md`. | Workers Static Assets: untested, shares one `workers.dev` site per account (SOURCED, hosting plan S-27), Cloudflare's browser check could block automated clients (SOURCED, S-27, NOT TESTED). |
 | H-8 | No coded-tool bundle | DECIDED (entrant, 2026-12-15). The runtime's sandbox worker never starts (`docs/architecture.md` section 11). | JUDGMENT: shipping coded tools needs the sandbox CSP on every host and adds Stage 1 surface. |
 
 ---
@@ -270,3 +271,47 @@ Rejected for IP-D1: `mock: false` with a scripted router (the runtime would trea
 | XS-O2 | Local versus deployed partner URLs in the DevOps network | One shipped `.hocon` with deployed URLs, plus a generated local test copy | DEFERRED (not a gate for Dec 18) |
 | RL-O1 | Which model the browser end-to-end test uses | A loopback test router if the BYOK panel accepts it, else limit the e2e test to model-free checks | DEFERRED (not a gate for Dec 18) |
 | O-1 | Where capability ids are published | `networks[].tags` as the candidate, decided in XS-1 | UNKNOWN |
+
+---
+
+## 8. Phase 2 decisions (2026-12-15)
+
+Recorded while building the Testing site. Labels as in `docs/architecture.md` section 1.
+
+### TS-D1. The Testing site's evidence response is built by code, and the model relays it
+
+- **Status:** ACCEPTED by the entrant's Phase 2 brief ("one contract JSON object built from structured data"). Details are JUDGMENT.
+- **Decision.** The action `build_evidence_response` takes the request text, validates it, builds the contract response from the seed with deterministic code (`sites/deliveryos-testing/js/evidence.js`), checks its own output with the shared validator, and returns `responseText`. The front agent replies with exactly that text. A model never writes evidence, a label or an id.
+- **Rejected.** (a) The model writes the response from read results: unreliable (open item O-2) and it lets a model, or a hostile string it read, invent findings. (b) A hybrid where the model words the statements: still lets model text into evidence fields. Both can be revisited after O-2 is measured with live models.
+- **Consequence, stated honestly.** The site's "analysis" is rule-based code. The model's roles are to choose which read to call and to relay the answer. The README and the description must not call the evidence "AI analysis". The model can still alter the relayed text. DevOps catches changes that break the schema, ids or content policy, not harmless-looking wording changes (open item A-1, UNKNOWN).
+- **Evidence.** `sites/deliveryos-testing/tests/site.test.mjs`; `docs/validation/2026-12-15-e2e-linking-*.txt` (real browser, Testing's response passes the shared validator).
+
+### TS-D2. A flagged test name is withheld from evidence
+
+- **Decision.** If the content policy flags a test name (seeded case INJ-4), the finding says "case <id> (name withheld by the content policy)" and the response carries a `not_verified` limitation. The case's status still comes from the structured result, so the case stays failed.
+- **Why.** The site's own response must pass the validator; a hostile name would be quarantined by DevOps and the whole evidence set lost.
+- **Evidence.** Test `AC-testing-site-3.3 INJ-4`, proven by mutation (`tools/mutation-check.mjs`).
+
+### D-11a. Template-derived `site.js` is untyped
+
+- **Decision.** `sites/<site>/site.js` is the skill template with small edits (greeting, dialogs). It keeps the template's untyped code and has no `// @ts-check`. `tools/repo-checks.mjs` exempts exactly that path pattern. All our own modules carry `// @ts-check`.
+- **Rejected.** Adding typedefs to the template's code (churn in generated-style code, no safety gain).
+
+### H-2a. Phase 2 deploys use Direct Upload
+
+- **Status:** a deviation from H-2, forced by "push nothing until STOP POINT 3". It needs the entrant's confirmation.
+- **Decision.** `deliveryos-testing` was created with `wrangler pages project create` (production branch `release`) and deployed with `wrangler pages deploy --commit-hash <HEAD>`. Git integration needs a push to `release` and Cloudflare access to the GitHub repository.
+- **Consequence.** A Direct Upload project cannot be switched to Git integration later (hosting-plan S-7, SOURCED). To switch, delete the project and recreate it under the same name, then the origin is reclaimed only if the name is still free. Each deploy records the repository commit it came from. Staying on Direct Upload through the submission is acceptable (H-2 is a recommendation, not a rule).
+
+### TOOL-3. The browser checks import the official harness read-only
+
+- **Decision.** `tests/e2e/*.mjs` import the official Chrome launcher, CDP client, mock router and page scripts from `reference/agentic-web/tests/linking/chrome/` (Apache-2.0, read-only clone, pinned by `reference/` HEAD). Nothing is copied into our repository. The scripted router makes no model call and uses a fake key.
+- **Constraint.** If the reference clone is updated, rerun `tests/e2e/linking.mjs` before relying on it again.
+
+### O-1 (capability publication): candidate implemented
+
+- Testing publishes its three capability ids as manifest tags `capability:<id>` (`networks[0].tags`). Whether DevOps can read them there is settled in `cross-site-integration` XS-1. Status stays UNKNOWN until then.
+
+### Origins in `bridge/bridge-actions.js`
+
+- `callerOrigins` for the Testing site lists exact origins only: `https://deliveryos-devops.pages.dev` (the planned DevOps origin, H-3, project not yet created), `http://127.0.0.1:8101` (the local test caller) and `https://deliveryos-spike-pages.pages.dev` (the BYOK-1 caller). The local and spike entries must be removed before the submission is final. Tracked as open item `SEC-20-cleanup`.

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "deliveryos_testing",
+      "front_man": "quality_analyst",
+      "aliases": [
+        "deliveryos_testing",
+        "quality_analyst"
+      ],
+      "url": "deliveryos_testing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

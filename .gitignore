@@ -18,3 +18,4 @@ reference/
 # Wrangler local state (may hold account details) and scratch files
 .wrangler/
 .tmp-*
+.build/

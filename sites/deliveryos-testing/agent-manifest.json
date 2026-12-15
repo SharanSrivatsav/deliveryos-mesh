@@ -1,0 +1,86 @@
+{
+  "brand": "DeliveryOS Testing Assistant",
+  "networks": [
+    {
+      "name": "deliveryos_testing",
+      "front_man": "quality_analyst",
+      "hocon": "./deliveryos_testing.network.json",
+      "description": "Ask about the simulated test runs of three fictional projects: which tests failed, which keep failing and which are flaky.",
+      "tags": [
+        "agentified-website",
+        "deliveryos",
+        "simulated-data",
+        "capability:testing.analyze_failures",
+        "capability:testing.failure_history",
+        "capability:testing.runs_for_change"
+      ],
+      "sample_queries": [
+        "Which tests failed in run TR-LED-0412, and which of them keep failing?",
+        "Is pdf_render_timeout a flaky test in the Ledgerline project?",
+        "List the test runs for project PRJ-BEACON.",
+        "Which source files do the failures in run TR-BEA-0117 exercise?",
+        "Please re-run the failed tests for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no other site (star topology, decision D-9)."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "deliveryos_testing",
+    "front_man": "quality_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e7a62"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "deliveryos_testing",
+        "front_man": "quality_analyst",
+        "aliases": [
+          "deliveryos_testing",
+          "quality_analyst"
+        ],
+        "url": "deliveryos_testing"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_test_runs",
+      "get_test_run",
+      "analyze_failures",
+      "get_failure_history",
+      "find_test_runs",
+      "build_evidence_response"
+    ]
+  }
+}

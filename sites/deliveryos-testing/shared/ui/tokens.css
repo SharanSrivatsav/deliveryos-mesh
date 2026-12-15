@@ -1,0 +1,33 @@
+/* copied from shared/ui/tokens.css sha256:16a140ca054d5bd4278d05e1707ae32eb0a8f5cdda55f12a8b79023b0092e887 by tools/sync-shared.mjs. Do not edit; edit the source. */
+/* DeliveryOS design tokens (.kiro/steering/ui-design-standards.md section 1).
+   Contrast ratios in that file were computed with the WCAG formula. tests/foundation/contrast.test.mjs
+   recomputes them from this file, so a token change cannot silently regress. */
+:root {
+  --dm-bg-canvas: #0b1018;
+  --dm-bg-surface: #111826;
+  --dm-bg-raised: #172033;
+  --dm-bg-overlay: #1d2840;
+  --dm-border: #2a3650;
+  --dm-border-strong: #6479a1;
+  --dm-focus: #ffd166;
+  --dm-text-primary: #e8edf5;
+  --dm-text-secondary: #a9b6cb;
+  --dm-text-muted: #8e9db6;
+  --dm-ok: #4cc38a;
+  --dm-warn: #e6b34d;
+  --dm-danger: #ff7a7a;
+  --dm-info: #7fb0ff;
+  --dm-predict: #b9a2ff;
+  --dm-space-1: 4px;
+  --dm-space-2: 8px;
+  --dm-space-3: 12px;
+  --dm-space-4: 16px;
+  --dm-space-5: 24px;
+  --dm-space-6: 32px;
+  --dm-space-7: 48px;
+  --dm-radius-control: 6px;
+  --dm-radius-card: 10px;
+  --dm-radius-dialog: 14px;
+  --dm-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --dm-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliveryOS Testing: simulated test runs</title>
+  <meta name="description" content="DeliveryOS Testing is one of four simulated agentic websites that investigate a failed deployment together. All data is simulated.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/ui/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="dm-skip" href="#main">Skip to content</a>
+  <header class="dm-header">
+    <div class="dm-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>DeliveryOS Testing</span>
+      <span class="dm-role">Quality Analyst</span>
+    </div>
+    <p class="dm-badge" role="note">SIMULATED DATA</p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#runs">Test runs</a></li>
+        <li><a href="#analysis">Analysis</a></li>
+        <li><a href="#patterns">Recurring and flaky</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#served">Requests served</a></li>
+        <li><a href="#assistant">Ask the assistant</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Test runs and failures</h1>
+    <p class="dm-lead">Fictional projects, tests and results, labeled simulated. This is one of four sites that investigate a failed deployment together. It stands on its own and answers other DeliveryOS sites when they ask.</p>
+    <div id="dm-error" class="dm-error" role="alert" hidden></div>
+
+    <section id="runs" aria-labelledby="runs-h">
+      <h2 id="runs-h">Test runs</h2>
+      <div class="dm-controls">
+        <label for="project-filter">Project</label>
+        <select id="project-filter"></select>
+      </div>
+      <div id="runs-table" aria-live="polite"><p>Loading the simulated test runs…</p></div>
+      <div id="run-detail" tabindex="-1"></div>
+    </section>
+
+    <section id="analysis" aria-labelledby="analysis-h">
+      <h2 id="analysis-h">Failures over time</h2>
+      <div id="analysis-body"></div>
+    </section>
+
+    <section id="patterns" aria-labelledby="patterns-h">
+      <h2 id="patterns-h">Recurring and flaky tests</h2>
+      <p>A test <strong>recurs</strong> when it failed in at least 3 of its last 4 runs. It is <strong>flaky</strong> when it both passed and failed on the same commit. Both are patterns read from several records, not single facts. Each row lists the runs used.</p>
+      <div id="patterns-body"></div>
+    </section>
+
+    <section id="capabilities" aria-labelledby="cap-h">
+      <h2 id="cap-h">Capabilities and manifest</h2>
+      <div id="capabilities-body"><p>Reading the published manifest…</p></div>
+    </section>
+
+    <section id="served" aria-labelledby="served-h">
+      <h2 id="served-h">Requests served</h2>
+      <div id="served-body"></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask DeliveryOS Testing</h2>
+      <p>Ask the assistant about the simulated test runs, failures and flaky tests. It uses your own AI provider key, which you add in the settings below.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. This site has no action that changes anything, so there is nothing to confirm. All data is simulated.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dm-footer">
+    <p>DeliveryOS Mesh is an entry to the Open Agentic Web Challenge. All records on this site are simulated. People, companies and repositories are fictional.</p>
+    <p>Includes an unmodified copy of the agentic-web browser runtime (Apache License 2.0). See <a href="NOTICE.txt">NOTICE</a>.</p>
+  </footer>
+</body>
+</html>

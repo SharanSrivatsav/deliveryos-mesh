@@ -1,0 +1,46 @@
+{
+  "_note": "Cross-site seed ids shared by all four DeliveryOS sites. All data is simulated. Written 2026-12-15 with the Testing site. Repo, Tasks and DevOps seeds must reuse these ids; tests/integration checks every reference resolves.",
+  "simulatedNow": "2026-12-09T10:00:00.000Z",
+  "projects": [
+    { "id": "PRJ-LEDGER", "code": "LED", "name": "Ledgerline Billing Service", "repositoryId": "REPO-ledgerline" },
+    { "id": "PRJ-ATLAS", "code": "ATL", "name": "Atlas Mobile Gateway", "repositoryId": "REPO-atlas" },
+    { "id": "PRJ-BEACON", "code": "BEA", "name": "Beacon Notifications", "repositoryId": "REPO-beacon" }
+  ],
+  "commits": [
+    { "id": "7f3a1c2", "projectId": "PRJ-LEDGER" },
+    { "id": "1b9e4d6", "projectId": "PRJ-LEDGER" },
+    { "id": "c82d05a", "projectId": "PRJ-LEDGER" },
+    { "id": "5e6f7a8", "projectId": "PRJ-LEDGER" },
+    { "id": "0d4b9f1", "projectId": "PRJ-LEDGER" },
+    { "id": "8a2c6e5", "projectId": "PRJ-LEDGER" },
+    { "id": "a41c9e7", "projectId": "PRJ-LEDGER" },
+    { "id": "b7d20f3", "projectId": "PRJ-LEDGER" },
+    { "id": "e5a0c3d", "projectId": "PRJ-LEDGER" },
+    { "id": "4c1e9b7", "projectId": "PRJ-ATLAS" },
+    { "id": "2d8f0a3", "projectId": "PRJ-ATLAS" },
+    { "id": "6b3d7f9", "projectId": "PRJ-ATLAS" },
+    { "id": "9e0a5c2", "projectId": "PRJ-ATLAS" },
+    { "id": "c19e44a", "projectId": "PRJ-ATLAS" },
+    { "id": "3f7b1d8", "projectId": "PRJ-ATLAS" },
+    { "id": "d5a2e60", "projectId": "PRJ-ATLAS" },
+    { "id": "81c4f9b", "projectId": "PRJ-ATLAS" },
+    { "id": "1a6d3c8", "projectId": "PRJ-BEACON" },
+    { "id": "e07b9f4", "projectId": "PRJ-BEACON" },
+    { "id": "5c9e2a6", "projectId": "PRJ-BEACON" },
+    { "id": "f02b7d1", "projectId": "PRJ-BEACON" },
+    { "id": "b8d1f30", "projectId": "PRJ-BEACON" },
+    { "id": "2e4a7c9", "projectId": "PRJ-BEACON" },
+    { "id": "70f5b1d", "projectId": "PRJ-BEACON" }
+  ],
+  "pipelineRuns": [
+    { "id": "RUN-LED-0405", "projectId": "PRJ-LEDGER", "commitId": "1b9e4d6" },
+    { "id": "RUN-LED-0410", "projectId": "PRJ-LEDGER", "commitId": "a41c9e7" },
+    { "id": "RUN-LED-0412", "projectId": "PRJ-LEDGER", "commitId": "e5a0c3d" },
+    { "id": "RUN-ATL-0219", "projectId": "PRJ-ATLAS", "commitId": "6b3d7f9" },
+    { "id": "RUN-ATL-0220", "projectId": "PRJ-ATLAS", "commitId": "9e0a5c2" },
+    { "id": "RUN-ATL-0221", "projectId": "PRJ-ATLAS", "commitId": "c19e44a" },
+    { "id": "RUN-BEA-0114", "projectId": "PRJ-BEACON", "commitId": "e07b9f4" },
+    { "id": "RUN-BEA-0116", "projectId": "PRJ-BEACON", "commitId": "5c9e2a6" },
+    { "id": "RUN-BEA-0117", "projectId": "PRJ-BEACON", "commitId": "f02b7d1" }
+  ]
+}

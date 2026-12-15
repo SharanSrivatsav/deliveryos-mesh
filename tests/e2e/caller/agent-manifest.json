@@ -1,0 +1,30 @@
+{
+  "brand": "Caller Test",
+  "networks": [
+    {
+      "name": "caller_site",
+      "front_man": "caller_agent",
+      "hocon": "./caller_site.network.json",
+      "description": "Test caller that hands one request to the DeliveryOS Testing site.",
+      "tags": ["agentified-website", "test-only"],
+      "sample_queries": [
+        "Ask Testing which tests failed in run TR-LED-0412.",
+        "Ask Testing about the flaky tests in the Beacon project.",
+        "Ask Testing which source files the Beacon failures exercise.",
+        "Book me a flight to Paris."
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": ["__PEER_ORIGIN__"],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Test caller. It calls only the Testing site after the visitor agrees." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "caller_site", "front_man": "caller_agent", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "#2563eb" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "caller_site", "front_man": "caller_agent", "aliases": ["caller_site", "caller_agent"], "url": "caller_site" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false }
+}
