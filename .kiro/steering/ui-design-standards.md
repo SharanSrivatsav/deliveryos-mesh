@@ -87,10 +87,10 @@ One vocabulary on all four sites. Every status shows an **icon and a text label 
 **Mode badges**, always visible in the header:
 
 - `SIMULATED DATA`, on every screen of every site (D-7).
-- `SCRIPTED MODE`, whenever the no-key scripted mode is active. Never hidden, never shown as live AI (D-5).
-- A live-model indicator appears only when a real model is in use, naming the provider and model.
+- A live-model indicator appears only when a real model is in use, naming the provider and model. BYOK is the judge path (D-5 revised), so this is the normal state.
+- `SCRIPTED MODE`, only if the optional scripted mode is built (it is the first scope cut), and then whenever it is active. Never hidden, never shown as live AI (D-5). If the mode is cut, this badge does not exist and no screen, README or description mentions it.
 
-The exact wording of the scripted banner is owned by `docs/inference-plan.md`.
+If the scripted mode is built, the exact wording of its banner is owned by `docs/inference-plan.md`.
 
 ## 4. Evidence card
 

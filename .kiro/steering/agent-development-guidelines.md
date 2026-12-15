@@ -66,11 +66,13 @@ These sites are **read-only**. All their actions are `effect: "read"`. They have
 
 v1 networks declare **no** `allow` block and no action declares `slyData` (SEC-15). `sly_data` is invisible to the model and cannot carry evidence. If a later spec wants private context, it names each field, direction and destination network, and records the change in `docs/decisions.md`.
 
-## 7. Models and the no-key path
+## 7. Models and BYOK
+
+- **BYOK is the judge path** (D-5 revised, 2026-12-15). Judges bring their own keys, so every agent must work on a live model the visitor chooses. The gate is BYOK-1, with at least two providers (`docs/inference-plan.md` section 4.1).
 
 - The default model in networks is the template's `alibaba/qwen3.8-flash`. Pick a model that calls tools reliably. The skill warns that a model that answers in plain text will not delegate. Record the model per network.
 - UNKNOWN: needs measuring. Whether the default model reliably returns exactly one schema-valid JSON object (contract O-2). Measure in Phase 2 before committing to the response wording.
-- The runtime's built-in `mock` router (`browserMockCompletion` in `runtime/llm.js`) calls each available tool once with the raw request and returns text starting "(mock)". It cannot produce contract JSON, so it is not our no-key path. The scripted mode that is, and how it is labelled, is defined in `docs/inference-plan.md`. Scripted output is never presented as live AI (D-5).
+- The runtime's built-in `mock` router (`browserMockCompletion` in `runtime/llm.js`) calls each available tool once with the raw request and returns text starting "(mock)". It cannot produce contract JSON, so it is not a usable model for our networks. A labeled scripted mode is an OPTIONAL stretch and the first scope cut (D-5 revised). If it is built, `docs/inference-plan.md` defines it and its label. Scripted output is never presented as live AI. Tests use the template's scripted model (`templates/tests/scripted_model.mjs`) to run the real runtime without a provider. That is a test tool, not a visitor mode.
 
 ## 8. Checks for every network and manifest
 

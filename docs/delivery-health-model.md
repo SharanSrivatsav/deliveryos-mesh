@@ -4,7 +4,7 @@ Phase 1, Pass 2, deliverable C. Draft for the entrant's review. Written 2026-12-
 
 The health engine runs in DevOps page code. It turns pipeline data and peer evidence into a score from 0 to 100, a risk level and labeled predictions (master prompt section 8, SOURCED). **No engine code exists, so every formula, threshold and behavior here is NOT TESTED.** Every default weight and threshold is a JUDGMENT, and visitors can change the weights.
 
-**First scope cut.** If the schedule slips, the health score is the first feature removed (entrant's decision, 2026-12-15, recorded with DH-1). Nothing else in DevOps depends on it: the RCA, approvals, timeline and audit log do not read the score (NOT TESTED). If it is cut, the master prompt's section 8 is not delivered, and the submission text must not claim it.
+**Second scope cut.** If the schedule slips, the health score is the second feature removed, after the optional scripted mode (entrant's decisions of 2026-12-15, recorded with DH-1 and D-5 revised). Nothing else in DevOps depends on it: the RCA, approvals, timeline and audit log do not read the score (NOT TESTED). If it is cut, the master prompt's section 8 is not delivered, and the submission text must not claim it.
 
 ## 1. Rules the engine follows
 
@@ -138,6 +138,6 @@ This arithmetic was done by hand and is NOT TESTED. A unit test will reproduce i
 
 | Id | Item | Label |
 | --- | --- | --- |
-| DH-1 | How peer metrics reach DevOps (section 6). ACCEPTED: contract v1.1.0 adds `metrics[]`. Schema change not made yet. The health score is the first scope cut. | ACCEPTED |
+| DH-1 | How peer metrics reach DevOps (section 6). ACCEPTED: contract v1.1.0 adds `metrics[]`. Schema change not made yet. The health score is the second scope cut, after the scripted mode. | ACCEPTED |
 | DH-2 | Whether the default weights and thresholds suit judges reading the screen. Review with the entrant in Phase 3. | JUDGMENT |
 | DH-3 | Whether 14 days is the right window for the seed's spread of dates | JUDGMENT |

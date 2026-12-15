@@ -101,7 +101,7 @@ Judges bring their own keys: "Judges will have their own LLM keys. Fallback is o
 | Called peers run on the visitor's key, so the visitor pays for their model calls too. The consent card names each peer before contact. | SOURCED (section 2) |
 | Default model `alibaba/qwen3.8-flash`, the template's model. Whether it reliably returns exactly one contract JSON object is unknown. | SOURCED (agent-development-guidelines section 7); O-2 UNKNOWN |
 | A live-model indicator names the provider and model whenever a real model is in use. | NOT TESTED (ui-design-standards section 3) |
-| On a hosted site the runtime keeps the key in that site's own browser storage. On `localhost` and `127.0.0.1` it copies keys into a cookie that every port on that host can read, so local runs use scripted mode only. | SOURCED (skill, "Serving and trying it"; architecture-standards section 9) |
+| On a hosted site the runtime keeps the key in that site's own browser storage. On `localhost` and `127.0.0.1` it copies keys into a cookie that every port on that host can read, so no real key is entered in local runs. Local checks use the template's scripted model in Node tests, and live-model checks run on deployed HTTPS origins. | SOURCED (skill, "Serving and trying it"; architecture-standards section 9); the local-run policy is JUDGMENT |
 
 ### 4.1 Gate BYOK-1: BYOK works from a static site with at least two providers
 

@@ -119,7 +119,7 @@ DevOps agent tools (proposal): `website_get_incident`, `website_get_pipeline_run
 | Every action is `effect: "read"`. No `write`, no `irreversible`. | NOT TESTED (agent-development-guidelines section 3) |
 | The front agent answers with exactly one contract JSON object and nothing else. Whether a live model does this reliably is open (contract O-2). | NOT TESTED; O-2 UNKNOWN |
 | Code computes counts, joins and workload arithmetic in the shared reads. The model selects findings, labels and wording. | NOT TESTED |
-| A visitor can open each peer directly, browse its data and ask its agent. That path uses the peer's own router and scripted mode. | NOT TESTED |
+| A visitor can open each peer directly, browse its data and ask its agent. That path uses the peer's own page and runtime, with the visitor's BYOK key (the optional scripted mode, if built, would be the only keyless option). | NOT TESTED |
 | A "requests served" view on a peer depends on whether the bridge frame's storage is visible to the peer's own page. On `pages.dev` the frame is third-party, so its storage is ASSUMED to be partitioned and invisible to the peer's page. If so, the view shows an honest notice instead of counts. | ASSUMPTION; UNVERIFIED (architecture-standards section 10) |
 
 ## 7. The cross-site call path

@@ -1,14 +1,145 @@
 # Decision log
 
-Decisions that change what we build, which tools we use, or what we claim, with the alternatives we rejected and why. Add an entry whenever a steering file says "record it in `docs/decisions.md`".
+Decisions that change what we build, which tools we use, or what we claim, with the alternatives rejected and why. Rewritten in full in Phase 1 Pass 3 (2026-12-15 UTC, deliverable F.3) on top of `1ab5072`. Until this rewrite, D-1 to D-13 lived only as rows `DEC-1` to `DEC-13` in `docs/compliance-matrix.md` section J, which stay as the compliance view. If the two disagree, this file states the decision and the matrix row is corrected.
 
-**Scope of this file today.** It holds tool and dependency decisions, which have a recording requirement in `.kiro/steering/coding-conventions.md`. It also holds the 2026-12-15 revision of D-5 (inference for judges). The design decisions D-1 to D-13 are recorded as rows `DEC-1` to `DEC-13` in `docs/compliance-matrix.md` (section J) and explained in `.kiro/steering/`. They will be moved here, with their rejected alternatives, when the full decision log is written (Phase 1 deliverable F.3).
+Labels follow `docs/architecture.md` section 1. **Status** is one of: ACCEPTED (the entrant decided; the work may not be done), RECOMMENDED (proposed in a plan file, no explicit entrant acceptance recorded), UNDECIDED, or SUPERSEDED.
 
-Entry format: ID, date (UTC), status, decision, alternatives rejected, reason, constraints, evidence.
+Entry format: ID, status, decision, alternatives rejected, reason, evidence or source.
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| D-1 | One submitted URL, DevOps, passes Stage One alone | ACCEPTED (Q1, Q4 unanswered) |
+| D-2 | Four distinct origins | ACCEPTED |
+| D-3 | Manifest rules | ACCEPTED |
+| D-4 | Official runtime unmodified | ACCEPTED |
+| D-5 | BYOK is the judge path; scripted mode optional (revised 2026-12-15) | ACCEPTED |
+| D-6 | Advisory recommendations, human Approve | ACCEPTED |
+| D-7 | Synthetic data, labeled simulated | ACCEPTED |
+| D-8 | Rollback is not an agent tool | ACCEPTED |
+| D-9 | Star topology | ACCEPTED |
+| D-10 | Hand-written browser validator | ACCEPTED |
+| D-11 | JavaScript with JSDoc, no TypeScript | ACCEPTED |
+| D-12 | Hand-written SVG, system fonts | ACCEPTED |
+| D-13 | Shared code copied with a drift check | ACCEPTED |
+| TOOL-1 | Dev-only Python contract check | ACCEPTED |
+| H-1 to H-6 | Hosting choices | ACCEPTED (entrant, 2026-12-15) |
+| H-7 | Cloudflare Pages or Workers Static Assets | UNDECIDED, settled by SPIKE-1 |
+| H-8 | No coded-tool bundle | DECIDED |
+| BYOK-1 providers | OpenRouter and Anthropic direct | ACCEPTED (entrant, 2026-12-15) |
+| IP-D0, IP-D3 | D-5 revised; no funded proxy | ACCEPTED |
+| IP-D1, IP-D2, IP-D4 | Scripted router details; BYOK default | Conditional or JUDGMENT |
+| DH-1 | Contract v1.1.0 `metrics[]` | ACCEPTED |
+| Section 7 | Open decisions raised by the Pass 3 specs | DEFERRED to the start of their specs; none blocks Dec 18 |
+
+D-1 to D-7 were set by the entrant in the master prompt and Phase 0. D-8 to D-13 were recorded in Phase 1 Pass 1 (commit `b4ac45a`) and committed on the entrant's instruction. The exact acceptance date of each is not recorded.
 
 ---
 
-## TOOL-1. `tools/validate_contract.py` is a dev-only Python tool
+## 1. Design decisions
+
+### D-1. One submitted URL: DevOps, which passes Stage One alone
+
+- **Decision.** The submitted URL is DeliveryOS DevOps. It must pass Stage One on its own. Testing, Repo and Tasks are optional peers. If every peer is down, DevOps still works and reports a partial result.
+- **Rejected.** Submitting the mesh as one entry that only passes with all four sites up: the rules ask for "the URL to your (public) open agentic web site" (rules section 4), and Stage One is pass or fail on that site. Submitting several URLs: the form takes one.
+- **Source.** `docs/master-prompt.md` section 3, "DESIGN DECISION". Matrix DEC-1. Q1 and Q4 are UNANSWERED (`docs/organizer-qa.md`); the safe option is in force.
+
+### D-2. Four distinct origins
+
+- **Decision.** Each site runs on its own origin.
+- **Rejected.** One origin with four paths: spec section 3.4 permits same-origin hosting, but it exercises neither CORS nor the consent card, so the signature scenario would not show real cross-site calls.
+- **Source.** Matrix DEC-2. Whether the origins are also distinct sites depends on H-7 (`docs/architecture.md` section 2).
+
+### D-3. Manifest rules
+
+- **Decision.** `allowed_peers` holds real origins (scheme, host, port). `actions.bridge` is present on every site with actions. `agent_mcp.available` is `false`. `deployment.mode` is `"static"`. No WebMCP claim anywhere.
+- **Rejected.** Relative paths in `allowed_peers` (the runtime compares origins); publishing `agent_mcp.available: true` or a WebMCP claim (the README lists WebMCP as future work, and a static site has no MCP server).
+- **Source.** Skill `bundle_and_hosting.md` (manifest, peer policy). Matrix DEC-3.
+
+### D-4. Official runtime copied unmodified
+
+- **Decision.** Each site's `runtime/` is a byte-for-byte copy of the skill's, with `runtime/LICENSE.txt` (Apache-2.0) and the source commit named in the README. Copied from the current checkout only. A pre-11-December copy gives "Duplicate website tool" (discussions file line 243).
+- **Rejected.** Patching the runtime to add a filter hook or a timeout: Stage One is checked against the official behavior, and a custom runtime puts it at risk. A blocker is recorded here and designed around.
+- **Source.** Skill `SKILL.md` ("Do not edit `runtime/`"); official `tests/linking/README.md` case L8. Matrix DEC-4.
+
+### D-5 (revised). Judges use BYOK; the scripted mode is an optional stretch
+
+- **Date:** 2026-12-15 (UTC). **Status:** ACCEPTED on the entrant's instruction of 2026-12-15. It replaces the earlier D-5 (SUPERSEDED).
+- **Compliance rows:** T1, DEC-5, C1. Organizer questions Q5 and Q5a.
+
+**Previous decision (SUPERSEDED).** "The no-key path is a labeled scripted mode. A publisher-funded router is an optional add-on allowed only if the rules permit it (Q5). Scripted output is never presented as live AI."
+
+**Decision.**
+
+1. **BYOK is the judge path.** The basis is an organizer comment: "Judges will have their own LLM keys. Fallback is optional." It is SOURCED from a comment by Olivier Francon, labelled Manager, in another entrant's thread (`docs/validation/2026-12-15-devpost-discussions.txt` lines 7-10 and 278-281). That file is an entrant's copy with no URL or capture time. The comment is not a rule. Rules line 106 ("free of charge and without any restriction") is unchanged.
+2. **The labeled scripted mode is an OPTIONAL stretch and the FIRST scope cut.** If it is built, scripted output is never presented as live AI. Spike IP-S1 no longer gates site code.
+3. **No publisher-funded router is planned.** The organizer also wrote that "apparently all the credits have already been claimed" (same file, lines 266-269).
+4. **Gate BYOK-1** checks that BYOK works from a static site with at least two providers. It runs on Friday 2026-12-18 with SPIKE-1 (`docs/inference-plan.md` section 4.1).
+5. **Scope-cut order.** First the scripted mode, then the health score (DH-1).
+
+**Rejected.**
+
+| Alternative | Why not |
+| --- | --- |
+| Keep the scripted mode as the required default | It puts an unproven piece (IP-S1, UNVERIFIED) on the critical path, while the organizer comment says a fallback is optional. |
+| A publisher-funded proxy | It costs the entrant, needs a server with spending caps, and the credits are claimed. |
+
+**Texts aligned with this decision.** Pass 3 Step 0 aligned `hackathon-compliance.md`, `product-vision.md`, `master-prompt.md` (section 3 item 7, section 11), matrix rows T1, DEC-5, Q5, Q6, O4 and C1, and `delivery-health-model.md`. A second pass on 2026-12-15 aligned the last five: `.kiro/steering/agent-development-guidelines.md` section 7, `.kiro/steering/ui-design-standards.md` section 3, `docs/architecture.md` section 6, `docs/inference-plan.md` section 4 and the Q5a row and text in `docs/organizer-qa.md`. No stale text is known to remain. That is a reading, not a search of every file: a later search for "scripted" and "no-key" is the check.
+
+**Evidence.** Organizer comments quoted in `docs/organizer-qa.md`, blocks R1 and R10. BYOK-1 output: pending, `docs/validation/2026-12-18-byok-1.txt`.
+
+### D-6. Recommendations are advice; consequential actions need a human Approve
+
+- **Decision.** Recommendations are data records with no executable content. Consequential actions are declared `irreversible` and also need the UI Approve flow. A test proves the rollback cannot run without approval and fails when the gate is removed.
+- **Rejected.** Using `write` for consequential actions: the edited runtime runs `write` without a dialog (skill `SKILL.md`), although spec section 3.1 asks for one. Letting an agent execute a recommendation: one hostile string could then trigger it.
+- **Source.** Matrix DEC-6. Stage 1 "checks that the page asks before an irreversible one" (discussions file line 243), hence the `site.js` dialog (A-5).
+
+### D-7. All data synthetic and labeled simulated
+
+- **Decision.** People, companies, repositories and products are fictional. Every screen and message marks data as simulated. Both contract messages require `simulated: true`.
+- **Rejected.** Real integrations or real data in the baseline: they need authorization under third-party terms (rules section 4) and risk the employer-independence rule (E2). The optional read-only GitHub adapter stays outside the baseline.
+- **Source.** Matrix DEC-7 (IN PROGRESS for the contract part, EV-3).
+
+### D-8. The simulated rollback is not an agent tool
+
+- **Decision.** It is registered with `effect: "irreversible"`, absent from `actions.agentTools` and from every agent's `tools`, and runs only through `approveAndRollback(approvalId)` from the trusted Approve click.
+- **Rejected.** Exposing it as an agent tool behind the runtime's confirmation: containment then depends on the visitor reading every dialog correctly while a hostile answer may be steering the model.
+- **Source.** Matrix DEC-8; SEC-11 to SEC-14.
+
+### D-9. Star topology
+
+- **Decision.** DevOps calls Testing, Repo and Tasks. Peers call nobody and list no `allowed_peers`.
+- **Rejected.** Peer chaining (for example Repo calling Tasks): more consent cards, and it spends the per-message budget of 4 partner calls and 1 per partner network faster (skill `linking.md`).
+- **Source.** Matrix DEC-9.
+
+### D-10. Hand-written browser validator
+
+- **Decision.** A small implementation of the 27 schema keywords the contract uses, with the contract's examples and mutations as its conformance corpus.
+- **Rejected.** Ajv or another library: a shipped dependency and a build step on the origin that holds the BYOK key (spec section 4 advises minimizing scripts there).
+- **Source.** Matrix DEC-10; EV-1.
+
+### D-11. JavaScript with JSDoc and `// @ts-check`
+
+- **Decision.** ES2022 modules, no transpiling, JSDoc types.
+- **Rejected.** TypeScript: a compile step whose output the official build and serve scripts never see.
+- **Source.** Matrix DEC-11; coding-conventions section 1.
+
+### D-12. Hand-written SVG charts and system fonts
+
+- **Decision.** No chart library, no web fonts.
+- **Rejected.** Chart libraries and web fonts: third-party code or requests, licences to track, and a looser CSP.
+- **Source.** Matrix DEC-12.
+
+### D-13. Shared code copied with a drift check
+
+- **Decision.** `shared/` is copied into each site's `shared/` with a header naming the source and its hash. A check fails on drift.
+- **Rejected.** An npm package (packaging and a build step); cross-origin imports (each site must be publishable alone, and the CSP would have to allow another origin).
+- **Source.** Matrix DEC-13; architecture-standards section 7.
+
+---
+
+## 2. TOOL-1. `tools/validate_contract.py` is a dev-only Python tool
 
 - **Date:** 2026-12-14 (UTC)
 - **Status:** accepted
@@ -44,7 +175,7 @@ The first run of the independent engine found a real bug. Python's `$` matches j
 
 ### Constraints that keep it dev-only
 
-1. **No Python under `sites/`.** A repo check (to be added to the hooks proposal) fails if any `*.py` file appears under `sites/`.
+1. **No Python under `sites/`.** A repo check (hook HK-4 in `docs/hooks-proposal.md`, tool task MF-12) fails if any `*.py` file appears under `sites/`.
 2. No site, test or build step imports from `tools/validate_contract.py`.
 3. A task or hook that runs it must say "requires Python and `jsonschema`" and skip with a clear message, not fail, where they are absent. A skipped run is **not** evidence. Evidence needs the saved output with the header described in `.kiro/steering/testing-standards.md` section 1.
 4. If Python is later dropped, replace it with a Node check that reads the same corpus. Keep the corpus in `specs/evidence-contract.md`.
@@ -53,49 +184,79 @@ The first run of the independent engine found a real bug. Python's `$` matches j
 
 - Output: `docs/validation/2026-12-14-evidence-contract-jsonschema.txt`. Exit code 0. It lists the file hashes of the tool, the schema and the document.
 - Result at that time: meta-schema PASS; 11 of 11 examples as tagged; 45 of 45 mutations rejected; 7 of 7 controls accepted.
-- The script's own docstring says this exception is "recorded in docs/decisions.md when that file exists". That file now exists and this is the entry. The docstring was not edited, so the recorded hash of the script stays valid.
+- The script's own docstring says this exception is "recorded in docs/decisions.md when that file exists". This is the entry. The docstring was not edited, so the recorded hash of the script stays valid.
 
 ---
 
-## D-5 (revised). Judges use BYOK; the scripted mode is an optional stretch
+## 3. Hosting (`docs/hosting-plan.md` section 9)
 
-- **Date:** 2026-12-15 (UTC)
-- **Status:** accepted, on the entrant's instruction of 2026-12-15. It replaces the earlier D-5.
-- **Compliance rows:** T1, DEC-5, C1. Organizer questions Q5 and Q5a.
+H-1 to H-6 were accepted by the entrant on 2026-12-15. H-7 stays UNDECIDED until SPIKE-1. H-8 is decided.
 
-### Previous decision
+| ID | Decision | Status | Alternatives rejected and why |
+| --- | --- | --- | --- |
+| H-1 | Cloudflare primary, product per H-7. GitHub Pages fallback, usable only before the submission is final. | ACCEPTED (entrant, 2026-12-15) | Netlify: a 300-credit hard limit pauses all sites, and deploys cost 15 credits. Vercel Hobby: non-commercial clause, termination without notice, pause with no auto-resume. Firebase Spark: 360 MB per day cap. Render: limits unknown. One origin with four paths: breaks D-2. A paid custom domain: see H-4. Sources in `docs/hosting-plan.md` sections 3 and 4. |
+| H-2 | Deploy by Git integration (Pages) or Workers Builds, from a `release` branch with previews off | ACCEPTED (entrant, 2026-12-15) | JUDGMENT: manual uploads: no record of what was deployed. Deploying from `main`: unreviewed changes go live. |
+| H-3 | Project names `deliveryos-devops`, `-testing`, `-repo`, `-tasks` | ACCEPTED (entrant, 2026-12-15) | JUDGMENT: other names: none considered better; the names fix the origins. |
+| H-4 | Buy a custom domain | ACCEPTED (entrant, 2026-12-15) as written in `docs/hosting-plan.md` section 9, where it is the entrant's call. Whether to buy one was not stated in the acceptance. ASSUMPTION: none is bought in the baseline; the entrant confirms. A domain could let the submitted URL point at another host (ASSUMPTION, NOT TESTED). Whether that is allowed during judging is UNKNOWN (Q7 drafted, not posted). | n/a |
+| H-5 | Early test deploy of Testing in Phase 2 | ACCEPTED (entrant, 2026-12-15) | JUDGMENT: deploying only at Phase 7: host unknowns surface too late. |
+| H-6 | If the fallback is used, record the SEC-17, SEC-19 and SEC-21 deviations here at that point | ACCEPTED (entrant, 2026-12-15) | n/a |
+| H-7 | Cloudflare Pages or Workers Static Assets | UNDECIDED. Settled by the SPIKE-1 output (`docs/hosting-plan.md` section 8.1), run Friday 2026-12-18. | n/a |
+| H-8 | No coded-tool bundle | DECIDED (entrant, 2026-12-15). The runtime's sandbox worker never starts (`docs/architecture.md` section 11). | JUDGMENT: shipping coded tools needs the sandbox CSP on every host and adds Stage 1 surface. |
 
-"The no-key path is a labeled scripted mode. A publisher-funded router is an optional add-on allowed only if the rules permit it (Q5). Scripted output is never presented as live AI." That decision is recorded as DEC-5 in `docs/compliance-matrix.md`.
+---
 
-### Decision
+## 4. Inference (`docs/inference-plan.md` section 7)
 
-1. **BYOK is the judge path.** The basis is an organizer comment: "Judges will have their own LLM keys. Fallback is optional." It is SOURCED from a comment by Olivier Francon, labelled Manager, in another entrant's thread (`docs/validation/2026-12-15-devpost-discussions.txt` lines 7-10 and 278-281). That file is an entrant's copy with no URL or capture time. The comment is not a rule. Rules line 106 ("free of charge and without any restriction") is unchanged.
-2. **The labeled scripted mode is an OPTIONAL stretch and the FIRST scope cut.** If it is built, scripted output is never presented as live AI. Spike IP-S1 no longer gates site code.
-3. **No publisher-funded router is planned.** The organizer also wrote that "apparently all the credits have already been claimed" (same file, lines 266-269).
-4. **Gate BYOK-1** checks that BYOK works from a static site with at least two providers. It runs on Friday 2026-12-18 with SPIKE-1 (`docs/inference-plan.md` section 4.1).
-5. **Scope-cut order.** First the scripted mode, then the health score (DH-1).
+| ID | Decision | Status |
+| --- | --- | --- |
+| IP-D0 | D-5 revised (section 1 above) | ACCEPTED |
+| IP-D1 | If the scripted mode is kept and IP-S1 passes, use `mock: true` with a same-origin scripted router on the submitted site. This departs from the skill's "`mock: false` for a real site" (Q5a drafted, not posted). | Conditional; JUDGMENT. Void if the scripted mode is cut. |
+| IP-D2 | If the scripted mode is kept and IP-S1 fails: F1, the runtime's `browser://mock` (peer answers are then quarantined, because it cannot produce contract JSON), or F2, a DevOps-only scripted analysis. | UNDECIDED. Void if the scripted mode is cut. |
+| IP-D3 | No funded proxy | ACCEPTED |
+| IP-D4 | Keep the template's hosted Otari `https://api.otari.ai/api/v1` and `alibaba/qwen3.8-flash` as the pre-filled BYOK default until O-2 is measured. Judges can pick another provider in the panel. | JUDGMENT |
+| BYOK-1 providers | The two providers for gate BYOK-1 are **OpenRouter** and **Anthropic direct**, each with the entrant's personal key and a low spending limit. Chosen by the entrant on 2026-12-15. If one fails, record why and try another, as `docs/inference-plan.md` section 4.1 says. | ACCEPTED |
 
-### Alternatives rejected
+Notes on the BYOK-1 providers, all NOT TESTED until the gate runs:
 
-| Alternative | Why not |
-| --- | --- |
-| Keep the scripted mode as the required default | It puts an unproven piece (IP-S1, UNVERIFIED) on the critical path, while the organizer comment says a fallback is optional. |
-| A publisher-funded proxy | It costs the entrant, needs a server with spending caps, and the credits are claimed. |
+- OpenRouter's router is `https://openrouter.ai/api/v1`, and the runtime has a Connect with OpenRouter flow (`runtime/openrouter-connect.js` line 29, `be495ff`). The skill lists it as working from a browser (`references/bundle_and_hosting.md` lines 250-253).
+- Anthropic direct works "unless the Anthropic organization refuses browser calls" (same lines). The runtime adds the `anthropic-dangerous-direct-browser-access` header for host `api.anthropic.com` (`runtime/llm.js` lines 124-125). Whether the entrant's Anthropic organization allows browser calls is UNKNOWN until the gate.
+- Neither is the template default (hosted Otari, IP-D4). The gate does not depend on Otari credits.
+- The output file holds no key, key prefix or key-field image (`docs/validation/2026-12-18-byok-1.txt`).
 
-### Constraints, and conflicts this decision creates
+Rejected for IP-D1: `mock: false` with a scripted router (the runtime would treat it as a real router needing a key, `runtime/llm.js` line 75). Rejected for IP-D2: presenting the runtime's "(mock)" output as an analysis (it is not one).
 
-These texts still describe the old D-5. They are not edited in this change. They need updating in Pass 3, or the entrant must say which governs.
+---
 
-- `.kiro/steering/hackathon-compliance.md`, "Never" list: "Rely on a judge supplying a key."
-- `.kiro/steering/product-vision.md`, "Audience": judges must "be able to use it with no API key and no login".
-- `docs/master-prompt.md`, section 3 item 7 ("Judges must be able to use the project without supplying their own API key") and section 11 (a scripted fallback mode).
-- `docs/compliance-matrix.md` rows T1 and DEC-5.
-- `.kiro/steering/agent-development-guidelines.md` section 7, and `.kiro/steering/ui-design-standards.md` section 3. These only matter if the scripted mode is built.
-- `docs/delivery-health-model.md`, which still calls the health score "the first feature removed". Under item 5 above it is the second.
+## 5. Delivery health
 
-JUDGMENT: the entrant's latest instruction governs the design, but the steering files above are loaded into every session. Until they are updated, they will keep pointing work toward a no-key path.
+### DH-1. Peer inputs to the health score: contract v1.1.0 `metrics[]`
 
-### Evidence
+- **Status:** ACCEPTED (entrant, 2026-12-15). The schema change is not made yet (task MF-13).
+- **Decision.** Contract v1.1.0 adds an optional `metrics[]` of `{metricId, numerator, denominator, unit, windowFrom, windowTo, evidenceRefs[]}` with integer numerator and denominator. DevOps recomputes each ratio, and the UI labels values "peer-reported".
+- **Rejected.** B: parsing numbers out of finding prose (unreliable, and model wording would become a score input). C: DevOps reading peer seed files directly (a private channel, against architecture-standards section 6).
+- **Scope.** The health score is the second scope cut. If it is cut, DH-1 is dropped and the contract stays at v1.0.0.
+- **Source.** `docs/delivery-health-model.md` section 6.
 
-- The organizer comments are quoted in `docs/organizer-qa.md`, "Organizer replies from an entrant-copied file", blocks R1 and R10.
-- BYOK-1 output: pending, `docs/validation/2026-12-18-byok-1.txt`.
+---
+
+## 6. Superseded
+
+| ID | What | Replaced by |
+| --- | --- | --- |
+| D-5 (original) | Scripted mode as the no-key default; funded router optional | D-5 revised, 2026-12-15 |
+
+---
+
+## 7. Open decisions raised by the Pass 3 specs
+
+**Deferred by the entrant on 2026-12-15:** DV-O1, MF-O1, MF-O3, XS-O1, XS-O2 and RL-O1 are decided at the start of the spec that needs them (devops-site, mesh-foundation, mesh-foundation, demo-and-release, cross-site-integration, demo-and-release in that order). None blocks the Friday 2026-12-18 gates. The proposals below stay as proposals and are not decisions.
+
+| ID | Question | Proposal | Status |
+| --- | --- | --- | --- |
+| DV-O1 | Effect of `website_compose_peer_request`: `docs/architecture.md` section 5 says `write`; agent-development-guidelines section 4 says "A read action" | `write`, because it stores a pending request the visitor can see; then fix the steering line | DEFERRED (not a gate for Dec 18) |
+| MF-O1 | File name of the v1.1.0 schema | `specs/evidence-contract.v1.1.0.schema.json` | DEFERRED (not a gate for Dec 18) |
+| MF-O3 | Give TOOL-1 an option to export its mutation list for the JavaScript test, which changes its recorded hash | Yes, re-run and re-save its evidence | DEFERRED (not a gate for Dec 18) |
+| XS-O1 | How unreachable, timeout and policy denial are shown on the deployed mesh | `demo-and-release/design.md` section 2: options B, C, D on the site, A in the video, all labeled | DEFERRED (not a gate for Dec 18) |
+| XS-O2 | Local versus deployed partner URLs in the DevOps network | One shipped `.hocon` with deployed URLs, plus a generated local test copy | DEFERRED (not a gate for Dec 18) |
+| RL-O1 | Which model the browser end-to-end test uses | A loopback test router if the BYOK panel accepts it, else limit the e2e test to model-free checks | DEFERRED (not a gate for Dec 18) |
+| O-1 | Where capability ids are published | `networks[].tags` as the candidate, decided in XS-1 | UNKNOWN |

@@ -27,7 +27,7 @@ The Q numbers are the ones used in `docs/compliance-matrix.md` and `docs/researc
 | P3 | Q6 | 2026-12-15 | same topic | **ANSWERED: yes** (in another entrant's thread; discussions file lines 40 and 44-47) | The entrant reviews and understands every file and owns the result. All licences are followed. AI-assisted development is disclosed in the submission (our own choice, see Q6). |
 | P4 | Q5 | 2026-12-15 | same topic | **PARTLY ANSWERED** (in other entrants' threads; discussions file lines 7-10, 278-281 and 266-269) | Judges bring their own keys, so BYOK is the judge path (D-5 as revised 2026-12-15). The labelled scripted mode is an optional stretch and the first scope cut. No publisher-funded router is planned. No design depends on Otari credits. |
 | (draft) | Q7 | **Not posted.** Drafted 2026-12-15. | none | **UNANSWERED** | No host change after the deadline. During judging, redeploy only to restore what the video and description show, on the same host. |
-| (draft) | Q5a | **Not posted.** Drafted 2026-12-15. | none | **UNANSWERED** | Scripted mode with `mock: true` stays the planned no-key default, if gate IP-S1 passes (`docs/inference-plan.md` section 3.5). |
+| (draft) | Q5a | **Not posted.** Drafted 2026-12-15. | none | **UNANSWERED** | BYOK is the judge path (D-5 revised). Q5a matters only if the optional scripted mode is built, and then `mock: true` is used only if gate IP-S1 passes (`docs/inference-plan.md` section 3.5). If the mode is cut, Q5a is withdrawn. |
 
 ## The post, verbatim
 
@@ -129,9 +129,10 @@ Draft text: *"May the submitted URL's host change after the deadline, and may we
 Draft text: *"For a clearly labeled no-key scripted mode, may the submitted site's agent-manifest.json set `llm_router.mock: true` with a scripted router on the site's own origin, given that the official agentify-website skill tells authors to use `mock: false` for a real site? Would that affect Stage One?"*
 
 - **Status:** UNANSWERED. **Not posted.** Drafted 2026-12-15.
-- **Why it matters.** The planned scripted mode needs `mock: true` (`docs/inference-plan.md` sections 3 and 3.5). The skill's `references/bundle_and_hosting.md`, "The manifest", says "`mock: false` for a real site". Declaring the scripted router `publisher_funded` instead would tell visitors the site pays for an AI, which is false.
+- **Revised 2026-12-15 (D-5 revised).** Judges bring their own keys, and the scripted mode is an optional stretch and the first scope cut. Post this question only if the entrant keeps the scripted mode. Otherwise withdraw it, as Q2 was.
+- **Why it matters.** A scripted mode, if built, needs `mock: true` (`docs/inference-plan.md` sections 3 and 3.5). The skill's `references/bundle_and_hosting.md`, "The manifest", says "`mock: false` for a real site". Declaring the scripted router `publisher_funded` instead would tell visitors the site pays for an AI, which is false.
 - **Relation to Q5.** Q5 asks whether a "clearly labeled scripted or mock mode" is acceptable at all. Q5a asks about the manifest flag that mode needs. Post it as a follow-up in the same topic.
-- **Safe option until a reply exists.** Keep `mock: true` with full labeling, if gate IP-S1 passes on Friday 2026-12-18. If a reply says it affects Stage One, stop and decide with the entrant before changing any design.
+- **Safe option until a reply exists.** Build no scripted mode. BYOK is the judge path. If the entrant keeps the scripted mode, use `mock: true` with full labeling only if IP-S1 passes. If a reply says it affects Stage One, stop and decide with the entrant before changing any design.
 - **Reply:** none. The question has not been posted.
 
 ## Reply log

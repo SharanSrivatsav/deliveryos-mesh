@@ -14,7 +14,7 @@ When a production deployment fails, an engineer opens the CI/CD platform, the te
 
 - Release managers and delivery leads, who decide whether to roll back.
 - On-call engineers, who have to find the cause.
-- Judges, who must understand the project from a video under two minutes and be able to use it with no API key and no login.
+- Judges, who must understand the project from a video under two minutes and be able to use it with no login. They bring their own LLM key: "Judges will have their own LLM keys. Fallback is optional." That is SOURCED from an organizer comment (`docs/validation/2026-12-15-devpost-discussions.txt` lines 7-10). It is not a rule. So BYOK is the judge path (D-5 revised).
 
 ## The four sites
 
@@ -75,4 +75,4 @@ A claim goes into the Devpost text, a README, UI copy or the video only when a c
 
 ## Out of scope
 
-Accounts, logins, a database, a backend we operate (except an optional inference proxy that nothing depends on), real rollbacks, real notifications, billing, multi-tenancy, mobile apps.
+Accounts, logins, a database, any backend we operate (no inference proxy is planned, D-5 revised), real rollbacks, real notifications, billing, multi-tenancy, mobile apps. The scripted no-key mode is an OPTIONAL stretch and the first scope cut.

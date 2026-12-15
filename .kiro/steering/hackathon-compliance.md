@@ -49,17 +49,21 @@ In practice:
 - Seed data is invented from scratch. People, companies, repositories and products are fictional. No real company or employer names or logos appear anywhere, including the video.
 - Do not describe the project as an employer deliverable. Do not discuss it in employer channels.
 
-## Questions waiting on organizers (all UNANSWERED)
+## Questions to the organizers
 
-Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Logged in `docs/organizer-qa.md`. Until a reply exists, we design for the safe option.
+Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Logged in `docs/organizer-qa.md`.
+
+Organizer comments in other entrants' threads answer Q6 and partly answer Q5. They come from an entrant-copied file, `docs/validation/2026-12-15-devpost-discussions.txt`. Where no answer exists, we design for the safe option.
+
+**Judges bring their own keys.** "Judges will have their own LLM keys. Fallback is optional." That is SOURCED from an organizer comment (discussions file lines 7-10). It is not a rule, and rules line 106 is unchanged. BYOK is the judge path (D-5 revised, `docs/decisions.md`).
 
 | Q | Post | Topic | Safe option we build to meanwhile |
 | --- | --- | --- | --- |
 | Q1 | P2 | One submitted URL for a four-site mesh | DevOps passes Stage One alone and works with every peer down |
 | Q3 | P1 | Employee Prize and resource rules | Employee Prize only. No employer resources. No Sponsor or Partner resource that is not public |
 | Q4 | P2 | Must peers pass Stage One individually? | Build and check all four sites to the same standard |
-| Q5 | P4 | Default inference: scripted mode, publisher-funded router, Otari credit limits | Labelled scripted mode is the default. A proxy is an optional add-on that nothing depends on. BYOK is always available. No design depends on Otari credits |
-| Q6 | P3 | Are AI coding tools allowed? | Disclose AI-assisted development in the submission. The entrant reviews and owns every file |
+| Q5 | P4 | Default inference: scripted mode, publisher-funded router, Otari credit limits. **PARTLY ANSWERED.** | BYOK is the judge path, gated by BYOK-1. The scripted mode is an OPTIONAL stretch and the first scope cut. No funded proxy. No design depends on Otari credits, which are all claimed (discussions lines 266-269) |
+| Q6 | P3 | Are AI coding tools allowed? **ANSWERED: yes** (discussions lines 44-47) | Disclose AI-assisted development in the submission. The entrant reviews and owns every file |
 ## How the compliance matrix stays true
 
 1. Every task in a spec names the matrix rows it advances.
@@ -71,4 +75,4 @@ Posted on the Devpost discussion board as one forum topic with four questions ([
 
 ## Never
 
-Push without asking. Mark a row verified without proof. Claim WebMCP. Present simulated data as real. Present scripted output as live AI. Rely on a judge supplying a key. Let hosting lapse before January 18, 2027, 5:00 pm PT.
+Push without asking. Mark a row verified without proof. Claim WebMCP. Present simulated data as real. Present scripted output as live AI. Ship a BYOK path that has not passed BYOK-1 with at least two providers. Let hosting lapse before January 18, 2027, 5:00 pm PT.

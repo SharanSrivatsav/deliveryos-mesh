@@ -84,7 +84,7 @@ Your compliance duties:
 4. Use no tool, dataset, library, model or service that the rules restrict. If unsure, stop and ask.
 5. Treat a rules violation as a blocker, not a trade-off.
 6. Hosting must stay publicly reachable, with no login, through January 18, 2027, 5:00 pm PT. Record where each site is hosted, who owns the account, whether the tier can sleep or expire, and how inference cost is controlled.
-7. Judges must be able to use the project without supplying their own API key. Plan a default inference route with cost controls, and keep visitor BYOK as the optional extra. Never expose keys in client-side code.
+7. (Revised 2026-12-15, D-5 in docs/decisions.md.) Judges bring their own LLM keys: "Judges will have their own LLM keys. Fallback is optional." That is SOURCED from an organizer comment in docs/validation/2026-12-15-devpost-discussions.txt lines 7-10. It is not a rule, and rules line 106 is unchanged. Visitor BYOK is the judge path, and it must pass gate BYOK-1 with at least two providers. A labeled scripted no-key mode is an optional stretch and the first scope cut. Never expose keys in client-side code.
 
 ---
 
@@ -272,7 +272,7 @@ The stack is decided by Phase 0 research, not by this prompt.
 - Follow the official agentify-website skill and the working examples for how a site is structured, built, served and published. Prefer plain, standards-based web technologies (HTML, CSS, JavaScript, JSON, HTTPS, CORS) as the spec describes.
 - Add tooling (TypeScript, bundlers, component libraries, charting libraries) ONLY where it does not break the official build and serve scripts or the spec's publication requirements. Justify each addition in the design.
 - Do not assume a server database, a backend framework or Docker. If the official model is static hosting plus browser-executed agents, design for that and work out where persistent state (incidents, audit log, approvals, settings) can legitimately live. Document the options and trade-offs, including browser storage, and what survives a page reload.
-- Inference: the network runs through the official runtime with a site default router and model plus optional visitor BYOK. Design so judges can use the site with no key and no cost to them, without exposing my keys in client code, and without uncontrolled cost to me. Find out what the Otari credits can be used for. Include rate limiting or other cost controls. Provide a deterministic or scripted fallback mode for demos when no model is available, clearly labeled as such, and never presented as live AI output.
+- Inference (revised 2026-12-15, D-5): the network runs through the official runtime with visitor BYOK as the judge path, because judges bring their own keys (organizer comment, SOURCED, not a rule). No publisher-funded router is planned. The Otari credits are all claimed (discussions file lines 266-269), and no design depends on them. A deterministic or scripted fallback mode, clearly labeled and never presented as live AI output, is an OPTIONAL stretch and the first scope cut. Never expose keys in client code.
 - Integrations: a read-only GitHub adapter (optional, token-gated) for the Repo site; clearly labeled simulation adapters for everything else. Credentials must stay out of the repo and out of client code.
 - Modular structure: shared code (evidence-contract schema and validation, design tokens, evidence components) must live in one place with a documented copy or package strategy, not be duplicated carelessly across four sites.
 
