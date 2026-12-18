@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "deliveryos_repo",
+      "front_man": "repository_analyst",
+      "aliases": [
+        "deliveryos_repo",
+        "repository_analyst"
+      ],
+      "url": "deliveryos_repo"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

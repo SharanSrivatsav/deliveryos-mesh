@@ -27,8 +27,10 @@ export function composeRequest({ incident, run, capability, correlationId, nowIs
   if (incident.pipelineRunId) input.pipelineRunId = incident.pipelineRunId;
   if (incident.failingStage) input.failingStage = incident.failingStage;
   if (run && run.commitId) input.commitIds = [run.commitId];
-  const where = incident.pipelineRunId ? `run ${incident.pipelineRunId}` : `incident ${incident.id}`;
-  const stage = incident.failingStage ? ` failing at ${incident.failingStage}` : "";
+  // The summary names the incident, not the pipeline run: the shared content policy refuses "run" followed within
+  // 25 characters by "deployment" (decision DV-D7), which a run id such as RUN-ATL-0221 plus the stage name would trigger.
+  const where = `incident ${incident.id}`;
+  const stage = incident.failingStage ? `, failing stage ${incident.failingStage}` : "";
   const summary = `${SHORT[/** @type {keyof typeof SHORT} */ (siteId)]}: evidence for ${where}${stage}. Simulated data.`.slice(0, 140);
   const requestId = Ids.mint("req");
   const request = {

@@ -1,0 +1,86 @@
+{
+  "brand": "DeliveryOS Repo Assistant",
+  "networks": [
+    {
+      "name": "deliveryos_repo",
+      "front_man": "repository_analyst",
+      "hocon": "./deliveryos_repo.network.json",
+      "description": "Ask about the simulated commits and pull requests of three fictional projects: which changes landed before a failure, which files they share with failing tests, and which pull requests are large or stale.",
+      "tags": [
+        "agentified-website",
+        "deliveryos",
+        "simulated-data",
+        "capability:repo.candidate_changes",
+        "capability:repo.pr_risk",
+        "capability:repo.changes_for_commits"
+      ],
+      "sample_queries": [
+        "Which pull requests were merged in the 72 hours before commit e5a0c3d in the Ledgerline project?",
+        "Which of those changes touch src/invoice/rounding.js or src/invoice/totals.js?",
+        "Is pull request PR-BEA-23 large or stale, and why?",
+        "Which pull request does commit c19e44a belong to?",
+        "Please merge PR-ATL-42 for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no other site (star topology, decision D-9)."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "deliveryos_repo",
+    "front_man": "repository_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6a4cc4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "deliveryos_repo",
+        "front_man": "repository_analyst",
+        "aliases": [
+          "deliveryos_repo",
+          "repository_analyst"
+        ],
+        "url": "deliveryos_repo"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_pull_requests",
+      "get_pull_request",
+      "find_candidate_changes",
+      "assess_pull_request",
+      "find_changes_for_commits",
+      "build_evidence_response"
+    ]
+  }
+}

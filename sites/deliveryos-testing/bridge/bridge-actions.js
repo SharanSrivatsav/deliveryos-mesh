@@ -10,13 +10,11 @@ import { readActions } from "../js/actions-table.js";
 class BridgeActions {
   /**
    * The sites allowed to call these reads, as exact origins with the port.
-   * Local checks use http://127.0.0.1:8101 (the DevOps origin when served locally).
-   * The deployed DevOps origin is https://deliveryos-devops.pages.dev (decision H-3).
+   * The deployed DevOps origin is https://deliveryos-devops.pages.dev (decision H-3). No test origin is listed:
+   * tests that need another caller serve a staged test copy (tools/stage-deploy.mjs --test-callers, decision RP-D3).
    */
   static CALLERS = [
     "https://deliveryos-devops.pages.dev",
-    "http://127.0.0.1:8101",
-    "https://deliveryos-spike-pages.pages.dev",
   ];
 
   /** @param {{register: (definition: any) => void}} actions */

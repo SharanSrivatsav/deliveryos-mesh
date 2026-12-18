@@ -7,7 +7,7 @@
 //
 // Usage: node tests/e2e/devops-e2e.mjs --label <name> [--decline] [--out <file>] [--shots <folder>]
 // Needs the internet (the Testing peer is the deployed site) and Chrome. The page is served on
-// http://127.0.0.1:8101, an origin the Testing bridge lists as a caller (SEC-20, to be removed before submission).
+// http://127.0.0.1:8101 and presented at the production DevOps origin by request interception (decision RP-D3).
 // Exit codes: 0 all checks passed, 1 a check failed, 2 the check could not run.
 import { spawn, execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -34,7 +34,11 @@ const SITE_PORT = 8101, ROUTER_PORT = 8791, DEVTOOLS_PORT = 9783;
 // which the deployed page's CSP rightly blocks, so this mode runs the screens, the approval gate and the CSP and
 // console checks only. The assistant part needs the local bundle.
 const URL_ARG = opt("--url", "");
-const BASE = URL_ARG || `http://127.0.0.1:${SITE_PORT}/`;
+// Local mode serves the bundle on 127.0.0.1:8101 but shows it to the browser at the production origin, through CDP request
+// interception. The deployed peers list only that origin as a caller (decision RP-D3), so no test origin is needed in them.
+const PROD_ORIGIN = "https://deliveryos-devops.pages.dev";
+const LOCAL_BASE = `http://127.0.0.1:${SITE_PORT}/`;
+const BASE = URL_ARG || `${PROD_ORIGIN}/`;
 const KEY = "sk-test-not-a-real-key";
 if (!existsSync(CHROME)) { console.log(`Chrome not found at ${CHROME}`); process.exit(2); }
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -120,7 +124,7 @@ const count = (sel) => ev(`document.querySelectorAll(${JSON.stringify(sel)}).len
 const shot = async (name) => { if (!SHOTS) return; const { data } = await cdp.send("Page.captureScreenshot", { format: "png" }, sid); writeFileSync(join(SHOTS, `${LABEL}-${name}.png`), Buffer.from(data, "base64")); };
 
 try {
-  for (let i = 0; i < 40; i++) { try { if ((await fetch(new URL("agent-manifest.json", BASE))).ok) break; } catch {} await sleep(250); }
+  for (let i = 0; i < 40; i++) { try { if ((await fetch(new URL("agent-manifest.json", URL_ARG ? BASE : LOCAL_BASE))).ok) break; } catch {} await sleep(250); }
   await router.listen(ROUTER_PORT);
   await chrome.start();
   cdp = await CdpClient.connect(DEVTOOLS_PORT);
@@ -128,7 +132,19 @@ try {
   ({ sessionId: sid } = await cdp.send("Target.attachToTarget", { targetId, flatten: true }));
   const problems = [], csp = [], net = [], sent = [];
   const peerReqs = () => sent.filter((u) => /deliveryos-(testing|repo|tasks)\.pages\.dev/.test(u)).length;
+  /** Answer a request for the production origin from the local bundle. */
+  const intercept = async (/** @type {any} */ m) => {
+    const { requestId, request } = m.params;
+    const u = new URL(request.url);
+    try {
+      const r = await fetch(`http://127.0.0.1:${SITE_PORT}${u.pathname}${u.search}`);
+      const body = Buffer.from(await r.arrayBuffer());
+      const responseHeaders = [...r.headers].filter(([k]) => !/^(content-length|content-encoding|transfer-encoding|connection|content-security-policy)$/i.test(k)).map(([name, value]) => ({ name, value }));
+      await cdp.send("Fetch.fulfillRequest", { requestId, responseCode: r.status, responseHeaders, body: body.toString("base64") }, m.sessionId);
+    } catch { await cdp.send("Fetch.failRequest", { requestId, errorReason: "Failed" }, m.sessionId).catch(() => {}); }
+  };
   cdp.onEvent((m) => {
+    if (m.method === "Fetch.requestPaused") { void intercept(m); return; }
     if (m.sessionId && m.sessionId !== sid && m.method !== "Target.attachedToTarget") { if (m.method === "Network.responseReceived") net.push({ url: m.params.response.url, status: m.params.response.status }); return; }
     if (m.method === "Log.entryAdded") { const t = m.params.entry.text || ""; if (/Content Security Policy|Refused to/i.test(t)) csp.push(t.slice(0, 200)); else if (m.params.entry.level === "error" && !/deliveryos-(repo|tasks)\.pages\.dev|net::ERR|Failed to load resource/.test(t + (m.params.entry.url || ""))) problems.push(t.slice(0, 160)); }
     if (m.method === "Runtime.exceptionThrown") problems.push(String(m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text).slice(0, 200));
@@ -139,6 +155,7 @@ try {
   for (const d of ["Page", "Network", "Runtime", "Log"]) await cdp.send(`${d}.enable`, {}, sid);
   await cdp.send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }, sid);
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sid);
+  if (!URL_ARG) await cdp.send("Fetch.enable", { patterns: [{ urlPattern: `${PROD_ORIGIN}/*`, requestStage: "Request" }] }, sid);
   await cdp.send("Page.navigate", { url: BASE }, sid);
   await waitFor(`document.querySelector('#view h1')?.textContent === 'Command Center'`, 30000, "the Command Center");
 
@@ -229,7 +246,7 @@ try {
   await ev(PageScripts.send("Investigate incident INC-0007 and tell me the likely cause."));
   const cardText = await waitFor(`document.querySelector('.ns-consent .ns-consent-title') ? document.querySelector('.ns-consent').textContent : ''`, 60000, "the consent card");
   const quoted = /“([^”]*)”/.exec(cardText);
-  const okCard = /DeliveryOS Testing/.test(cardText) && cardText.includes("deliveryos-testing.pages.dev") && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith('{"summary":"Testing: evidence for run RUN-LED-0412');
+  const okCard = /DeliveryOS Testing/.test(cardText) && cardText.includes("deliveryos-testing.pages.dev") && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith('{"summary":"Testing: evidence for incident INC-0007');
   const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
   note("the consent card names DeliveryOS Testing and its host, and shows the request summary first (at most 140 characters)", okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
   note("before the visitor answers, no partner model call has been made", router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length === 0);
@@ -268,7 +285,7 @@ try {
   const lines = [
     `DeliveryOS DevOps real-browser check: ${LABEL}${DECLINE ? " (decline path)" : ""}`,
     `time (UTC): ${new Date().toISOString()}`,
-    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served at http://127.0.0.1:${SITE_PORT} ; peer: the DEPLOYED Testing site https://deliveryos-testing.pages.dev (internet allowed)`,
+    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served on http://127.0.0.1:${SITE_PORT} and shown to the browser at ${PROD_ORIGIN} by request interception ; peer: the DEPLOYED Testing site https://deliveryos-testing.pages.dev (internet allowed)`,
     `model: ${URL_ARG ? "none" : `a SCRIPTED router at http://127.0.0.1:${ROUTER_PORT} with a fake key`}. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.`,
     `chrome: ${CHROME} ; node: ${process.version} ; tested commit: ${head} ; working tree dirty: ${dirty}`,
     "",

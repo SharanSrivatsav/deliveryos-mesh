@@ -123,7 +123,7 @@ test("AC-testing-site-4.1 bridge callerOrigins are exact origins, never *", () =
   const src = readFileSync(join(SITE, "bridge", "bridge-actions.js"), "utf8");
   const list = /static CALLERS = \[([\s\S]*?)\]/.exec(src)[1];
   const origins = [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(origins.length >= 1);
+  assert.deepEqual(origins, ["https://deliveryos-devops.pages.dev"], "the production bridge lists the DevOps origin only");
   for (const o of origins) assert.match(o, /^https?:\/\/[a-z0-9.\-]+(:\d+)?$/);
   assert.equal(origins.includes("*"), false);
   assert.ok(!/EVERY_SITE|callerOrigins:\s*\["\*"\]/.test(src));

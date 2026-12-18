@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliveryOS Repo: simulated pull requests and commits</title>
+  <meta name="description" content="DeliveryOS Repo is one of four simulated agentic websites that investigate a failed deployment together. All data is simulated.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/ui/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="dm-skip" href="#main">Skip to content</a>
+  <header class="dm-header">
+    <div class="dm-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8.4v7.2M8.4 6H12a4 4 0 0 1 4 4v-.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>DeliveryOS Repo</span>
+      <span class="dm-role">Repository Analyst</span>
+    </div>
+    <p class="dm-badge" role="note">SIMULATED DATA</p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#pulls">Pull requests</a></li>
+        <li><a href="#commits">Commits</a></li>
+        <li><a href="#risk">Size and review</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#served">Requests served</a></li>
+        <li><a href="#assistant">Ask the assistant</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Pull requests and commits</h1>
+    <p class="dm-lead">Fictional repositories, commits and pull requests, labeled simulated. No real repository is connected. This is one of four sites that investigate a failed deployment together. It stands on its own and answers other DeliveryOS sites when they ask.</p>
+    <div id="dm-error" class="dm-error" role="alert" hidden></div>
+
+    <section id="pulls" aria-labelledby="pulls-h">
+      <h2 id="pulls-h">Pull requests</h2>
+      <div class="dm-controls">
+        <label for="project-filter">Project</label>
+        <select id="project-filter"></select>
+      </div>
+      <div id="pulls-table" aria-live="polite"><p>Loading the simulated pull requests…</p></div>
+      <div id="pull-detail" tabindex="-1"></div>
+    </section>
+
+    <section id="commits" aria-labelledby="commits-h">
+      <h2 id="commits-h">Commits</h2>
+      <p>Commit messages are text written by people, so they are shown as plain text. A message that the content policy flags as an instruction to an AI is marked and is never passed to the assistant.</p>
+      <div id="commits-table"></div>
+    </section>
+
+    <section id="risk" aria-labelledby="risk-h">
+      <h2 id="risk-h">Size and review indicators</h2>
+      <p>Counted by code from the records, with the rule shown. A <strong>large</strong> change has over 400 lines or over 20 files. A pull request is <strong>stale</strong> when it has been open more than 7 days with no review activity in the last 7 days. Indicators describe a change, never its author.</p>
+      <div id="risk-body"></div>
+    </section>
+
+    <section id="capabilities" aria-labelledby="cap-h">
+      <h2 id="cap-h">Capabilities and manifest</h2>
+      <div id="capabilities-body"><p>Reading the published manifest…</p></div>
+    </section>
+
+    <section id="served" aria-labelledby="served-h">
+      <h2 id="served-h">Requests served</h2>
+      <div id="served-body"></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask DeliveryOS Repo</h2>
+      <p>Ask the assistant about the simulated pull requests and commits. It uses your own AI provider key, which you add in the settings below.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. This site has no action that changes anything, so there is nothing to confirm. All data is simulated.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dm-footer">
+    <p>DeliveryOS Mesh is an entry to the Open Agentic Web Challenge. All records on this site are simulated. People, companies and repositories are fictional.</p>
+    <p>Includes an unmodified copy of the agentic-web browser runtime (Apache License 2.0). See <a href="NOTICE.txt">NOTICE</a>.</p>
+  </footer>
+</body>
+</html>

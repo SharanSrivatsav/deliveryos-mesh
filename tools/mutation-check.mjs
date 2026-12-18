@@ -69,9 +69,17 @@ const MUTATIONS = [
     tests: [`sites/deliveryos-devops/tests/${kind}.test.mjs`], expectFailing,
   })),
 ];
-for (const m of MUTATIONS) m.site = m.file.startsWith("shared/") ? "shared" : m.file.includes("deliveryos-devops") ? "devops" : "testing";
+const REPO_TESTS = ["sites/deliveryos-repo/tests/site.test.mjs"];
+MUTATIONS.push(
+  { name: "Repo reports a change with no shared file as correlated, never likely_cause (AC-repo-site-5.2)", file: "sites/deliveryos-repo/js/evidence.js", from: "if (c.overlap.count > 0) {", to: "if (true) {", tests: REPO_TESTS, expectFailing: "AC-repo-site-5.2 timing alone gives correlated" },
+  { name: "Repo withholds a commit message that the content policy flags (INJ-1) from a response", file: "sites/deliveryos-repo/js/evidence.js", from: "return checkContent(text).length === 0 ?", to: "return true ?", tests: REPO_TESTS, expectFailing: "AC-repo-site-5.4 INJ-1" },
+  { name: "Repo withholds a flagged commit message from the assistant's read tools (INJ-1)", file: "sites/deliveryos-repo/js/core.js", from: "const forModel = (text) => (checkContent(text).length === 0 ?", to: "const forModel = (text) => (true ?", tests: REPO_TESTS, expectFailing: "AC-repo-site-5.4 INJ-1" },
+  { name: "Repo's bridge shares its reads with the DevOps origin only (SEC-20)", file: "sites/deliveryos-repo/bridge/bridge-actions.js", from: 'static CALLERS = ["https://deliveryos-devops.pages.dev"];', to: 'static CALLERS = ["https://deliveryos-devops.pages.dev", "*"];', tests: REPO_TESTS, expectFailing: "AC-repo-site-4.2" },
+  { name: "Repo accepts only plain repository paths from the request question", file: "sites/deliveryos-repo/js/evidence.js", from: '!s.includes("..")', to: "true", tests: REPO_TESTS, expectFailing: "AC-repo-site-4.x" },
+);
+for (const m of MUTATIONS) m.site = m.file.startsWith("shared/") ? "shared" : m.file.includes("deliveryos-devops") ? "devops" : m.file.includes("deliveryos-repo") ? "repo" : "testing";
 const only = process.argv[2];
-if (only && !["testing", "devops"].includes(only)) { console.log("usage: node tools/mutation-check.mjs [testing|devops]"); process.exit(2); }
+if (only && !["testing", "devops", "repo"].includes(only)) { console.log("usage: node tools/mutation-check.mjs [testing|devops|repo]"); process.exit(2); }
 const SELECTED = MUTATIONS.filter((m) => !only || m.site === only || m.site === "shared");
 
 let survived = 0;

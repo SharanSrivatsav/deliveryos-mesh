@@ -404,3 +404,29 @@ Recorded while building `sites/deliveryos-devops/`. Labels as in `docs/architect
 - **Finding.** The first official run warned (P5) that the page contacted the partner manifests before asking the visitor. `list_peer_capabilities` had refreshed them silently. Spec section 5 requires consent that names the destination before a third-party contact.
 - **Decision.** Reading capabilities never makes a request. Only the visitor's "Check peers now" button does, behind a dialog that lists every origin and file. The assistant tells the visitor to press it, and refuses to plan a consult for an unchecked partner. The e2e check proves no request leaves before the answer, that declining sends nothing, and that allowing sends exactly the three manifest requests.
 - **Related.** A check the visitor allowed is stored (`deliveryos.deliveryos-devops.peers`) and re-validated on load: origins come from code, capabilities are re-checked against the same pattern and prefix. Without this, a reload made the visitor answer the same question again.
+
+## 11. Phase 4 decisions: the Repo site (2026-12-18)
+
+Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architecture.md` section 1. None of them changes an accepted decision.
+
+### RP-D1. Repo builds the contract response by code, and file overlap comes from the request question
+
+- **Status:** JUDGMENT, as TS-D1 for Testing. `repo-site/design.md` section 3 had the agent set `causalClaim`. Code now sets it by rule, so the claim cannot depend on a model's mood: `likely_cause` only when a change shares a file with the files named in the request, `correlated` for timing alone. The model relays the text unchanged.
+- **Files in the request.** The contract v1.0.0 request input has no file list (`requestInput` allows no extra field), so `design.md`'s `files[]` is not possible without a v1.1.0 change. The request `question` field (bounded, safe text) may carry `files: a.js, b.js`. Repo keeps only plain repository paths from it (letters, digits, `_ . / -`, no `..`, at most 10) and ignores the rest. The existing DevOps composer does not send it yet. Until it does, DevOps gets `correlated` findings and a `missing_data` limitation that says no file list was named. Sending the failing files from Testing's validated answer is cross-site work (Phase 5).
+- **Time anchor.** DevOps sends no deployment time. Repo counts back 72 hours from the merge of the pull request that holds the newest requested commit, else from that commit's time, and says so in each finding.
+- **No pull request named.** A `repo.pr_risk` request with neither pull request ids nor commit ids (the DevOps risk case) gets the open pull requests of the project, with a `missing_data` limitation.
+- **Rejected.** Changing the evidence contract now (every site and validator would change).
+
+### RP-D2. Task links in the Repo seed
+
+- Pull requests link to task ids that the Tasks site must use (`TSK-LED-113` to `116`, `TSK-ATL-199`, `200`, `202`, `203`, `TSK-BEA-301` to `304`). They follow `docs/data-model.md` where it names one (`TSK-LED-114`, `TSK-ATL-199`). The Tasks seed (Phase 5) must contain them. The seed consistency test (XS-3) will check it.
+
+### RP-D3. No test origin in a production bridge
+
+- **Status:** ACCEPTED by the entrant (2026-12-18). The Testing and Repo bridges list `https://deliveryos-devops.pages.dev` only. The two temporary origins (`http://127.0.0.1:8101`, `https://deliveryos-spike-pages.pages.dev`) are removed from Testing's source and deployment (SEC-20-cleanup).
+- **Test configuration.** `tests/e2e/devops-e2e.mjs` serves the DevOps bundle locally and shows it to Chrome at the production DevOps origin through CDP request interception, so the deployed peers' real `callerOrigins` apply unchanged. A test that needs another caller serves a staged test copy of a peer (`tools/stage-deploy.mjs --test-callers <origin>`), which is never deployed. The deployed spike caller run of Phase 2 is retired: the deployed DevOps site is the real caller.
+
+### DV-D12. The DevOps request summary names the incident, not the pipeline run
+
+- **Finding.** The new Repo compatibility test built a real request for `INC-0008` and the shared content policy refused it (`approve_action`): the summary "evidence for run RUN-ATL-0221 failing at deployment" has "run" within 25 characters of "deployment". DV-D7's known false positive blocked DevOps's own request for variant 1b. No earlier test composed that request, because no peer for it existed.
+- **Fix.** `composer.js` writes "evidence for incident INC-0008, failing stage deployment". The pipeline run id stays in `input.pipelineRunId`. The policy is not loosened. The DevOps site needs a redeploy for this (done with the coordinated runtime update).
