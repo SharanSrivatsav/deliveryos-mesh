@@ -8,7 +8,7 @@ import { Logger } from "./lib/logger.js";
 import { AuditLog } from "./incidents/audit-log.js";
 import { STATUSES } from "./incidents/incident-manager.js";
 import { validApprovals } from "./approvals/approval-gate.js";
-import { emptyRegistry } from "./mesh/peer-registry.js";
+import { emptyRegistry, restoreRegistry } from "./mesh/peer-registry.js";
 
 export const SITE_ID = "deliveryos-devops";
 export const DEFAULT_SETTINGS = Object.freeze({ peerDeadlineSeconds: 20, reducedMotion: false });
@@ -34,6 +34,8 @@ export class State {
 
   load() {
     const s = this.store;
+    // A peer check the visitor already allowed survives a reload, so they are not asked again for the same answer.
+    this.registry = restoreRegistry(s.load("peers", Array.isArray, null)) || emptyRegistry();
     this.incidents = s.load("incidents", validIncidents, structuredClone(SEED.incidents));
     this.investigations = s.load("investigations", isList, /** @type {any[]} */ ([]));
     this.comms = s.load("communications", validComms, /** @type {any[]} */ ([]));
@@ -45,9 +47,9 @@ export class State {
     this.audit = new AuditLog(s);
   }
 
-  /** @param {"incidents" | "investigations" | "comms" | "history" | "approvals" | "rollbacks" | "remarks" | "settings"} name */
+  /** @param {"incidents" | "investigations" | "comms" | "history" | "approvals" | "rollbacks" | "remarks" | "settings" | "registry"} name */
   save(name) {
-    const key = /** @type {Record<string, string>} */ ({ comms: "communications" })[name] || name;
+    const key = /** @type {Record<string, string>} */ ({ comms: "communications", registry: "peers" })[name] || name;
     const result = this.store.save(key, /** @type {any} */ (this)[name]);
     if (!result.ok) this.log.warn("save failed", `${name}: ${result.reason}`);
     return result;

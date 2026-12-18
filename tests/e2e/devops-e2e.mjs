@@ -216,7 +216,6 @@ try {
   await waitFor(PageScripts.ready(), 30000, "the runtime to boot");
   await evalSetup();
   async function evalSetup() { await ev(PageScripts.applySetup(KEY, `http://127.0.0.1:${ROUTER_PORT}/v1`, "gpt-5.2")); await waitFor(PageScripts.keyApplied(KEY), 30000, "the key to apply"); }
-  await ev(`localStorage.clear(); 'cleared'`).catch(() => {});
   await go("#/investigation/INC-0008");
   await ev(PageScripts.send("Investigate incident INC-0008 and tell me which partners to consult."));
   await waitFor(`/CALLER_FINAL/.test(document.querySelector('#ns-msgs')?.textContent || '')`, 60000, "the assistant's answer for INC-0008");
@@ -230,7 +229,9 @@ try {
   await ev(PageScripts.send("Investigate incident INC-0007 and tell me the likely cause."));
   const cardText = await waitFor(`document.querySelector('.ns-consent .ns-consent-title') ? document.querySelector('.ns-consent').textContent : ''`, 60000, "the consent card");
   const quoted = /“([^”]*)”/.exec(cardText);
-  note("the consent card names DeliveryOS Testing and its host, and shows the request summary first (at most 140 characters)", /DeliveryOS Testing/.test(cardText) && cardText.includes("deliveryos-testing.pages.dev") && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith('{"summary":"Testing: evidence for run RUN-LED-0412'), quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160));
+  const okCard = /DeliveryOS Testing/.test(cardText) && cardText.includes("deliveryos-testing.pages.dev") && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith('{"summary":"Testing: evidence for run RUN-LED-0412');
+  const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
+  note("the consent card names DeliveryOS Testing and its host, and shows the request summary first (at most 140 characters)", okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
   note("before the visitor answers, no partner model call has been made", router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length === 0);
   await ev(`document.querySelector('.ns-consent [data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
   await waitFor(`((document.querySelector('#ns-msgs')?.textContent || '').match(/CALLER_FINAL/g) || []).length >= 2`, 90000, "the assistant's second final answer");

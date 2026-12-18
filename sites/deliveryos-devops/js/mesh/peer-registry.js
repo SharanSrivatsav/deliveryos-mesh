@@ -35,6 +35,28 @@ export function peerBySiteId(siteId) { return PEERS.find((p) => p.siteId === sit
  * @property {string} [reason]
  */
 
+/**
+ * Rebuild the registry from stored state. Stored text is untrusted (SEC-05): origins and urls come from
+ * PEERS, never from storage, and every capability is re-checked against the same pattern and prefix.
+ * @param {unknown} stored
+ * @returns {RegistryEntry[] | null} null when nothing usable was stored
+ */
+export function restoreRegistry(stored) {
+  if (!Array.isArray(stored) || stored.length > 6) return null;
+  let any = false;
+  const out = PEERS.map((p) => {
+    const s = stored.find((e) => e && typeof e === "object" && e.siteId === p.siteId);
+    const blank = { siteId: p.siteId, origin: p.origin, networkUrl: p.networkUrl, brand: "", capabilities: /** @type {string[]} */ ([]), lastCheckedAt: null, status: /** @type {RegistryEntry["status"]} */ ("not_checked") };
+    if (!s || !["reachable", "unreachable", "slow"].includes(s.status) || typeof s.lastCheckedAt !== "string" || !/^[0-9T:.\-]+Z$/.test(s.lastCheckedAt)) return blank;
+    any = true;
+    const caps = Array.isArray(s.capabilities) ? s.capabilities.filter((/** @type {unknown} */ c) => typeof c === "string" && CAPABILITY.test(c) && c.startsWith(p.short + ".")).slice(0, 12) : [];
+    const brand = typeof s.brand === "string" && /^[\w .,'()-]{1,80}$/.test(s.brand) ? s.brand : "";
+    const reason = typeof s.reason === "string" ? s.reason.replace(/[\u0000-\u001f\u007f<>`]/g, " ").slice(0, 160) : undefined;
+    return { ...blank, brand, capabilities: caps, lastCheckedAt: s.lastCheckedAt, status: s.status, ...(reason ? { reason } : {}) };
+  });
+  return any ? out : null;
+}
+
 /** @returns {RegistryEntry[]} Entries before any check: nothing is claimed about a peer. */
 export function emptyRegistry() {
   return PEERS.map((p) => ({ siteId: p.siteId, origin: p.origin, networkUrl: p.networkUrl, brand: "", capabilities: [], lastCheckedAt: null, status: /** @type {const} */ ("not_checked") }));

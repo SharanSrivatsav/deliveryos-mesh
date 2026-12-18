@@ -157,6 +157,7 @@ export function createPage(opts = {}) {
 
     async refreshPeers() {
       state.registry = await Promise.all(PEERS.map((p) => checkPeer(p, fetchFn)));
+      state.save("registry");
       changed();
       return state.registry;
     },

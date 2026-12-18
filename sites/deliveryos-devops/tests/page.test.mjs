@@ -302,6 +302,33 @@ test("spec section 5 SECURITY reading the capabilities never contacts a partner;
   assert.equal(calls.length, 3, "the visitor's check reads exactly the three manifests");
 });
 
+test("AC-devops-site-13.3 SECURITY a peer check the visitor allowed survives a reload, and stored peer data is re-validated", async () => {
+  const { createPage } = await import("../js/page.js");
+  const { MemoryStorage } = await import("../js/lib/store.js");
+  const { restoreRegistry } = await import("../js/mesh/peer-registry.js");
+  const { fakeFetch, fakeTimers } = await import("./helpers.mjs");
+  const storage = new MemoryStorage();
+  const first = createPage({ storage, fetchFn: fakeFetch(), timers: fakeTimers() });
+  await first.refreshPeers();
+  let calls = 0;
+  const again = createPage({ storage, fetchFn: async () => { calls += 1; throw new Error("must not be called"); }, timers: fakeTimers() });
+  assert.deepEqual(again.state.registry.map((e) => e.status), ["reachable", "unreachable", "unreachable"]);
+  assert.equal(again.state.registry[0].capabilities.length, 3);
+  assert.equal(again.listPeerCapabilities().ok, true);
+  assert.equal(calls, 0, "a reload makes no partner request");
+  // Hostile stored content: a fake origin, a capability of another site, markup in the brand, a bad status.
+  const hostile = restoreRegistry([
+    { siteId: "deliveryos-testing", origin: "https://evil.example", networkUrl: "https://evil.example/x", status: "reachable", lastCheckedAt: "2026-12-09T10:00:00.000Z", brand: "<b>x</b>", capabilities: ["testing.analyze_failures", "repo.steal_keys", "testing.BAD", 7] },
+    { siteId: "deliveryos-repo", status: "totally_fine", lastCheckedAt: "2026-12-09T10:00:00.000Z", capabilities: ["repo.read_commits"] },
+  ]);
+  assert.equal(hostile[0].origin, "https://deliveryos-testing.pages.dev", "the origin comes from code, never from storage");
+  assert.deepEqual(hostile[0].capabilities, ["testing.analyze_failures"]);
+  assert.equal(hostile[0].brand, "");
+  assert.equal(hostile[1].status, "not_checked", "an unknown status is dropped");
+  assert.equal(restoreRegistry("nope"), null);
+  assert.equal(restoreRegistry([{ siteId: "deliveryos-testing", status: "reachable" }]), null, "an entry without a check time is not trusted");
+});
+
 test("AC-devops-site-7.3 model prose is stored apart from the evidence and never counted as evidence", async () => {
   const { page } = makePage();
   await investigateWithTesting(page);
