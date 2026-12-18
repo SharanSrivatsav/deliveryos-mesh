@@ -1,0 +1,32 @@
+Reservation of the DevOps Pages project (closes the unregistered-origin risk in callerOrigins)
+time (UTC): 2026-12-18T12:21:50.512Z ; node v24.18.0 ; repository HEAD: 2dd9080
+tool: wrangler 4.173.1 via npx (TOOL-2), logged in as the entrant. No account id or token is printed by these commands.
+
+##### command: npx --yes wrangler@4.173.1 pages project create deliveryos-devops --production-branch release
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+✨ Successfully created the 'deliveryos-devops' project. It will be available at https://deliveryos-devops.pages.dev/ once you create your first deployment.
+To deploy a folder of assets, run 'wrangler pages deploy [directory]'.
+exit 0
+
+
+##### command: npx --yes wrangler@4.173.1 pages project list
+
+ ⛅️ wrangler 4.173.1 (update available 4.176.0)
+───────────────────────────────────────────────
+┌────────────────────────────────┬──────────────────────────────────────────┬──────────────┬────────────────┐
+│ Project Name                   │ Project Domains                          │ Git Provider │ Last Modified  │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-devops              │ deliveryos-devops.pages.dev              │ No           │ 33 seconds ago │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-spike-pages         │ deliveryos-spike-pages.pages.dev         │ No           │ 2 days ago     │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-testing             │ deliveryos-testing.pages.dev             │ No           │ 2 days ago     │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-spike-pages-control │ deliveryos-spike-pages-control.pages.dev │ No           │ 2 days ago     │
+└────────────────────────────────┴──────────────────────────────────────────┴──────────────┴────────────────┘
+
+
+reading: the project deliveryos-devops now exists in the entrant's account with the domain deliveryos-devops.pages.dev (no suffix added). The origin https://deliveryos-devops.pages.dev in the Testing bridge callerOrigins is therefore owned by the entrant. Nothing is deployed to it yet (Phase 3).
+note: the project was created for Direct Upload (Git Provider: No), the same as the other projects (H-2a).

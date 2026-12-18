@@ -31,7 +31,8 @@ Entry format: ID, status, decision, alternatives rejected, reason, evidence or s
 | IP-D0, IP-D3 | D-5 revised; no funded proxy | ACCEPTED |
 | IP-D1, IP-D2, IP-D4 | Scripted router details; BYOK default | Conditional or JUDGMENT |
 | DH-1 | Contract v1.1.0 `metrics[]` | ACCEPTED |
-| Section 8 | Phase 2 decisions: TS-D1, TS-D2, D-11a, H-2a, TOOL-3 | ACCEPTED or needs the entrant (H-2a) |
+| Section 8 | Phase 2 decisions: TS-D1, TS-D2, D-11a, H-2a, TOOL-3 | ACCEPTED (H-2a confirmed by the entrant 2026-12-18) |
+| Section 9 | Phase 2 review decisions (2026-12-18) | ACCEPTED |
 | Section 7 | Open decisions raised by the Pass 3 specs | DEFERRED to the start of their specs; none blocks Dec 18 |
 
 D-1 to D-7 were set by the entrant in the master prompt and Phase 0. D-8 to D-13 were recorded in Phase 1 Pass 1 (commit `b4ac45a`) and committed on the entrant's instruction. The exact acceptance date of each is not recorded.
@@ -299,7 +300,7 @@ Recorded while building the Testing site. Labels as in `docs/architecture.md` se
 
 ### H-2a. Phase 2 deploys use Direct Upload
 
-- **Status:** a deviation from H-2, forced by "push nothing until STOP POINT 3". It needs the entrant's confirmation.
+- **Status:** ACCEPTED by the entrant at the Phase 2 review (2026-12-18): "Retain the existing Cloudflare Direct Upload deployment for now." It deviates from H-2 (Git integration), because nothing could be pushed during Phase 2. No Cloudflare project is to be deleted or recreated. Every deploy must name the exact Git commit: use `--commit-hash <HEAD>` and save the deploy log under `docs/validation/`. A deploy from a dirty tree is recorded as dirty.
 - **Decision.** `deliveryos-testing` was created with `wrangler pages project create` (production branch `release`) and deployed with `wrangler pages deploy --commit-hash <HEAD>`. Git integration needs a push to `release` and Cloudflare access to the GitHub repository.
 - **Consequence.** A Direct Upload project cannot be switched to Git integration later (hosting-plan S-7, SOURCED). To switch, delete the project and recreate it under the same name, then the origin is reclaimed only if the name is still free. Each deploy records the repository commit it came from. Staying on Direct Upload through the submission is acceptable (H-2 is a recommendation, not a rule).
 
@@ -314,4 +315,18 @@ Recorded while building the Testing site. Labels as in `docs/architecture.md` se
 
 ### Origins in `bridge/bridge-actions.js`
 
-- `callerOrigins` for the Testing site lists exact origins only: `https://deliveryos-devops.pages.dev` (the planned DevOps origin, H-3, project not yet created), `http://127.0.0.1:8101` (the local test caller) and `https://deliveryos-spike-pages.pages.dev` (the BYOK-1 caller). The local and spike entries must be removed before the submission is final. Tracked as open item `SEC-20-cleanup`.
+- `callerOrigins` for the Testing site lists exact origins only: `https://deliveryos-devops.pages.dev` (the DevOps origin, H-3), `http://127.0.0.1:8101` (the local test caller) and `https://deliveryos-spike-pages.pages.dev` (the BYOK-1 test caller).
+- **2026-12-18, entrant's instruction: do not trust an unregistered origin.** The project `deliveryos-devops` was created in the entrant's Cloudflare account and `wrangler pages project list` shows the domain `deliveryos-devops.pages.dev` with no suffix (`docs/validation/2026-12-18-devops-project-reserved.txt`). The origin is now owned by the entrant, so the entry stays and no redeploy was needed.
+- **Temporary test origins, to REMOVE before final submission (`SEC-20-cleanup`):** `http://127.0.0.1:8101` (used by `tests/e2e/linking.mjs` as the caller origin) and `https://deliveryos-spike-pages.pages.dev` (the BYOK-1 test caller). When either is removed, update `tests/e2e/` expectations, rebuild, rerun the checks and redeploy.
+
+## 9. Phase 2 review decisions (entrant, 2026-12-18)
+
+Source: the entrant's review message at STOP POINT 3. All are ACCEPTED instructions.
+
+- **Phase 2 accepted as substantially complete, BYOK-1 OPEN.** BYOK-1 must pass before the final submission. It does not block Phase 3.
+- **No purchases.** Do not buy API credits or paid services. Free alternatives are investigated later.
+- **No CSP widening and no weaker security control** without the entrant's explicit approval. The Testing page CSP stays as deployed. Consequence: a key for a provider outside api.otari.ai, otari.ai, openrouter.ai, api.anthropic.com and api.openai.com is blocked on our pages, so the free-tier Google AI Studio and Groq paths stay closed until the entrant approves a change.
+- **Licence for our own code stays deferred.** All upstream licences and attributions are preserved (`runtime/LICENSE.txt`, `NOTICE.txt`).
+- **All earlier architectural decisions are unchanged.**
+- **Phase 3 may start at once, and Phase 2 may be pushed after the final checks.** Phase 3 is not pushed without the entrant's approval.
+- **Optional, built last:** the delivery health engine and the scripted inference mode.

@@ -1,7 +1,7 @@
 PHASE 2 SUMMARY: gates and the Testing site
 written (UTC): 2026-12-18 ; repository HEAD when the checks ran: accdf19 ; node v24.18.0 ; Windows
 deployed URL: https://deliveryos-testing.pages.dev (Cloudflare Pages project deliveryos-testing, production branch release, deployed from commit 8006e5d; nothing under sites/ changed after that commit)
-nothing is pushed. Local commits ahead of origin/main (cf1af30): 7.
+Commit count: 8 local commits were ahead of origin/main (cf1af30) at STOP POINT 3, the eighth being the close commit 2dd9080. The first version of this file said 7 and was wrong. The entrant approved the push after review; the push result is in the STATUS note and in 2026-12-18-phase2-push.txt.
 
 Labels: VERIFIED = a command was run and its output is saved in the named file. OBSERVED = seen by a person, reported, not a saved command output. NOT TESTED, UNKNOWN, UNVERIFIED as defined in docs/architecture.md section 1.
 

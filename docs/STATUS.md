@@ -5,9 +5,11 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 ## Phase and pass
 
 - **Phase 1 (Foundation) is COMPLETE.** Gate report: `docs/phase1-gate-report.md`.
-- **Phase 2 is COMPLETE EXCEPT BYOK-1 (updated 2026-12-18). STOP POINT 3: waiting for the entrant's review.** Done: SPIKE-1, H-7 (Pages), the Testing site built and deployed at https://deliveryos-testing.pages.dev, official-flow checks, compliance matrix section L. Full table: `docs/validation/phase2-summary.txt`. **Open: BYOK-1 (task 0b).** Phase 3 (DevOps) does not start until the entrant approves it.
-- Only `sites/deliveryos-testing/` has code. The devops, repo and tasks sites are `.gitkeep` only.
-- Local commits are ahead of `origin/main` (`cf1af30`). **Nothing is pushed.** Push only after the entrant's OK at STOP POINT 3, then print `git ls-remote origin refs/heads/main` and `git log -1 --oneline`.
+- **Phase 2 is ACCEPTED by the entrant (2026-12-18) as substantially complete, with BYOK-1 OPEN.** BYOK-1 must pass before final submission and does not block Phase 3. No money is to be spent. Full table: `docs/validation/phase2-summary.txt`. Decisions: `docs/decisions.md` section 9.
+- **Phase 2 push approved by the entrant** once the final checks pass. The push result is saved in `docs/validation/2026-12-18-phase2-push.txt`. **Phase 3 is NOT pushed without the entrant's approval.**
+- **Phase 3 (DevOps site) is IN PROGRESS** from 2026-12-18, by the entrant's instruction to continue straight on. Work follows `.kiro/specs/` for the DevOps site. Stop at the end of Phase 3 with a report.
+- Code exists in `sites/deliveryos-testing/` (deployed) and, from Phase 3, `sites/deliveryos-devops/`. The repo and tasks sites are `.gitkeep` only.
+- The Pages project `deliveryos-devops` is reserved in the entrant's account (`docs/validation/2026-12-18-devops-project-reserved.txt`). Nothing is deployed to it yet.
 
 ## Done, with commits
 
@@ -20,7 +22,7 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 | `1ab5072` | Organizer replies logged; D-5 revised; BYOK-1 gate; runtime-head evidence |
 | Pass 3 commit | Step 0 alignment, 7 Kiro specs (21 files), hooks proposal, full decision log, gate report, five stale texts aligned with D-5 |
 
-## Next step: finish BYOK-1 (task 0b), then close Phase 2
+## Next step: Phase 3, the DevOps site. BYOK-1 stays OPEN in the background.
 
 BYOK-1 results so far (OBSERVED, entrant's browser, keys never in files or chat):
 
@@ -28,8 +30,7 @@ BYOK-1 results so far (OBSERVED, entrant's browser, keys never in files or chat)
 - **Constraint (2026-12-18):** the entrant has no API key and cannot spend money. Free routes are listed in `docs/validation/2026-12-18-byok-1.txt`; widening the Testing CSP for a free-tier provider needs the entrant's approval.
 - **Anthropic direct:** NOT TESTED. Whether the entrant's Anthropic organization allows browser calls is UNKNOWN. Steps: Testing page, ⚙ AI model settings, click Anthropic, paste the key into the page field only, Save and start, send "Which tests failed in run TR-LED-0412?". Record PASS or FAIL with the exact error and any Console lines.
 - **Partner call with a live model:** NOT TESTED. A caller page is deployed at https://deliveryos-spike-pages.pages.dev (it calls the Testing network; ask "Ask Testing which tests failed in run TR-LED-0412."). Accept the consent card.
-- After the tests: write `docs/validation/<date>-byok-1.txt` (no key material, PASS or FAIL per provider), update `docs/inference-plan.md` section 4.1, commit locally. If Anthropic fails, fall back to OpenRouter plus one other OpenAI-compatible provider. Then delete the saved setups in the browser and revoke or cap the keys.
-- Then close Phase 2: STATUS under 120 lines, `docs/validation/phase2-summary.txt`, final secret scan, STOP POINT 3.
+- When a key is available (free routes only; no CSP change without the entrant's approval): rerun the tests, extend `docs/validation/2026-12-18-byok-1.txt`, update `docs/inference-plan.md` section 4.1. Delete the saved setups in the browser and revoke or cap the keys afterwards.
 
 ## Open items
 
@@ -96,4 +97,4 @@ BYOK-1 results so far (OBSERVED, entrant's browser, keys never in files or chat)
 
 ## Resume note
 
-A fresh session re-reads this file and `docs/master-prompt.md`, then resumes BYOK-1 (see "Next step"). Items to flag at STOP POINT 3: H-2a (Direct Upload instead of Git integration, needs the entrant's confirmation); no LICENSE file for our own code; the "No cruse block" build warning is expected; the Workers half of SPIKE-1 was not measured; `callerOrigins` holds the unreserved `https://deliveryos-devops.pages.dev` plus two test origins to remove before submission (SEC-20-cleanup); peer links on the page are deferred; the Testing analysis is rule-based, never call it "AI analysis"; Python's default User-Agent is blocked by Cloudflare (error 1010). The wrangler login is still active; `npx wrangler logout` is optional later.
+A fresh session re-reads this file and `docs/master-prompt.md`, then continues Phase 3 (see the Phase 3 progress section). Standing items: H-2a is ACCEPTED (Direct Upload, name the commit on every deploy, never delete or recreate a project); the licence for our own code is DEFERRED (keep upstream licences); the "No cruse block" build warning is expected; the Workers half of SPIKE-1 was not measured; `callerOrigins` holds the now-owned `https://deliveryos-devops.pages.dev` plus two test origins to remove before submission (SEC-20-cleanup, `docs/decisions.md` section 8); peer links on the Testing page are deferred; the Testing analysis is rule-based, never call it "AI analysis"; Python's default User-Agent is blocked by Cloudflare (error 1010). The wrangler login is still active; `npx wrangler logout` is optional later.
