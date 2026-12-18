@@ -78,7 +78,7 @@ class ScriptedRouter extends MockRouter {
       const entries = [
         cap && !skipAll ? { peerSiteId: "deliveryos-testing", decision: "consult", capability: cap, reason: "post-deploy tests may explain the failure" }
           : { peerSiteId: "deliveryos-testing", decision: "skip", reason: "tests passed and the failure is at deployment, so test evidence adds little" },
-        { peerSiteId: "deliveryos-repo", decision: "skip", reason: "this site did not answer" },
+        { peerSiteId: "deliveryos-repo", decision: "skip", reason: "no tool to call this site is wired into this assistant yet" },
         { peerSiteId: "deliveryos-tasks", decision: "skip", reason: "this site did not answer" },
       ];
       return { tool: "website_record_investigation_plan", args: { incidentId, entries } };
@@ -93,7 +93,12 @@ class ScriptedRouter extends MockRouter {
 }
 
 class Launcher extends ChromeLauncher {
-  flags() { return super.flags().filter((f) => !f.startsWith("--proxy-server") && !f.startsWith("--host-resolver-rules")); }
+  // The page is shown at the production origin, which Chrome treats as public. The scripted router is on loopback, so a
+  // test-only browser flag allows that call (Chrome's local network access check). It changes nothing in the site.
+  flags() {
+    return super.flags().filter((f) => !f.startsWith("--proxy-server") && !f.startsWith("--host-resolver-rules"))
+      .map((f) => (f.startsWith("--disable-features=") ? `${f},LocalNetworkAccessChecks,PrivateNetworkAccessSendPreflights,BlockInsecurePrivateNetworkRequests` : f));
+  }
 }
 
 const serve = URL_ARG ? { kill() {} } : spawn(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "serve_site.mjs"), join(ROOT, "sites", "deliveryos-devops"), "--port", String(SITE_PORT)], { stdio: "ignore" });
@@ -182,7 +187,7 @@ try {
   await waitFor(`/Checked\\./.test(document.querySelector('#view')?.innerText || '')`, 30000, "the peer check");
   note("after the visitor allows it, exactly the three manifests are requested", peerReqs() === 3 && sent.filter((u) => /agent-manifest\.json$/.test(u) && /deliveryos-(testing|repo|tasks)/.test(u)).length === 3, `${peerReqs()} requests`);
   const mesh = await text("#view");
-  note("the peer check reads Testing's real manifest and finds its 3 capabilities; repo and tasks are unreachable", /testing\.analyze_failures/.test(mesh) && /deliveryos-repo[\s\S]{0,40}unreachable/i.test(mesh) && /deliveryos-tasks[\s\S]{0,40}unreachable/i.test(mesh));
+  note("the peer check reads the real manifests: Testing and Repo publish 3 capabilities each, and tasks (not built yet) is unreachable", /testing\.analyze_failures/.test(mesh) && /repo\.candidate_changes/.test(mesh) && /repo\.pr_risk/.test(mesh) && /repo\.changes_for_commits/.test(mesh) && /deliveryos-tasks[\s\S]{0,40}unreachable/i.test(mesh));
   await shot("mesh");
 
   // ----- local, rule-based investigation of INC-0008 (variant 1b), no AI, no partner -----
@@ -265,7 +270,7 @@ try {
     note("the Testing assistant ran in this browser on this router, with the bridge's six read tools", partnerRuns.length >= 1 && partnerRuns[0].websiteTools.length === 6, partnerRuns[0] ? partnerRuns[0].websiteTools.join(", ") : `no partner run. model requests: ${trace}. chat: ${chatTail}`);
     note("Testing's answer reached the page and passed validation: its findings show as evidence cards with a source chip", /deliveryos-testing, validated answer/.test(inv7) && (await count(".dm-evidence")) >= 4);
     note("the timeline lists the real events: plan, compose, response", /plan/.test(await text(".dm-timeline")) && /compose/.test(await text(".dm-timeline")) && /response/.test(await text(".dm-timeline")) && /accepted/.test(await text(".dm-timeline")));
-    note("the RCA names Repo and Tasks as missing inputs and has medium confidence", /deliveryos-repo \(not_consulted\)/.test(inv7) && /deliveryos-tasks \(not_consulted\)/.test(inv7) && /Confidence:\s*medium/.test(inv7));
+    note("the RCA lists Repo as skipped on purpose (no tool wired yet), names Tasks as a missing input, and has medium confidence", /deliveryos-repo: no tool to call this site/.test(inv7) && /deliveryos-tasks \(not_consulted\)/.test(inv7) && /Confidence:\s*medium/.test(inv7));
     note("the evidence response in the page equals what Testing's code built (3 of the failing-test findings are shown)", /invoice_totals_rounding|2 of 8 test cases failed/.test(inv7));
   }
   const all = router.records.filter((r) => r.kind === "chat");
