@@ -30,6 +30,11 @@ const DECLINE = args.includes("--decline");
 const SHOTS = opt("--shots", "");
 const CHROME = opt("--chrome", "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe");
 const SITE_PORT = 8101, ROUTER_PORT = 8791, DEVTOOLS_PORT = 9783;
+// --url <https page>: check a DEPLOYED page instead of serving the bundle. The scripted router lives on 127.0.0.1,
+// which the deployed page's CSP rightly blocks, so this mode runs the screens, the approval gate and the CSP and
+// console checks only. The assistant part needs the local bundle.
+const URL_ARG = opt("--url", "");
+const BASE = URL_ARG || `http://127.0.0.1:${SITE_PORT}/`;
 const KEY = "sk-test-not-a-real-key";
 if (!existsSync(CHROME)) { console.log(`Chrome not found at ${CHROME}`); process.exit(2); }
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -87,7 +92,7 @@ class Launcher extends ChromeLauncher {
   flags() { return super.flags().filter((f) => !f.startsWith("--proxy-server") && !f.startsWith("--host-resolver-rules")); }
 }
 
-const serve = spawn(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "serve_site.mjs"), join(ROOT, "sites", "deliveryos-devops"), "--port", String(SITE_PORT)], { stdio: "ignore" });
+const serve = URL_ARG ? { kill() {} } : spawn(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "serve_site.mjs"), join(ROOT, "sites", "deliveryos-devops"), "--port", String(SITE_PORT)], { stdio: "ignore" });
 const router = new ScriptedRouter(KEY, "__no_fixed_request__", 0, 0);
 const profile = mkdtempSync(join(tmpdir(), "dm-devops-e2e-"));
 const chrome = new Launcher(CHROME, DEVTOOLS_PORT, profile, join(profile, "chrome.log"));
@@ -115,7 +120,7 @@ const count = (sel) => ev(`document.querySelectorAll(${JSON.stringify(sel)}).len
 const shot = async (name) => { if (!SHOTS) return; const { data } = await cdp.send("Page.captureScreenshot", { format: "png" }, sid); writeFileSync(join(SHOTS, `${LABEL}-${name}.png`), Buffer.from(data, "base64")); };
 
 try {
-  for (let i = 0; i < 40; i++) { try { if ((await fetch(`http://127.0.0.1:${SITE_PORT}/agent-manifest.json`)).ok) break; } catch {} await sleep(250); }
+  for (let i = 0; i < 40; i++) { try { if ((await fetch(new URL("agent-manifest.json", BASE))).ok) break; } catch {} await sleep(250); }
   await router.listen(ROUTER_PORT);
   await chrome.start();
   cdp = await CdpClient.connect(DEVTOOLS_PORT);
@@ -132,7 +137,7 @@ try {
   for (const d of ["Page", "Network", "Runtime", "Log"]) await cdp.send(`${d}.enable`, {}, sid);
   await cdp.send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }, sid);
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sid);
-  await cdp.send("Page.navigate", { url: `http://127.0.0.1:${SITE_PORT}/` }, sid);
+  await cdp.send("Page.navigate", { url: BASE }, sid);
   await waitFor(`document.querySelector('#view h1')?.textContent === 'Command Center'`, 30000, "the Command Center");
 
   // ----- the screens, with no key and no partner -----
@@ -191,6 +196,11 @@ try {
   await shot("audit");
 
   // ----- the assistant, on a scripted router, through the real runtime and the deployed Testing peer -----
+  if (URL_ARG) {
+    await waitFor(`/needs your AI provider key/.test(document.querySelector('#assistant-status')?.textContent || '')`, 30000, "the assistant status");
+    note("DEPLOYED: the assistant boots with no key and asks for one, and says it cannot decide anything", /needs your AI provider key/.test(await text("#assistant-status")) && /cannot approve, reject, assign, escalate, resolve or roll back/.test(await text("#assistant")));
+    note("DEPLOYED: the assistant part (scripted router, consent card, partner run) was NOT run here: the page CSP blocks 127.0.0.1 on purpose", true);
+  } else {
   await ev(`document.querySelector('#ns-apply') ? 'ok' : ''`);
   await waitFor(PageScripts.ready(), 30000, "the runtime to boot");
   await evalSetup();
@@ -233,6 +243,7 @@ try {
   note("SEC-13: across every model request, no tool named for a rollback or an approval was ever offered", all.every((r) => !r.tools.some((n) => /rollback|approve|resolve|escalate|assign|acknowledge/i.test(n))), `${all.length} model requests checked`);
   note("the assistant offered exactly the 8 website tools plus the one partner tool", (() => { const dev = all.find((r) => r.websiteTools.includes("website_record_peer_response")); return !!dev && dev.websiteTools.length === 8 && dev.tools.length === 9; })());
   note("the key reached only the scripted router", all.every((r) => r.keyOk));
+  }
   note("no Content Security Policy violations", csp.length === 0, csp.slice(0, 3).join(" | "));
   note("no console errors or exceptions (peer fetch failures for the undeployed repo and tasks sites are expected and ignored)", problems.length === 0, problems.slice(0, 3).join(" | "));
   await shot("investigation");
@@ -245,8 +256,8 @@ try {
   const lines = [
     `DeliveryOS DevOps real-browser check: ${LABEL}${DECLINE ? " (decline path)" : ""}`,
     `time (UTC): ${new Date().toISOString()}`,
-    `site: sites/deliveryos-devops served at http://127.0.0.1:${SITE_PORT} ; peer: the DEPLOYED Testing site https://deliveryos-testing.pages.dev (internet allowed)`,
-    `model: a SCRIPTED router at http://127.0.0.1:${ROUTER_PORT} with a fake key. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.`,
+    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served at http://127.0.0.1:${SITE_PORT} ; peer: the DEPLOYED Testing site https://deliveryos-testing.pages.dev (internet allowed)`,
+    `model: ${URL_ARG ? "none" : `a SCRIPTED router at http://127.0.0.1:${ROUTER_PORT} with a fake key`}. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.`,
     `chrome: ${CHROME} ; node: ${process.version} ; tested commit: ${head} ; working tree dirty: ${dirty}`,
     "",
     ...results.map((r) => `${r.pass ? "PASS" : "FAIL"}  ${r.name}${r.detail ? "\n      " + r.detail : ""}`),
