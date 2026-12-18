@@ -105,7 +105,9 @@ Judges bring their own keys: "Judges will have their own LLM keys. Fallback is o
 
 ### 4.1 Gate BYOK-1: BYOK works from a static site with at least two providers
 
-It runs on **Friday 2026-12-18**, together with SPIKE-1 (`docs/hosting-plan.md` section 8.1) and on the same test deployment. Output goes to `docs/validation/2026-12-18-byok-1.txt`. The output must contain no key, no key prefix and no image of a key field. All steps are NOT TESTED.
+**State on 2026-12-18: OPEN, not passed.** Output is in `docs/validation/2026-12-18-byok-1.txt` (no key material). OpenRouter: the connect flow worked, then the free models returned HTTP 429 (INCONCLUSIVE). Anthropic direct: NOT TESTED, no key and no budget. The partner step with a live model: NOT TESTED. The steps below stay as the test plan.
+
+The gate was planned for **Friday 2026-12-18**, with SPIKE-1 (`docs/hosting-plan.md` section 8.1) and on the same test deployment. The output must contain no key, no key prefix and no image of a key field.
 
 1. A test page boots the unmodified runtime from the current checkout (`docs/validation/2026-12-15-runtime-head.txt`) with a one-agent network and one `website_` read action. It is a test page, not site code.
 2. The entrant picks two providers for which they hold personal keys, for example hosted Otari, OpenRouter, OpenAI or Anthropic. The runtime documents these (SOURCED: skill `bundle_and_hosting.md`, "Providers and other things to warn about"). Which two is for the entrant to decide. Use keys with a low spending limit.
@@ -157,7 +159,7 @@ ASSUMPTION: one full investigation costs at most one visitor message's budget, b
 
 | ID | Item | Label |
 | --- | --- | --- |
-| BYOK-1 | BYOK works from a static site with at least two providers (section 4.1). Gate on Friday 2026-12-18 with SPIKE-1. | NOT TESTED |
+| BYOK-1 | BYOK works from a static site with at least two providers (section 4.1). Gate on Friday 2026-12-18 with SPIKE-1. Result so far: OpenRouter INCONCLUSIVE (HTTP 429 on free models), Anthropic NOT TESTED, no passing provider (`docs/validation/2026-12-18-byok-1.txt`). | OPEN |
 | IP-S1 | Whether a service-worker scripted router works with the unmodified runtime (section 3.3). Optional, and no longer a gate. | UNVERIFIED |
 | IP-O1 | The exact request and response format the runtime uses with a router (streaming, tool calls) | UNVERIFIED |
 | IP-O2 | Whether automated judging treats `mock: true` as a problem. Drafted as Q5a, not posted. | UNKNOWN |

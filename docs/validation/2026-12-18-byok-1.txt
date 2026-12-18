@@ -1,0 +1,39 @@
+BYOK-1 (task 0b): result so far. STATUS OF THE GATE: OPEN, NOT PASSED.
+written (UTC): 2026-12-18T12:10Z ; repository HEAD when written: fc22198 ; working tree clean
+gate definition: docs/inference-plan.md section 4.1 (two providers, reply plus a successful tool call, partner call on the visitor's key)
+no key, no key prefix and no screenshot of a key field appears in this file.
+
+How this evidence was made
+- The tests were run by the entrant in their own browser, on the deployed HTTPS origin https://deliveryos-testing.pages.dev. Keys were entered only in the browser page, never in a file or in chat.
+- The browser output below is the entrant's copy of what the page showed, pasted into chat. It is not command output, so it carries no exit code. Times were not recorded. Label: OBSERVED by the entrant, REPORTED to the agent.
+- Test caller for the partner step (built with the official build_network.mjs, exit 0, unmodified runtime copy, deployed with wrangler 4.173.1 exit 0):
+  https://deliveryos-spike-pages.pages.dev  (HTTP 200; /runtime/byok.js HTTP 200, checked with curl).
+  This partner step was NOT run with a live model.
+
+Provider 1: OpenRouter, "Connect with OpenRouter" flow, Testing page, standalone
+  result: INCONCLUSIVE (not a pass, not a fail of the browser path)
+  - The connect flow completed. The page showed: "Connected to OpenRouter. Your new key is saved in this browser for this site. It uses the free model google/gemma-4-31b-it:free, which allows a limited number of requests a day."
+  - Question sent: "Which tests failed in run TR-LED-0412?"
+  - Every attempt ended with this page message (4 attempts reported, all with the same text):
+    "The AI provider at openrouter.ai has reached its limit (HTTP 429). Wait a minute and try again, or choose another provider in AI model settings. It said: "Provider returned error""
+  - The entrant was asked to switch the model to z-ai/glm-5.3:free in Advanced settings. Whether the change was made before the later attempts is UNKNOWN. The error text did not change.
+  - What this shows: the browser reached openrouter.ai with the saved key and openrouter.ai answered. What it does not show: that a complete streamed answer with a tool call works.
+  - Likely cause (JUDGMENT, not tested): the shared rate limit of OpenRouter free models. A paid model was not tried because the entrant cannot spend money.
+  - Free models that support tool calls on 2026-12-18, from OpenRouter's public model list (OBSERVED, public API, no key): nvidia/nemotron-3.5-super-vl:free, z-ai/glm-5.3:free, google/gemma-4-26b-a4b-it:free, nvidia/nemotron-3-ultra-550b-a55b:free and others.
+
+Provider 2: Anthropic direct, Testing page, standalone
+  result: NOT TESTED
+  - Reason: the entrant has no Anthropic key and cannot spend money.
+  - Whether the entrant's Anthropic organization allows browser calls stays UNKNOWN. The runtime adds the browser-access header for api.anthropic.com (runtime/llm.js lines 124-125, SOURCED), and the skill says it works unless the organization refuses browser calls (bundle_and_hosting.md lines 250-253, SOURCED).
+
+Step 4: partner call on the visitor's key (caller page -> Testing network)
+  result: NOT TESTED with a live model
+  - With a scripted router and a fake key, the same pair passes in a real Chrome: docs/validation/2026-12-15-e2e-linking-deployed.txt (16 of 16). That does not test any provider.
+
+Step 5: cleanup
+  - The OpenRouter key from the Connect flow is saved in the entrant's browser for the Testing site. TO DO by the entrant: Advanced settings, Delete setup, then revoke the key at openrouter.ai.
+
+Conclusion
+- BYOK-1 has NOT passed. Pass needs two providers with a reply and a successful tool call. Zero providers have shown that.
+- Project rule: no BYOK path ships until BYOK-1 passes with at least two providers. The gate stays open and blocks submission, not the Phase 2 close.
+- Options that cost no money (for the entrant to choose, not decided): (a) retry OpenRouter free models later in the day; (b) a free-tier key from Google AI Studio or Groq, which the settings panel lists, but the Testing page CSP (sites/deliveryos-testing/_headers) allows only api.otari.ai, otari.ai, openrouter.ai, api.anthropic.com and api.openai.com, so the CSP would have to be widened and the site redeployed; (c) hosted Otari through its Connect flow, which depends on credits the organizers said were claimed.
