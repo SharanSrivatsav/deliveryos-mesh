@@ -8,7 +8,7 @@ Accurate as of the end of Phase 3 (2026-12-18 UTC, deployed commit `bba4d2b`, fi
 - **Phase 2 is ACCEPTED by the entrant (2026-12-18) as substantially complete, with BYOK-1 OPEN.** BYOK-1 must pass before final submission and does not block Phase 3. No money is to be spent. Full table: `docs/validation/phase2-summary.txt`. Decisions: `docs/decisions.md` section 9.
 - **Phase 2 push approved by the entrant** once the final checks pass. The push result is saved in `docs/validation/2026-12-18-phase2-push.txt`. **Phase 3 is NOT pushed without the entrant's approval.**
 - **Phase 3 (DevOps site) is COMPLETE and PUSHED** (origin/main `ba83d8b`, 2026-12-18, `docs/validation/2026-12-18-phase3-push.txt`). Outstanding: live inference never run (BYOK-1 OPEN) and Stage One P2 skipped. Summary: `docs/validation/phase3-summary.txt`.
-- **Phase 4 (Repo site) is BUILT and being verified** (see Phase 4 progress). Do NOT push Phase 4 without the entrant. Do NOT start Phase 5.
+- **Phase 4 (Repo site) is BUILT, DEPLOYED and CHECKED, waiting for the entrant** (see Phase 4 progress). Do NOT push Phase 4 without the entrant. Do NOT start Phase 5.
 - **Entrant decisions (2026-12-18):** one coordinated runtime update to a pinned upstream commit before submission, then retest every site (not done yet); Testing redeployed with staged files and without test origins (done in Phase 4); credit economy: reuse shared code, targeted tests, no extra planning docs.
 - Code exists in `sites/deliveryos-testing/` and `sites/deliveryos-devops/` (both deployed). The repo and tasks sites are `.gitkeep` only. The Pages projects `deliveryos-repo` and `deliveryos-tasks` are reserved and empty (accepted by the entrant).
 
@@ -44,9 +44,10 @@ BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `do
 ## Phase 4 progress (Repo site, started 2026-12-18)
 
 - Built from the Testing pattern: `sites/deliveryos-repo/` (seed, indicators, evidence builder, 6 read actions, bridge, page, manifest, hocon, `_headers`). Decisions RP-D1 to RP-D3 and DV-D12 in `docs/decisions.md` section 11.
-- Local: 21 Repo tests, `run-checks repo-site` 7 of 7 steps exit 0 (5 Repo mutations caught). Commit `701c77d` (local, unpushed).
-- DV-D12: the DevOps request summary had to stop naming the pipeline run (the content policy refused it for INC-0008). Needs the DevOps redeploy.
-- Resume: deploy Repo, Testing (no test origins) and DevOps from a clean commit with `tools/stage-deploy.mjs`; run the final checks (`run-checks` for repo, testing and devops, `deployed-checks`, `deployed-absent-check`, `check_partner`, DevOps e2e, Stage One for Repo); save evidence as `docs/validation/2026-12-18-repo-*`; matrix section N; report. Never push.
+- DEPLOYED from `701c77d` by `tools/stage-deploy.mjs`: https://deliveryos-repo.pages.dev, plus Testing (no test origins in its bridge) and DevOps (request summary fix, DV-D12). Phase 4 commits are LOCAL and unpushed (origin/main `ba83d8b`).
+- Results (matrix section N, `docs/validation/phase4-summary.txt`): 20 Repo tests; `run-checks repo-site` 7 of 7; deployed headers 25 of 25 for Repo, Testing and DevOps; real-browser caller to Repo 15 of 15 and to Testing 15 of 15; DevOps e2e 40, 37, 29; Stage One PASS for Repo and DevOps (P2 skipped). All with a scripted router. No live AI.
+- OPEN: Testing `/.gitkeep` still 200 from the CDN cache (RP-EV-5b), recheck. DevOps has no Repo partner tool yet (Phase 5). Runtime update to a pinned upstream commit before submission, then retest all sites.
+- Stop point: report to the entrant; wait for push approval; do not start Phase 5.
 
 ## Open items
 

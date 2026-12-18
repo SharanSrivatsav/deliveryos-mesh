@@ -165,6 +165,28 @@ Every row is about the DevOps site, https://deliveryos-devops.pages.dev, deploye
 
 Rows left unchanged with a reason: P1, P2, U2, U3, U5, U6, J3, DEC-1, DEC-3, DEC-4, DEC-6, DEC-7 keep their Phase 2 text, because the DevOps part of each needs the live model, the other two peers, or the final deployment and is not yet proven. DV-EV-1 to DV-EV-8 are the evidence to cite when they are updated. The health score rows stay NOT STARTED (DV-D2).
 
+## N. Phase 4 evidence (Repo site)
+
+Every row is about the Repo site, https://deliveryos-repo.pages.dev, or the Testing and DevOps redeployments of the same session. Deployed from commit `701c77d` by `tools/stage-deploy.mjs` (committed files only, no tests). The checks ran at `2f82b93`, `0d2e506` for the DevOps browser runs, on a clean tree. Browser runs use a SCRIPTED router: no live AI ran, and no row says a model answered. Repo and Tasks are not wired into the DevOps assistant as partner tools yet (Phase 5), so the DevOps-to-Repo path is proven with the DevOps composer, registry and validator, and with a real-browser caller on a staged test copy. Files are `docs/validation/2026-12-18-<name>.txt`.
+
+| ID | Claim | Evidence | Result | Status |
+| --- | --- | --- | --- | --- |
+| RP-EV-1 | Offline suite: runtime equals upstream blobs (39 files), shared copies, schema module, repo checks, official `build_network.mjs --check`, foundation plus 20 Repo tests, mutation check | `repo-site-checks` | 7 of 7 steps exit 0; 8 safeguards caught (5 Repo, 3 shared) | VERIFIED |
+| RP-EV-2 | Deployment of Repo, and redeployment of Testing (no test origins) and DevOps (request summary fix), from committed files | `repo-deploy`, `testing-redeploy`, `devops-redeploy` | exit 0 each | VERIFIED. Testing and DevOps headers say dirty only because `docs/STATUS.md` was edited. |
+| RP-EV-3 | Deployed headers and `check_partner.mjs` in both forms for Repo, with the DevOps origin as the caller | `repo-deployed-ht` | 25 passed, 0 failed | VERIFIED |
+| RP-EV-4 | The same for Testing and DevOps after the redeploy | `testing-deployed-ht-phase4`, `devops-deployed-ht-phase4` | 25 and 25 passed | VERIFIED |
+| RP-EV-5 | Non-public files are not served: Repo 12 of 12 paths, DevOps 12 of 12 | `repo-deployed-absent`, `devops-deployed-absent-phase4` | all 404 | VERIFIED |
+| RP-EV-5b | The same on Testing | `testing-deployed-absent-phase4` | 11 of 12 paths 404. `/.gitkeep` answered 200 with an empty body from the CDN cache (`cf-cache-status: HIT`). The new deployment is in the upload list without it, and the same path with a query string gives 404. | NOT VERIFIED until the cache entry expires. A recheck at 16:22 UTC gave the same result (`testing-deployed-absent-recheck`). |
+| RP-EV-6 | The Testing bridge lists the DevOps origin only | unit test AC-testing-site-4.1, `testing-site-checks-phase4`, and the deployed `bridge-actions.js` (no test origin) | 8 of 8 steps exit 0 | VERIFIED |
+| RP-EV-7 | Real Chrome, a caller on the DevOps test origin calls the Repo peer: consent card names the host and shows at most 140 characters, the bridge frame loads, the response passes the shared validator, PR-LED-87 is `likely_cause`, PR-LED-88 is `correlated`, the injected commit message is not repeated, declining sends nothing | `repo-linking-local`, `repo-linking-stage` | 15 passed, 0 failed (staged TEST COPY of Repo that also accepts `http://127.0.0.1:8101`; never deployed) | VERIFIED, scripted router |
+| RP-EV-8 | The same check on the Testing peer after the bridge change | `testing-linking-local-phase4` | 15 passed, 0 failed | VERIFIED, scripted router |
+| RP-EV-9 | DevOps browser checks at the production origin against the deployed Testing and Repo manifests | `devops-e2e-local-phase4`, `devops-e2e-decline-phase4`, `devops-e2e-deployed-phase4` | 40, 37 and 29 passed, 0 failed | VERIFIED, scripted router |
+| RP-EV-10 | Official Stage One check, upstream `0cd82ff6903be79df42efb6abe1b42741f71594b`, on Repo and on DevOps (redeployed), no key | `repo-stage1-official`, `devops-stage1-official-phase4` | Result: PASS for both. P2 (a real model accepts the page's request) SKIPPED. | VERIFIED for what it covers. Live model NOT TESTED. |
+| RP-EV-11 | Secrets: the three upload folders and the whole history | `repo-secret-scan-upload`, `testing-secret-scan-upload-phase4`, `devops-secret-scan-upload-phase4`, `phase4-secret-scan-history` | uploads 0 matches. History 8 matches, all the fake key `sk-test-not-a-real-key` (two tests and notes that quote it). | VERIFIED for key shapes only |
+| RP-EV-12 | Live-model measurement of Repo (`causalClaim` correctness, at least 10 requests) | none | not run | NOT TESTED (BYOK-1 OPEN) |
+
+Rows left unchanged: P1, P2, U2, U3, U6, J3, DEC-3 and DEC-4 keep their earlier text. RP-EV-1 to RP-EV-10 are the evidence to cite for the Repo parts when they are updated.
+
 ## Gray areas requiring organizer clarification
 
 Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Posted 2026-12-15. The wording in the table below is the **posted wording**, quoted from the entrant's paste. The log, with the full verbatim post and reply tracking, is `docs/organizer-qa.md`. Q1, Q3 and Q4 are UNANSWERED. Q5 is PARTLY answered and Q6 is ANSWERED, both by organizer comments in other entrants' threads (`docs/validation/2026-12-15-devpost-discussions.txt`, an entrant-copied file). Q2 was withdrawn (the rules answer it).

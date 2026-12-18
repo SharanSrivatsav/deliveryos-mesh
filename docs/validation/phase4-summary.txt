@@ -1,0 +1,60 @@
+PHASE 4 SUMMARY: the Repo site (Repository Analyst)
+written (UTC): 2026-12-18 ; final checks ran at repository commits 2f82b93 and 0d2e506 on a clean tree ; node v24.18.0 ; Windows
+deployed URL: https://deliveryos-repo.pages.dev (Cloudflare Pages project deliveryos-repo, branch release, Direct Upload H-2a, deployed from commit 701c77d with tools/stage-deploy.mjs, 77 files, no tests folder)
+Also redeployed from 701c77d: https://deliveryos-testing.pages.dev (bridge without test origins) and https://deliveryos-devops.pages.dev (request summary fix).
+Git: Phase 4 commits are LOCAL. origin/main is ba83d8b (the Phase 3 push, confirmed with git ls-remote).
+
+Labels: VERIFIED = a command was run and its output is saved in the named file (docs/validation/2026-12-18-<name>.txt). Every browser run used a SCRIPTED router and a fake key. NO live AI inference was run on any site.
+
+PHASE 4 VERDICT
+- The Repo site is built, deployed and passes every automated check listed below.
+- One check is open: Testing still answers /.gitkeep with 200 from the CDN cache (see item 6).
+- Official Stage One prints Result: PASS for Repo and for DevOps, with the real-model request SKIPPED. BYOK-1 is OPEN.
+
+1. FEATURES (all simulated data, no real repository is connected)
+- 3 repositories, 12 pull requests, 24 commits with the ids of specs/seed-ids.json, scenario records (PR-LED-87 and PR-LED-88, commit c19e44a, PR-BEA-23 with 1240 lines in 31 files) and the injected commit message INJ-1.
+- Indicator functions: file overlap, time to the merge, size band (over 400 lines or 20 files), staleness (open over 7 days, no review activity for 7 days). They return their inputs and decide nothing.
+- Six read-only actions and a bridge shared with the DevOps origin only. No write or irreversible action exists.
+- Evidence responses built by code in the contract: candidate_changes, pr_risk, changes_for_commits. likely_cause needs a file shared with files named in the request; timing alone is correlated (RP-D1).
+- Page: pull requests with detail and indicators, commits, size and review view, capabilities, requests served, assistant. Commit messages and titles render as plain text; the INJ-1 message is flagged on the page and withheld from the assistant and from responses.
+
+2. CHECK RESULTS
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Offline suite: runtime blobs, shared copies, schema module, repo checks, official build --check, tests, mutation | 7 of 7 steps exit 0; 20 Repo tests; 8 safeguards caught | repo-site-checks |
+| 2 | Testing and DevOps offline suites after their changes | 8 of 8 and 7 of 7 steps exit 0 | testing-site-checks-phase4, devops-site-checks-phase4 |
+| 3 | Deployed headers and check_partner (both forms), Repo | 25 passed, 0 failed | repo-deployed-ht |
+| 4 | Deployed headers, Testing and DevOps after redeploy | 25 and 25 passed | testing-deployed-ht-phase4, devops-deployed-ht-phase4 |
+| 5 | Non-public files absent: Repo, DevOps | 12 of 12 paths 404 each | repo-deployed-absent, devops-deployed-absent-phase4 |
+| 6 | Non-public files absent: Testing | 11 of 12 paths 404. /.gitkeep 200, empty, CDN cache HIT | testing-deployed-absent-phase4 |
+| 7 | Real Chrome, caller calls the Repo peer (consent card, bridge, validated answer, likely_cause and correlated, INJ-1 not repeated, decline sends nothing) | 15 passed, 0 failed | repo-linking-local |
+| 8 | Same for Testing after the bridge change | 15 passed, 0 failed | testing-linking-local-phase4 |
+| 9 | DevOps browser checks at the production origin (local, decline, deployed) | 40, 37 and 29 passed | devops-e2e-*-phase4 |
+| 10 | Official Stage One, upstream 0cd82ff6903be79df42efb6abe1b42741f71594b | PASS for Repo and DevOps; P2 skipped | repo-stage1-official, devops-stage1-official-phase4 |
+| 11 | Secret scans: three upload folders; whole history | 0 matches; history 8 matches, all the fake test key | *-secret-scan-upload*, phase4-secret-scan-history |
+| 12 | Deployment logs | exit 0 each | repo-deploy, testing-redeploy, devops-redeploy |
+
+3. SECURITY
+- Containment: INJ-1 is flagged on the page, withheld from every model-facing read and every response, and no Repo tool can act on it (unit tests AC-repo-site-5.4; mutation checks for both paths).
+- Reads only: every action is effect read; the bridge lists https://deliveryos-devops.pages.dev only (unit test AC-repo-site-4.2 and a mutation check).
+- Input checks in code for time, window, files and ids; request file lists keep only plain repository paths.
+- No test origin is in any deployed bridge. Tests that need another caller use a staged test copy that is never deployed (RP-D3).
+- The page CSP, headers and CORS list are the same as the Testing site. Nothing was widened.
+
+4. DECISIONS (docs/decisions.md section 11)
+RP-D1 evidence by code, file overlap from the request question. RP-D2 task ids for the Tasks seed. RP-D3 no test origin in a production bridge, e2e at the production origin. DV-D12 DevOps request summary names the incident (a latent bug found by the Repo compatibility test: the content policy refused the INC-0008 request).
+
+5. DEFERRED OPTIONAL FEATURES
+- Candidate-changes form on the page and any chart: not built. The assistant and the contract path cover them.
+- The Repo live-model measurement (RP-7, at least 10 requests): needs a model key (BYOK-1).
+- Sending the failing files from Testing to Repo, and the Repo partner tool in DevOps: Phase 5.
+
+6. OPEN RISKS AND ITEMS
+1. Testing /.gitkeep: CDN cache returns the old empty file. Recheck after it expires.
+2. BYOK-1 OPEN. No live model has run on any site. A live model may mishandle the Repo instructions or the relayed text.
+3. Stage One P2 skipped for both sites.
+4. DevOps has no tool to call Repo, so a DevOps investigation cannot use Repo evidence yet. The request and response path is tested in a browser with a stand-in caller.
+5. The coordinated runtime update to a pinned upstream commit is not done (approved, scheduled before submission). All four sites would be retested.
+6. Tasks site does not exist; its Pages project is reserved and empty.
+7. Keyboard and screen-reader checks on the Repo page: NOT TESTED.
+8. The licence for our own code is still deferred.
