@@ -106,7 +106,15 @@ function tsCheck() {
   }
 }
 
-const checks = { "banned-apis": bannedApis, secrets, placeholders, "third-party": thirdParty, python, manifest: manifests, "ts-check": tsCheck };
+/** Peer stubs live only in tests/ and must never be reachable from a deployed bundle (AC-devops-site-14.2). */
+function stubs() {
+  for (const f of all.filter((x) => x.startsWith("sites/") && !isRuntime(x) && !isTest(x))) {
+    if (/stub/i.test(f)) report("stubs", f, "a stub file sits in a site bundle");
+    if (/\.(js|mjs|html)$/.test(f) && /tests\/stubs|TEMPORARY PEER STUB/.test(text(f))) report("stubs", f, "a site file refers to peer stubs");
+  }
+}
+
+const checks = { "banned-apis": bannedApis, secrets, placeholders, "third-party": thirdParty, python, manifest: manifests, "ts-check": tsCheck, stubs };
 if (only && !checks[/** @type {keyof typeof checks} */ (only)]) { console.log(`unknown check "${only}"`); process.exit(2); }
 for (const [name, fn] of Object.entries(checks)) if (!only || only === name) fn();
 if (findings.length) {

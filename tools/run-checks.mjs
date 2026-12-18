@@ -20,14 +20,23 @@ const SUITES = {
     { label: "repository checks (banned APIs, secrets, placeholders, third-party, python, manifest, ts-check)", args: ["tools/repo-checks.mjs"] },
     { label: "official build_network.mjs --check", cwd: "sites/deliveryos-testing", args: [join(SKILL, "build_network.mjs"), "deliveryos_testing.hocon", "--manifest", "agent-manifest.json", "--check"] },
     { label: "unit and component tests (foundation + Testing site)", args: ["--test", "tests/foundation/*.test.mjs", "sites/deliveryos-testing/tests/*.test.mjs"] },
-    { label: "mutation check: each safeguard, when removed, makes a test fail", args: ["tools/mutation-check.mjs"] },
+    { label: "mutation check: each safeguard, when removed, makes a test fail", args: ["tools/mutation-check.mjs", "testing"] },
+  ],
+  "devops-site": [
+    { label: "runtime is byte-identical to the upstream git blobs", args: ["tools/check-runtime.mjs", "deliveryos-devops"] },
+    { label: "shared/ copies match shared/", args: ["tools/sync-shared.mjs", "--check"] },
+    { label: "schema module matches the schema file", args: ["tools/gen-schema-module.mjs", "--check"] },
+    { label: "repository checks (banned APIs, secrets, placeholders, third-party, python, manifest, ts-check, stubs)", args: ["tools/repo-checks.mjs"] },
+    { label: "official build_network.mjs --check", cwd: "sites/deliveryos-devops", args: [join(SKILL, "build_network.mjs"), "deliveryos_devops.hocon", "--manifest", "agent-manifest.json", "--check"] },
+    { label: "unit and component tests (foundation + DevOps site)", args: ["--test", "tests/foundation/*.test.mjs", "sites/deliveryos-devops/tests/*.test.mjs"] },
+    { label: "mutation check: each safeguard, when removed, makes a test fail", args: ["tools/mutation-check.mjs", "devops"] },
   ],
 };
 
 const suite = process.argv[2];
 const out = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "";
 if (!SUITES[/** @type {keyof typeof SUITES} */ (suite)] || !out) {
-  console.log("usage: node tools/run-checks.mjs testing-site --out <file>");
+  console.log("usage: node tools/run-checks.mjs testing-site|devops-site --out <file>");
   process.exit(2);
 }
 const git = (/** @type {string[]} */ a) => spawnSync("git", ["-C", ROOT, ...a], { encoding: "utf8" }).stdout.trim();

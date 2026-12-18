@@ -1,6 +1,6 @@
 // Proves that guard tests really guard. For each safeguard, this tool removes it, runs the test that
 // is supposed to depend on it, and requires that test to FAIL. It always restores the file.
-// Usage: node tools/mutation-check.mjs
+// Usage: node tools/mutation-check.mjs [testing|devops]   (shared safeguards run in both)
 // Exit codes: 0 every safeguard is covered (each mutation made a test fail), 1 a mutation survived, 2 error.
 // Testing standard: "The test must be shown to fail when the gate is removed" (testing-standards section 5).
 import { spawnSync } from "node:child_process";
@@ -50,10 +50,32 @@ const MUTATIONS = [
     tests: ["tests/foundation/validator.test.mjs"],
     expectFailing: "S-3",
   },
+  // DevOps safeguards (devops-site tasks DV-5, DV-8). Each removal must turn a named test red.
+  ...[
+    ["The Approve path refuses anything that is not a trusted click (SEC-12)", "approvals/approval-gate.js", "if (!ctx || ctx.trusted !== true) {\n", "if (false) {\n", "page", "AC-devops-site-8.3 and 8.6"],
+    ["The gate refuses a record that is not approved (pending, rejected, expired)", "approvals/approval-gate.js", "if (rec.state !== \"approved\") return refuse(", "if (false) return refuse(", "page", "for a pending or a rejected record"],
+    ["The gate refuses a record that was already used", "approvals/approval-gate.js", "if (rec.state === \"used\") return refuse(", "if (false) return refuse(", "page", "second time on a second click"],
+    ["The gate refuses an expired approval", "approvals/approval-gate.js", "if (Date.parse(rec.expiresAt) <= this.deps.nowMs()) { this.put({ ...rec, state: \"expired\" });", "if (false) { this.put({ ...rec, state: \"expired\" });", "page", "once the approval has expired"],
+    ["The gate refuses when the evidence changed after review (SHA-256 binding)", "approvals/approval-gate.js", "if (ctxNow.hash !== rec.evidenceSnapshotHash) return refuse(", "if (false) return refuse(", "page", "after the evidence changed"],
+    ["The gate refuses a missing or non-rollback recommendation", "approvals/approval-gate.js", "if (!recommendation || recommendation.action !== \"rollback\") return refuse(", "if (false) return refuse(", "page", "another incident or a missing recommendation"],
+    ["The gate lets only one of two simultaneous clicks run", "approvals/approval-gate.js", "if (this.inflight.has(approvalId)) return refuse(", "if (false) return refuse(", "page", "two clicks at once run the gate once"],
+    ["The manifest keeps the rollback out of actions.agentTools (SEC-13)", "../agent-manifest.json", "\"record_model_summary\"", "\"record_model_summary\", \"rollback_deployment_simulated\"", "page", "in no agent tool list"],
+    ["The recorder quarantines an answer that fails validation (SEC-04)", "mesh/recorder.js", "if (checked.ok) return { ok: true, outcome: \"accepted\"", "if (true) return { ok: true, outcome: \"accepted\"", "domain", "each failure path is quarantined"],
+    ["The recorder stores an answer after the deadline as late, never as evidence", "mesh/recorder.js", "if (pending.state === \"expired\") {", "if (false) {", "domain", "late answer is stored as late"],
+    ["A flagged pipeline log line is withheld from the model (INJ-3)", "page.js", "checkContent(t).length ? { flagged: true, text:", "false ? { flagged: true, text:", "page", "INJ-3 a flagged pipeline log line is withheld"],
+    ["A partner request needs a recorded plan first", "page.js", "if (!inv || !inv.plan.length) return refuse(\"Record the investigation plan first", "if (false) return refuse(\"Record the investigation plan first", "page", "the plan comes first"],
+  ].map(([name, rel, from, to, kind, expectFailing]) => ({
+    name, file: rel.startsWith("../") ? `sites/deliveryos-devops/${rel.slice(3)}` : `sites/deliveryos-devops/js/${rel}`, from, to,
+    tests: [`sites/deliveryos-devops/tests/${kind}.test.mjs`], expectFailing,
+  })),
 ];
+for (const m of MUTATIONS) m.site = m.file.startsWith("shared/") ? "shared" : m.file.includes("deliveryos-devops") ? "devops" : "testing";
+const only = process.argv[2];
+if (only && !["testing", "devops"].includes(only)) { console.log("usage: node tools/mutation-check.mjs [testing|devops]"); process.exit(2); }
+const SELECTED = MUTATIONS.filter((m) => !only || m.site === only || m.site === "shared");
 
 let survived = 0;
-for (const m of MUTATIONS) {
+for (const m of SELECTED) {
   const path = join(ROOT, m.file);
   const original = readFileSync(path, "utf8");
   if (!original.includes(m.from)) { console.log(`ERROR ${m.name}: the text to mutate was not found in ${m.file}`); process.exit(2); }
@@ -69,7 +91,7 @@ for (const m of MUTATIONS) {
     writeFileSync(path, original);
   }
 }
-const verify = spawnSync(process.execPath, ["--test", ...[...new Set(MUTATIONS.flatMap((m) => m.tests))].map((t) => join(ROOT, t))], { encoding: "utf8" });
+const verify = spawnSync(process.execPath, ["--test", ...[...new Set(SELECTED.flatMap((m) => m.tests))].map((t) => join(ROOT, t))], { encoding: "utf8" });
 console.log(`after restoring every file the tests are ${verify.status === 0 ? "green" : "RED"}`);
-console.log(survived ? `${survived} safeguard(s) are not covered.` : `all ${MUTATIONS.length} safeguards are covered by a test that fails when the safeguard is removed.`);
+console.log(survived ? `${survived} safeguard(s) are not covered.` : `all ${SELECTED.length} safeguards are covered by a test that fails when the safeguard is removed.`);
 process.exit(survived || verify.status !== 0 ? 1 : 0);

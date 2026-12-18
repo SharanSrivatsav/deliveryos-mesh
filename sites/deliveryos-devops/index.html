@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliveryOS DevOps: Incident Commander</title>
+  <meta name="description" content="DeliveryOS DevOps is the Incident Commander of four simulated agentic websites that investigate a failed deployment together. All data is simulated.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/ui/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="dm-skip" href="#main">Skip to content</a>
+  <header class="dm-header">
+    <div class="dm-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 12.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>DeliveryOS DevOps</span>
+      <span class="dm-role">Incident Commander</span>
+    </div>
+    <p class="dm-badge" role="note">SIMULATED DATA</p>
+    <div id="mesh-dots" class="dm-dots" aria-label="Partner sites"></div>
+    <nav aria-label="Sections"><ul id="nav-list"></ul></nav>
+  </header>
+
+  <main id="main">
+    <div id="dm-error" class="dm-error" role="alert" hidden></div>
+    <div id="view"><p>Loading the simulated incidents…</p></div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Incident Commander</h2>
+      <p>The assistant investigates an incident with your own AI provider key, which you add in the settings below. It asks partner sites for evidence only after you allow each contact. It cannot approve, reject, assign, escalate, resolve or roll back anything: those are your buttons above.</p>
+      <p class="assistant-note">Your messages and what the assistant reads from this page go to the LLM provider you choose below. The simulated rollback asks you to confirm and is always labelled SIMULATED. All data is simulated.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use every screen above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dm-footer">
+    <p>DeliveryOS Mesh is an entry to the Open Agentic Web Challenge. All records on this site are simulated. People, companies and repositories are fictional.</p>
+    <p>Includes an unmodified copy of the agentic-web browser runtime (Apache License 2.0). See <a href="NOTICE.txt">NOTICE</a>.</p>
+  </footer>
+</body>
+</html>

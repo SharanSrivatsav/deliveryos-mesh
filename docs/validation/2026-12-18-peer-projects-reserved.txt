@@ -1,0 +1,41 @@
+Reservation of the Repo and Tasks Pages project names (they appear in the DevOps allowed_peers)
+time (UTC): 2026-12-18T13:02:22.501Z ; node v24.18.0
+reason: the entrant ruled that an unregistered origin is not trusted (Phase 2 review, 2026-12-18). allowed_peers of the DevOps manifest lists these two origins, so the projects were created, empty, in the entrant's account. No site is deployed to them. Creating a project is free and does not delete or recreate any existing project. Reported to the entrant in the Phase 3 report.
+tool: wrangler 4.173.1 via npx (TOOL-2)
+
+﻿start 2026-12-18T18:02:53.5121853+05:30
+##### npx --yes wrangler@4.173.1 pages project create deliveryos-repo --production-branch release
+
+ ⛅️ wrangler 4.173.1 (update available 4.176.0)
+───────────────────────────────────────────────
+✨ Successfully created the 'deliveryos-repo' project. It will be available at https://deliveryos-repo.pages.dev/ once you create your first deployment.
+To deploy a folder of assets, run 'wrangler pages deploy [directory]'.
+exit 0
+##### npx --yes wrangler@4.173.1 pages project create deliveryos-tasks --production-branch release
+
+ ⛅️ wrangler 4.173.1 (update available 4.176.0)
+───────────────────────────────────────────────
+✨ Successfully created the 'deliveryos-tasks' project. It will be available at https://deliveryos-tasks.pages.dev/ once you create your first deployment.
+To deploy a folder of assets, run 'wrangler pages deploy [directory]'.
+exit 0
+##### npx --yes wrangler@4.173.1 pages project list
+
+ ⛅️ wrangler 4.173.1 (update available 4.176.0)
+───────────────────────────────────────────────
+┌────────────────────────────────┬──────────────────────────────────────────┬──────────────┬────────────────┐
+│ Project Name                   │ Project Domains                          │ Git Provider │ Last Modified  │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-tasks               │ deliveryos-tasks.pages.dev               │ No           │ just now       │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-repo                │ deliveryos-repo.pages.dev                │ No           │ 13 seconds ago │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-devops              │ deliveryos-devops.pages.dev              │ No           │ 12 minutes ago │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-spike-pages         │ deliveryos-spike-pages.pages.dev         │ No           │ 2 days ago     │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-testing             │ deliveryos-testing.pages.dev             │ No           │ 2 days ago     │
+├────────────────────────────────┼──────────────────────────────────────────┼──────────────┼────────────────┤
+│ deliveryos-spike-pages-control │ deliveryos-spike-pages-control.pages.dev │ No           │ 2 days ago     │
+└────────────────────────────────┴──────────────────────────────────────────┴──────────────┴────────────────┘
+exit 0
+done

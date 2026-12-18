@@ -1,0 +1,89 @@
+{
+  "brand": "DeliveryOS DevOps Incident Commander",
+  "networks": [
+    {
+      "name": "deliveryos_devops",
+      "front_man": "incident_commander",
+      "hocon": "./deliveryos_devops.network.json",
+      "description": "Investigate simulated failed deployments and delivery risks across partner sites. It reads incidents and pipeline runs, asks partners for evidence and records what it did. A person decides.",
+      "tags": [
+        "agentified-website",
+        "deliveryos",
+        "simulated-data"
+      ],
+      "sample_queries": [
+        "Investigate incident INC-0007 and tell me the likely cause.",
+        "List the open incidents with their severity and status.",
+        "For incident INC-0008, which partner sites should be consulted and which skipped?",
+        "Show the stages and log of pipeline run RUN-ATL-0221.",
+        "Approve the rollback of the failed deployment."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deliveryos-testing.pages.dev",
+    "https://deliveryos-repo.pages.dev",
+    "https://deliveryos-tasks.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the three DeliveryOS partner origins may be contacted, and only after the visitor allows each contact on the runtime's consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "deliveryos_devops",
+    "front_man": "incident_commander",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f5fcf"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "deliveryos_devops",
+        "front_man": "incident_commander",
+        "aliases": [
+          "deliveryos_devops",
+          "incident_commander"
+        ],
+        "url": "deliveryos_devops"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_incidents",
+      "get_incident",
+      "get_pipeline_run",
+      "list_peer_capabilities",
+      "record_investigation_plan",
+      "compose_peer_request",
+      "record_peer_response",
+      "record_model_summary"
+    ]
+  }
+}

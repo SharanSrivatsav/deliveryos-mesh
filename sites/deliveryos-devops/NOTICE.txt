@@ -1,0 +1,22 @@
+DeliveryOS DevOps
+Part of DeliveryOS Mesh, an entry to the Open Agentic Web Challenge.
+
+All data on this site is simulated. People, companies, projects and repositories are fictional.
+
+Third-party software in this site
+---------------------------------
+The folder runtime/ is an unmodified copy of the browser runtime from the agentify-website skill of
+the agentic-web repository (https://github.com/cognizant-ai-labs/agentic-web), skills/agentify-website/runtime,
+at commit be495ff20bb06af2034dd466513d21cba6d7f4e5 (2026-12-14).
+
+According to runtime/README.md, that runtime is a copy of the nsdeploy browser runtime
+(https://github.com/cognizant-ai-lab/nsdeploy) at commit 53a787c, with the edits the README lists.
+It is licensed under the Apache License, Version 2.0. The full licence text is in runtime/LICENSE.txt.
+
+This site does not modify any file in runtime/. The check tools/check-runtime.mjs in the DeliveryOS
+repository compares every file in runtime/ with the upstream git blobs at that commit, byte for byte.
+
+DeliveryOS code
+---------------
+Everything outside runtime/ was written for this entry. Files under shared/ are copies of the shared
+DeliveryOS modules; each starts with a line naming its source and checksum.

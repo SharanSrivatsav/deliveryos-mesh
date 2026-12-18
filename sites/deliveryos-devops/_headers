@@ -1,0 +1,31 @@
+# DeliveryOS DevOps: Cloudflare Pages headers (decision H-7). Same pattern as the Testing site, tested by docs/validation/2026-12-15-spike1-*.
+# 1. Remove Cloudflare's default CORS header from every path (SEC-17). Applies first.
+/*
+  ! Access-Control-Allow-Origin
+
+# 2. CORS on the six public agent files only.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/deliveryos_devops.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+
+# 3. Coded-tool sandbox (SEC-18). This site ships no coded tool (decision H-8), but the runtime file exists.
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+# 4. Page CSP on "/" only, never "/*", so it cannot reach sandbox-worker.js or bridge/ (SEC-19, SEC-21).
+# connect-src lists the model routers a visitor can use (the same list as the Testing site: no change to the
+# approved set) and the three partner origins (SEC-21: the page reads each peer's manifest). frame-src lists the
+# partner origins, where the runtime loads each peer's hidden bridge frame. A router that is not listed is blocked.
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; frame-src 'self' https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
