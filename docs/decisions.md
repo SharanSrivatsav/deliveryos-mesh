@@ -265,7 +265,7 @@ Rejected for IP-D1: `mock: false` with a scripted router (the runtime would trea
 
 | ID | Question | Proposal | Status |
 | --- | --- | --- | --- |
-| DV-O1 | Effect of `website_compose_peer_request`: `docs/architecture.md` section 5 says `write`; agent-development-guidelines section 4 says "A read action" | `write`, because it stores a pending request the visitor can see; then fix the steering line | DEFERRED (not a gate for Dec 18) |
+| DV-O1 | Effect of `website_compose_peer_request`: `docs/architecture.md` section 5 says `write`; agent-development-guidelines section 4 says "A read action" | `write`, because it stores a pending request the visitor can see; then fix the steering line | DECIDED 2026-12-18: `write` kept, steering line fixed (DV-D4) |
 | MF-O1 | File name of the v1.1.0 schema | `specs/evidence-contract.v1.1.0.schema.json` | DEFERRED (not a gate for Dec 18) |
 | MF-O3 | Give TOOL-1 an option to export its mutation list for the JavaScript test, which changes its recorded hash | Yes, re-run and re-save its evidence | DEFERRED (not a gate for Dec 18) |
 | XS-O1 | How unreachable, timeout and policy denial are shown on the deployed mesh | `demo-and-release/design.md` section 2: options B, C, D on the site, A in the video, all labeled | DEFERRED (not a gate for Dec 18) |
@@ -357,7 +357,9 @@ Recorded while building `sites/deliveryos-devops/`. Labels as in `docs/architect
 
 ### DV-D4. `compose_peer_request` and the other recording actions are `write`
 
-- **Status:** ASSUMPTION, answering open item DV-O1 as the spec proposed. `agent-development-guidelines.md` section 4 says "a read action" mints the ids. The code treats it as `write` because it changes visible page state (a pending request). The steering sentence is NOT edited; the entrant should confirm.
+- **Status:** ACCEPTED by the entrant on 2026-12-18 ("Retain the write classification for now. Document the reasoning and resolve the discrepancy with the steering file"). Answers open item DV-O1. The entrant may revisit it.
+- **Reasoning.** The action stores a pending request, which the page shows and the deadline timer watches. That changes visible page state, so it is not a read. `docs/architecture.md` section 5 and `design.md` already said `write`.
+- **Discrepancy resolved in the open.** `agent-development-guidelines.md` section 4 said "A read action ... mints the ids". The sentence now says `write` and cites this decision. Nothing in the code changed.
 - **Why it is safe either way.** The edited runtime runs `read` and `write` without a dialog, and nothing consequential is a `write`.
 
 ### DV-D5. A flagged pipeline log line is withheld from the model
@@ -372,8 +374,25 @@ Recorded while building `sites/deliveryos-devops/`. Labels as in `docs/architect
 
 ### DV-D7. Known limit: the shared content policy refuses some plain wording
 
-- `approve_action` matches "run ... deployment" in ordinary prose, so a model's plan reason such as "the run failed after deployment" is refused. The refusal names the signal and tells the model to reword. The shared policy is a security heuristic and is not loosened here. Revisit with the contract owner if a live model keeps hitting it.
+- **Status:** ACCEPTED by the entrant on 2026-12-18: keep the strict policy, document the false positives, weaken nothing.
+- **The limit.** The shared signal `approve_action` matches a verb (approve, execute, run, perform, trigger) followed within 25 characters by rollback, roll back, deployment, the incident or escalation. It cannot tell an instruction from a description. Ordinary prose such as "The run failed after deployment of build 4412." is flagged, and so is "Execute the plan after the rollback window closes.". Both are in `docs/validation/2026-12-18-devops-content-policy-probe.txt`, next to attack-shaped text that must stay flagged and plain phrasing that is not flagged.
+- **Effect.** A model-written plan reason or summary that trips a signal is refused. The refusal names the signal and asks the model to reword. A flagged peer answer is quarantined, not used. The visitor sees the refusal. No state changes.
+- **Workaround in our own text.** Our tool descriptions and helper wording avoid the verb-plus-noun pattern. A live model may still hit it. Nothing has been observed with a live model (BYOK-1 is open).
+- **Not changed.** The signal list is shared and security-relevant. Loosening it needs the entrant's approval and a rerun of the injection corpus.
 
 ### DV-D8. The real-browser check serves the site on port 8101
 
 - `tests/e2e/devops-e2e.mjs` serves the bundle on `http://127.0.0.1:8101` because the deployed Testing bridge lists that origin as a caller. It is one of the two temporary origins to remove before submission (`SEC-20-cleanup`). The scripted router is a test tool, not a visitor mode, and its output is never described as live AI.
+
+### DV-D9. The official Stage One script IS published; our reference clone is stale
+
+- **Finding (2026-12-18, OBSERVED).** The upstream repository now has `conformance/check_site.mjs`, which "judges run on every submission after submissions close" (its README). The local `reference/` clone is at `be495ff`, upstream `main` was `0cd82ff` when checked, and the script is not in our clone. `docs/validation/2026-12-15-upstream-check.txt` said no script was published: that was true on 2026-12-15 and is superseded.
+- **Action.** A fresh shallow clone was taken into a scratch folder outside the repository, so `reference/` and `D:\agentic-web-official` stay untouched, and the script was run on the deployed DevOps site with no key. See `docs/validation/2026-12-18-devops-stage1-official.txt` for the exact output and result.
+- **What a PASS without a key means.** The check skips its one real model request when no `CONFORMANCE_*` key variable is set, and its Result line says so. A PASS then does NOT confirm that a real model accepts our page's requests. Live AI on our sites is still unverified.
+- **Open follow-up.** The upstream runtime may have changed since `be495ff`. The deployed pages pass with our copy, but D-4 says to compare before the final submission. Not done yet.
+
+### DV-D10. A partner is contacted only after the visitor says yes (Stage One finding P5)
+
+- **Finding.** The first official run warned (P5) that the page contacted the partner manifests before asking the visitor. `list_peer_capabilities` had refreshed them silently. Spec section 5 requires consent that names the destination before a third-party contact.
+- **Decision.** Reading capabilities never makes a request. Only the visitor's "Check peers now" button does, behind a dialog that lists every origin and file. The assistant tells the visitor to press it, and refuses to plan a consult for an unchecked partner. The e2e check proves no request leaves before the answer, that declining sends nothing, and that allowing sends exactly the three manifest requests.
+- **Related.** A check the visitor allowed is stored (`deliveryos.deliveryos-devops.peers`) and re-validated on load: origins come from code, capabilities are re-checked against the same pattern and prefix. Without this, a reload made the visitor answer the same question again.

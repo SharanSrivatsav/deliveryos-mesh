@@ -104,5 +104,5 @@ Compliance rows advanced: P1, P2, U1 to U6, T1, J1, J3, DEC-1, DEC-3 to DEC-8, S
 
 | ID | Item | Label |
 | --- | --- | --- |
-| DV-O1 | Effect of `website_compose_peer_request`. `docs/architecture.md` section 5 says `write` (it records a pending request). `.kiro/steering/agent-development-guidelines.md` section 4 says "A read action ... mints the ids". Proposal: `write`, because it changes visible page state, and update the steering line. | UNDECIDED, entrant to confirm |
+| DV-O1 | Effect of `website_compose_peer_request`. `docs/architecture.md` section 5 says `write` (it records a pending request). `.kiro/steering/agent-development-guidelines.md` section 4 says "A read action ... mints the ids". Proposal: `write`, because it changes visible page state, and update the steering line. | DECIDED 2026-12-18: `write` (decision DV-D4); steering line updated |
 | A-1 to A-5 | Relay faithfulness, trace error fields, recorder skipping, consent visibility, the irreversible dialog | UNKNOWN or UNVERIFIED (`docs/architecture.md` section 13) |
