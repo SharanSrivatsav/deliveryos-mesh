@@ -6,7 +6,7 @@
 import { TRANSITIONS } from "../incidents/incident-manager.js";
 import { allFindings } from "../evidence/evidence-store.js";
 import { table } from "../../shared/ui/dom.js";
-import { h, chip, code, labelChip, when, memberName, evidenceCard, quarantineCard, confirmDialog } from "./widgets.js";
+import { h, chip, code, labelChip, when, memberName, evidenceCard, quarantineCard, confirmDialog, Notice } from "./widgets.js";
 
 /** @param {HTMLElement} root @param {any} page @param {string | null} incidentId */
 export function renderInvestigation(root, page, incidentId) {
@@ -15,9 +15,9 @@ export function renderInvestigation(root, page, incidentId) {
   root.append(h("h1", { text: "Live Investigation" }), h("div", { class: "dm-controls" }, [h("label", { text: "Incident", attrs: { for: "inc-picker" } }), picker]));
   const v = incidentId ? page.getInvestigation(incidentId) : null;
   if (!v) { root.append(h("p", { text: "Choose an incident above. Nothing has been investigated yet." })); return; }
-  const msg = h("p", { class: "dm-note", attrs: { role: "status", "aria-live": "polite" } });
-  /** @param {{ok: boolean, reason?: string}} r */
-  const say = (r) => { if (!r.ok) msg.textContent = r.reason || "That did not work."; };
+  const msg = Notice.node();
+  /** @param {any} r */
+  const say = (r) => Notice.set(r.ok ? (r.label === "SIMULATED" ? `Simulated rollback done: ${r.deploymentId} to ${r.toDeploymentId}. Nothing real changed.` : "Done.") : (r.reason || "That did not work."));
   root.append(summary(v, s, page, say), msg, controls(v, page, say));
   if (v.deployment && v.deployment.rollback) root.append(rollbackBanner(v));
   root.append(planBlock(v), pendingBlock(v), timelineBlock(v), evidenceBlock(v), rcaBlock(v, page, say), remarkBlock(v));

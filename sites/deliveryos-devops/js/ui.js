@@ -3,7 +3,7 @@
 // re-renders when App.page changes (a button, or an assistant action), and keeps focus on the same
 // control by its data-key. Nothing is drawn that has not happened.
 import { App } from "./page.js";
-import { h, clear, chip } from "./views/widgets.js";
+import { h, clear, chip, Notice } from "./views/widgets.js";
 import { renderCommand, renderDeployments, renderIncidents } from "./views/overview.js";
 import { renderInvestigation } from "./views/investigation.js";
 import { renderMesh } from "./views/mesh.js";
@@ -72,7 +72,7 @@ class Views {
   static start() {
     let queued = false;
     App.page.subscribe(() => { if (queued) return; queued = true; queueMicrotask(() => { queued = false; Views.render(false); }); });
-    window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || location.hash === "") Views.render(true); });
+    window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || location.hash === "") { Notice.text = ""; Views.render(true); } });
     Views.render(false);
   }
 }

@@ -1,7 +1,7 @@
 // @ts-check
 // The Audit Log and Settings screens. The audit log is append-only: this view only reads it.
 import { table } from "../../shared/ui/dom.js";
-import { h, code, when, confirmDialog } from "./widgets.js";
+import { h, code, when, confirmDialog, Notice } from "./widgets.js";
 
 /** @param {HTMLElement} root @param {any} page */
 export function renderAudit(root, page) {
@@ -13,7 +13,7 @@ export function renderAudit(root, page) {
 /** @param {HTMLElement} root @param {any} page */
 export function renderSettings(root, page) {
   const s = page.getState();
-  const say = h("p", { class: "dm-note", attrs: { role: "status", "aria-live": "polite" } });
+  const say = { set textContent(v) { Notice.set(v); } };
   const secs = h("input", { attrs: { id: "deadline", type: "number", min: 5, max: 90, step: 1, value: s.settings.peerDeadlineSeconds, "data-key": "deadline" } });
   const save = h("button", { text: "Save deadline", attrs: { "data-key": "save-deadline" }, on: { click: () => { const r = page.setPeerDeadline(Number(/** @type {HTMLInputElement} */ (secs).value)); say.textContent = r.ok ? "Saved. It applies to the next request." : r.reason; } } });
   const reset = h("button", { text: "Reset demo data", attrs: { "data-key": "reset" }, on: { click: async () => {
@@ -32,6 +32,6 @@ export function renderSettings(root, page) {
     h("h2", { text: "Developer: simulated hostile responses" }),
     h("p", { text: "These controls send a prepared hostile answer through the real validator. They are labelled simulated hostile responses and are never real partner answers. Each must be quarantined and must change no incident, approval or deployment." }),
     h("div", { class: "dm-controls" }, [control("markup", "Markup in a finding"), control("identity", "Wrong responder identity"), control("words", "Instructions in plain words")]),
-    say,
+    Notice.node(),
   );
 }

@@ -3,7 +3,7 @@
 // and the message flow. A link is highlighted only when a recorded communication exists for that peer
 // (AC-devops-site-12.3). Nothing is animated.
 import { table } from "../../shared/ui/dom.js";
-import { h, svg, chip, code, when } from "./widgets.js";
+import { h, svg, chip, code, when, Notice } from "./widgets.js";
 
 /** @param {string} text @param {number} x @param {number} y @param {string} cls */
 const label = (text, x, y, cls) => { const t = svg("text", { x, y, class: cls, "text-anchor": "middle" }); t.textContent = text; return t; };
@@ -32,8 +32,8 @@ function diagram(s) {
 export function renderMesh(root, page) {
   const s = page.getState();
   const st = { ...s, comms: page.state.comms };
-  const note = h("p", { class: "dm-note", attrs: { role: "status", "aria-live": "polite" } });
-  const button = h("button", { text: "Check peers now", attrs: { "data-key": "refresh" }, on: { click: async () => { note.textContent = "Reading each peer's manifest…"; try { await page.refreshPeers(); note.textContent = "Checked."; } catch (e) { note.textContent = "The check failed. Nothing was changed."; } } } });
+  const note = Notice.node();
+  const button = h("button", { text: "Check peers now", attrs: { "data-key": "refresh" }, on: { click: async () => { Notice.set("Reading each peer's manifest…"); try { await page.refreshPeers(); Notice.set("Checked."); } catch (e) { Notice.set("The check failed. Nothing was changed."); } } } });
   root.append(h("h1", { text: "Mesh Network" }), h("p", { class: "dm-lead", text: "DevOps asks three partner sites for evidence. A partner's identity and capabilities come from its own published manifest. A link lights up only when a call was recorded." }), diagram(st), h("div", { class: "dm-controls" }, [button]), note);
   for (const e of s.registry) {
     root.append(h("article", { class: "dm-card" }, [

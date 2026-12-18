@@ -6,7 +6,7 @@ import { Clock } from "../../shared/clock.js";
 import { checkContent } from "../../shared/contract/content-policy.js";
 import { barChart } from "../../shared/ui/svg-chart.js";
 import { table } from "../../shared/ui/dom.js";
-import { h, chip, code, when, memberName } from "./widgets.js";
+import { h, chip, code, when, memberName, Notice } from "./widgets.js";
 
 /** @param {string} id @returns {HTMLElement} */
 const link = (id) => h("a", { text: id, attrs: { href: `#/investigation/${id}` } });
@@ -66,6 +66,5 @@ export function renderIncidents(root, page) {
   const failed = s.runs.filter((/** @type {any} */ r) => r.status === "failed" && !s.incidents.some((/** @type {any} */ i) => i.pipelineRunId === r.id && i.status !== "resolved"));
   root.append(h("h2", { text: "Open an incident from a failed run" }));
   if (!failed.length) { root.append(h("p", { text: "Every failed pipeline run already has an open incident." })); return; }
-  const note = h("p", { class: "dm-note", attrs: { role: "status" } });
-  root.append(h("div", { class: "dm-scroll" }, [table(document, "Failed runs without an open incident", ["Run", "Project", "Environment", "Started", ""], failed.map((/** @type {any} */ r) => [code(r.id), r.projectId, r.environment, when(r.startedAt), h("button", { text: "Open incident", attrs: { "data-key": `open-${r.id}` }, on: { click: () => { const res = page.openIncident(r.id); if (!res.ok) note.textContent = res.reason; } } })]))]), note);
+  root.append(h("div", { class: "dm-scroll" }, [table(document, "Failed runs without an open incident", ["Run", "Project", "Environment", "Started", ""], failed.map((/** @type {any} */ r) => [code(r.id), r.projectId, r.environment, when(r.startedAt), h("button", { text: "Open incident", attrs: { "data-key": `open-${r.id}` }, on: { click: () => { const res = page.openIncident(r.id); Notice.set(res.ok ? `Opened ${res.incident.id}.` : res.reason); } } })]))]), Notice.node());
 }

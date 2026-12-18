@@ -72,6 +72,17 @@ export function labelChip(label) {
   return h("span", { class: cls }, [icon(ic), document.createTextNode(text)]);
 }
 
+/**
+ * One status message that survives a re-render. The page redraws after every state change, so a message
+ * written to an old element would be lost. The text is kept here and written to whichever #dm-notice is live.
+ */
+export const Notice = {
+  text: "",
+  /** @param {string} t */
+  set(t) { Notice.text = t; const el = document.getElementById("dm-notice"); if (el) el.textContent = t; },
+  node() { return h("p", { class: "dm-note dm-notice", text: Notice.text, attrs: { id: "dm-notice", role: "status", "aria-live": "polite" } }); },
+};
+
 /** @param {string} text */ export const code = (text) => h("span", { class: "dm-chip", text });
 /** @param {string} iso */ export const when = (iso) => Clock.formatDateTime(iso);
 /** @param {string | null} id @param {{id: string, name: string}[]} roster */
