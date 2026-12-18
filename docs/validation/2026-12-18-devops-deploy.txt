@@ -1,0 +1,121 @@
+DeliveryOS DevOps deploy to Cloudflare Pages (Direct Upload, decision H-2a)
+time (UTC): 2026-12-18T14:30:40.4165208Z ; node v24.18.0
+commit: bba4d2b83e078076881fab94f1a02c3005080086 ; working tree dirty: false
+step 1 (working directory d:\deliveryos-mesh): node tools/stage-deploy.mjs --site deliveryos-devops --out C:\Users\VICTUS\AppData\Local\Temp\stage-devops
+step 2 (working directory C:\Users\VICTUS\AppData\Local\Temp\stage-devops): npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-devops --branch release --commit-hash bba4d2b83e078076881fab94f1a02c3005080086 --commit-dirty=false
+
+site: deliveryos-devops
+commit: bba4d2b83e078076881fab94f1a02c3005080086
+site folder has uncommitted changes: false
+stage folder: C:\Users\VICTUS\AppData\Local\Temp\stage-devops
+excluded from the upload: tests, .gitkeep, .wrangler, node_modules
+files staged: 93
+  .well-known/nsdeploy-agent.json
+  .well-known/nsdeploy.json
+  404.html
+  NOTICE.txt
+  README.md
+  _headers
+  agent-manifest.json
+  agent-mcp.json
+  bridge/action-bridge.html
+  bridge/agent-manifest.json
+  bridge/bridge-actions.js
+  data/seed.js
+  deliveryos_devops.hocon
+  deliveryos_devops.network.json
+  favicon.svg
+  index.html
+  js/actions-table.js
+  js/approvals/approval-gate.js
+  js/evidence/evidence-store.js
+  js/evidence/rca-builder.js
+  js/incidents/audit-log.js
+  js/incidents/incident-manager.js
+  js/lib/logger.js
+  js/lib/store.js
+  js/mesh/composer.js
+  js/mesh/deadline.js
+  js/mesh/peer-registry.js
+  js/mesh/plan.js
+  js/mesh/recorder.js
+  js/mesh/test-control.js
+  js/page.js
+  js/state.js
+  js/ui.js
+  js/views/admin.js
+  js/views/investigation.js
+  js/views/mesh.js
+  js/views/overview.js
+  js/views/widgets.js
+  links.json
+  runtime/LICENSE.txt
+  runtime/README.md
+  runtime/action-bridge.js
+  runtime/action-transport.js
+  runtime/actions.js
+  runtime/byok.js
+  runtime/cruse-render.js
+  runtime/cruse.js
+  runtime/discovered-actions.js
+  runtime/engine.js
+  runtime/enter-key.js
+  runtime/execution-stream.js
+  runtime/form-actions.js
+  runtime/generated/agent-runner.bundle.js
+  runtime/generated/graph.gen.mjs
+  runtime/generated/sly_data.gen.mjs
+  runtime/generated/validation.gen.mjs
+  runtime/hocon.js
+  runtime/in-use-line.js
+  runtime/index.js
+  runtime/kernel.js
+  runtime/langchain-runner.mjs
+  runtime/llm.js
+  runtime/mcp.js
+  runtime/model.js
+  runtime/openrouter-connect.js
+  runtime/otari-connect.js
+  runtime/provider-error.js
+  runtime/provider-http-error.js
+  runtime/remote.js
+  runtime/runner.js
+  runtime/sandbox-worker.js
+  runtime/sandbox.js
+  runtime/trace.js
+  runtime/trusted-types.js
+  runtime/turn-control.js
+  runtime/turn-status.js
+  runtime/ui.js
+  runtime/web-crypto.js
+  shared/clock.js
+  shared/contract/content-policy.js
+  shared/contract/keywords.js
+  shared/contract/schema.js
+  shared/contract/synthesize.js
+  shared/contract/validator.js
+  shared/errors.js
+  shared/ids.js
+  shared/safe-json.js
+  shared/ui/dom.js
+  shared/ui/svg-chart.js
+  shared/ui/tokens.css
+  site-actions.js
+  site.js
+  styles.css
+stage exit code: 0
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-devops --branch release --commit-hash bba4d2b83e078076881fab94f1a02c3005080086 --commit-dirty=false
+
+ ⛅️ wrangler 4.173.1 (update available 4.176.0)
+───────────────────────────────────────────────
+Uploading... (0/92)
+Uploading... (31/92)
+Uploading... (61/92)
+Uploading... (92/92)
+✨ Success! Uploaded 92 files (4.99 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://bd24ed31.deliveryos-devops.pages.dev
+deploy exit code: 0

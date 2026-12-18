@@ -1,0 +1,72 @@
+PHASE 3 SUMMARY: the DevOps site (Incident Commander)
+written (UTC): 2026-12-18 ; final checks ran at repository commit 2386883 on a clean tree ; node v24.18.0 ; Windows
+deployed URL: https://deliveryos-devops.pages.dev (Cloudflare Pages project deliveryos-devops, branch release, Direct Upload H-2a, deployed from commit bba4d2b; nothing under sites/ changed after it, see 2026-12-18-devops-site-unchanged.txt)
+Git: all Phase 3 commits are LOCAL. origin/main is 8f1e2eb (the Phase 2 push). Nothing was pushed in Phase 3.
+
+Labels: VERIFIED = a command was run and its output is saved in the named file. NOT TESTED, UNKNOWN as in docs/architecture.md section 1. Every browser run used a SCRIPTED router with a fake key. NO live AI inference was run on the DevOps site, ever.
+
+PHASE 3 VERDICT
+- The DevOps site is built, deployed and passes every automated check listed below.
+- The official Stage One script prints Result: PASS. Its one real-model request was SKIPPED (no key), so live model acceptance is NOT TESTED.
+- BYOK-1 is still OPEN. It must pass before final submission.
+
+1. FEATURES (all on simulated data)
+- 7 screens: Command Center, Deployments, Incidents, Live Investigation, Mesh Network, Audit Log, Settings. The health screen and score and the scripted visitor mode are CUT (DV-D2).
+- Incident state machine and append-only audit log. Acknowledge, assign, escalate, resolve, request approval, approve and reject are page operations. No agent can call them.
+- Eight agent tools (list_incidents, get_incident, get_pipeline_run, list_peer_capabilities, record_investigation_plan, compose_peer_request, record_peer_response, record_model_summary) plus one partner tool (Testing).
+- Peer registry. A partner is contacted only after the visitor answers a dialog that lists the origins (DV-D10), and again on the runtime's own consent card.
+- Request composer, shared validator, quarantine of invalid or hostile answers, deadline with late-answer handling, evidence set with a SHA-256 snapshot, RCA that keeps verified facts, findings, assumptions and predictions apart.
+- Two investigation paths: a local rule-based one that contacts nobody (not AI), and the assistant path (needs the visitor's key).
+- Approval gate: approveAndRollback is the only path to the simulated rollback. It needs a trusted click, an approved, unexpired, unused record bound to the incident, the recommendation and the evidence hash. The rollback is registered irreversible and is in no agent tool list.
+- Standalone mode: with every peer unreachable the site still works and reports a partial result naming each missing input.
+
+2. CHECK RESULTS (files are docs/validation/2026-12-18-<name>.txt)
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Offline suite (runtime equals upstream blobs at be495ff, shared copies, schema module, repo checks, official build --check, 79 unit tests, mutation) | 7 of 7 steps exit 0 | devops-site-checks |
+| 2 | DevOps unit and component tests | 46 passed, 0 failed | devops-unit |
+| 3 | Mutation checks (15 safeguards, each removal makes a test fail) | 15 of 15 caught, files restored | devops-mutation |
+| 4 | Testing site suite and mutation, rerun to confirm nothing regressed | 8 of 8 steps exit 0; 5 of 5 caught | testing-site-checks-phase3, testing-mutation-phase3 |
+| 5 | Repository checks (banned APIs, secrets, placeholders, stubs, third-party URLs) | exit 0, 96 source files, 336 files | devops-repo-checks |
+| 6 | Official build_network.mjs --check (reference at be495ff) | exit 0, 4 explained warnings | devops-build-check |
+| 7 | Same check with the CURRENT upstream script (0cd82ff) | exit 0, same 4 warnings | devops-build-check-upstream |
+| 8 | Deployed header and conformance checks HT-1 to HT-10 | 25 passed, 0 failed | devops-deployed-ht |
+| 9 | Files that must not be public (debug file, tests, .wrangler, .git, .env, .gitkeep, package.json) | 12 paths, all 404 | devops-deployed-absent |
+| 10 | Real Chrome, local, scripted router: full flow | 40 passed, 0 failed | devops-e2e-local |
+| 11 | Real Chrome, local, visitor declines the partner consent card | 37 passed, 0 failed | devops-e2e-decline |
+| 12 | Real Chrome on the deployed page (no router) | 29 passed, 0 failed | devops-e2e-deployed |
+| 13 | Official Stage One check_site.mjs, upstream 0cd82ff6903be79df42efb6abe1b42741f71594b, no key | Result: PASS, exit 0. P2 (real model) SKIPPED. P4 INFO. P5 PASS. | devops-stage1-official |
+| 14 | Runtime copy against upstream main | 33 of 39 files identical, 6 differ, not updated | devops-runtime-vs-upstream |
+| 15 | Secret-shape scan of the uploaded folder (95 files) | 0 matches | devops-secret-scan-upload |
+| 16 | Secret-shape scan of the whole git history (32 commits) | 6 matches, all the fake key sk-test-not-a-real-key | devops-secret-scan-history |
+| 17 | Content policy false positives (DV-D7) | 8 samples as expected | devops-content-policy-probe |
+| 18 | Earlier runs on 9179685, recovered | e2e 40, 37, 29 passed; Stage One PASS | devops-recovered-*-9179685 (historical only) |
+
+3. SECURITY RECONFIRMED AT THE FINAL IMPLEMENTATION
+- The rollback cannot run with no record, a pending, rejected, expired, used or mismatched record, changed evidence, a second click, two clicks at once, or an untrusted call: unit test names AC-devops-site-8.1 to 8.6, rows 2 and 10. Removing each guard fails a test: row 3.
+- The rollback is irreversible, absent from actions.agentTools and from every agent tool list: unit test AC-devops-site-8.5, mutation check, and a browser check that no rollback or approval tool was offered in any of 13 model requests (row 10).
+- A script-dispatched Approve click opens no dialog and runs nothing; a real click opens the irreversible-action dialog, and declining changes nothing (row 10).
+- No partner request before the visitor answers: unit test, rows 10 to 12, and Stage One P5 (the check said no and the page sent nothing).
+- Hostile peer answers and a hostile log line: quarantined or withheld, shown only as escaped text, no status or approval changed (unit tests INJ-1, INJ-3, INJ-5, INJ-6; browser INJ-3).
+- The model key reaches only the model router (unit test SEC-23, Stage One P6, browser check).
+- The page CSP was not widened. No security control was weakened.
+
+4. DECISIONS (docs/decisions.md section 10)
+DV-D1 to DV-D11. Applied from the entrant on 2026-12-18: strict approve_action kept with false positives documented (DV-D7); compose_peer_request stays write and the steering line was fixed (DV-D4); the reserved Pages projects accepted.
+
+5. WARNINGS FROM THE OFFICIAL TOOLS, EXPLAINED (DV-D6)
+No cruse block; instructions do not name the Testing partner (AC-devops-site-4.1 forbids hardcoded peer names); allowed_peers lists the repo and tasks origins with no agent tool yet.
+
+6. OPEN RISKS AND ITEMS FOR THE ENTRANT
+1. BYOK-1 open. Live AI on the DevOps site has never run. A live model may call tools differently from the scripted router (the build warns about this, DV-D6), may trip the strict content policy on plain wording (DV-D7), and may alter a relayed answer (contract O-2, A-1).
+2. Stage One P2 skipped (no CONFORMANCE_* key). Do not claim the real model request passed.
+3. The runtime copy differs from upstream main in 6 files, including a 90 second per-call deadline. Update all sites together before submission and rerun everything (DV-D9). Until then SEC-27 and contract O-3 stay UNVERIFIED.
+4. Repo and Tasks sites do not exist. Their Pages projects are reserved and empty. The DevOps page shows them unreachable and the investigation ends partial.
+5. SEC-20-cleanup: remove the two temporary callerOrigins from the Testing bridge before submission (127.0.0.1:8101 and deliveryos-spike-pages.pages.dev), then rebuild, rerun and redeploy Testing.
+6. The Testing site serves /.gitkeep (200, empty file). Whether its tests folder is served was not measured. It was deployed the old way; the DevOps upload now uses tools/stage-deploy.mjs.
+7. H-2a: Direct Upload projects cannot later be switched to Git integration without delete and recreate. Never delete or recreate a project without the entrant.
+8. Keyboard and screen-reader checks on the DevOps pages: NOT TESTED.
+9. The delivery health score and the visitor scripted mode are not built (DV-D2).
+10. Commits are local only. The licence for our own code is still deferred.
+11. The shell tool failed twice during Phase 3 and recovered after restarts. A cleanup step once ran out of order and moved evidence files to a scratch folder; they were recovered and are kept as devops-recovered-*.
+12. Earlier open items are unchanged: RULES-1, Otari credits yes or no, H-4, Q7 and Q5a unposted, Q1, Q3 and Q4 unanswered.

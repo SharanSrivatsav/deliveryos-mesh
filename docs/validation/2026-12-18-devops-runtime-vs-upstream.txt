@@ -1,0 +1,309 @@
+Our DevOps site runtime copy compared with current official upstream main (decision D-4, DV-D9)
+Result in one line: 33 of 39 runtime files are identical to upstream main 0cd82ff. 6 differ: llm.js, runner.js, README.md, engine.js, remote.js, mcp.js. Nothing is missing or extra. Our copy equals the official skill at be495ff (check-runtime exit 0, 39 files, 0 problems).
+Note: the first listing below compares working-tree files and reports all 39 as different. That is a line-ending artefact (the scratch clone on Windows checked files out with CRLF). The blob-id comparison in the second listing is the valid one.
+
+===== 1. working-tree comparison (INVALID because of CRLF; kept only so the output is complete)
+Runtime comparison: our DevOps site copy against current upstream main
+time (UTC): 2026-12-18T14:27:21.8489529Z ; node v24.18.0
+working directory: C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest (scratch shallow clone outside the repository; reference/ not touched)
+command: git fetch --depth 1 origin main ; git checkout -q FETCH_HEAD
+fetch output: From https://github.com/cognizant-ai-labs/agentic-web |  * branch            main       -> FETCH_HEAD
+checkout output: 
+upstream HEAD: 0cd82ff6903be79df42efb6abe1b42741f71594b
+upstream HEAD date: 2026-12-17T16:05:49-08:00
+upstream runtime dir: C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime
+our runtime dir: d:\deliveryos-mesh\sites\deliveryos-devops\runtime
+files upstream: 39 ; files ours: 39
+only upstream: 0 
+only ours: 0 
+files with different content: 39 action-bridge.js; action-transport.js; actions.js; byok.js; cruse-render.js; cruse.js; discovered-actions.js; engine.js; enter-key.js; execution-stream.js; form-actions.js; hocon.js; in-use-line.js; index.js; kernel.js; langchain-runner.mjs; LICENSE.txt; llm.js; mcp.js; model.js; openrouter-connect.js; otari-connect.js; provider-error.js; provider-http-error.js; README.md; remote.js; runner.js; sandbox-worker.js; sandbox.js; trace.js; trusted-types.js; turn-control.js; turn-status.js; ui.js; web-crypto.js; generated\agent-runner.bundle.js; generated\graph.gen.mjs; generated\sly_data.gen.mjs; generated\validation.gen.mjs
+last upstream commit touching skills/agentify-website/runtime: unknown on a shallow clone (depth 1)
+
+===== 2. git blob-id comparison (VALID)
+Runtime comparison by git blob id (independent of line-ending conversion in a working tree)
+time (UTC): 2026-12-18T14:27:46.9367348Z
+command A: git -C C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest ls-tree -r HEAD skills/agentify-website/runtime
+command B: git -C d:\deliveryos-mesh ls-tree -r HEAD sites/deliveryos-devops/runtime
+upstream HEAD: 0cd82ff6903be79df42efb6abe1b42741f71594b
+our repo HEAD: 9179685484aececdd6c253ae413813cf3d5329f7
+blobs upstream: 39 ; blobs ours: 39
+missing from ours: 0 
+extra in ours: 0 
+different blob: 6 llm.js; runner.js; README.md; engine.js; remote.js; mcp.js
+
+===== 3. size of the six differences
+Size of the six differences (git diff --no-index --ignore-space-at-eol --numstat, ours then upstream main 0cd82ff)
+time (UTC): 2026-12-18T14:28:11.4524650Z
+llm.js : added/removed = warning: in the working copy of 'C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime\llm.js', CRLF will be replaced by LF the next time Git touches it 4	2	"d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\llm.js" => "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\llm.js"
+runner.js : added/removed = warning: in the working copy of 'C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime\runner.js', CRLF will be replaced by LF the next time Git touches it 91	2	"d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\runner.js" => "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\runner.js"
+README.md : added/removed = warning: in the working copy of 'C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime\README.md', CRLF will be replaced by LF the next time Git touches it 16	1	"d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\README.md" => "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\README.md"
+engine.js : added/removed = warning: in the working copy of 'C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime\engine.js', CRLF will be replaced by LF the next time Git touches it 22	14	"d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\engine.js" => "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\engine.js"
+remote.js : added/removed = warning: in the working copy of 'C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime\remote.js', CRLF will be replaced by LF the next time Git touches it 2	2	"d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\remote.js" => "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\remote.js"
+mcp.js : added/removed = warning: in the working copy of 'C:\Users\VICTUS\AppData\Local\Temp\agentic-web-latest\skills\agentify-website\runtime\mcp.js', CRLF will be replaced by LF the next time Git touches it 3	1	"d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\mcp.js" => "C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\mcp.js"
+
+upstream commit log for these files is unavailable (depth 1 clone).
+
+===== 4. the six differences, unified diff with one line of context (ours is a/, upstream is b/)
+===== llm.js
+diff --git "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\llm.js" "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\llm.js"
+index 1e210af..5d24eff 100644
+--- "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\llm.js"
++++ "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\llm.js"
+@@ -167,6 +167,8 @@ export class LlmClient {
+       const friendlyError = ProviderError.friendly(err, this.baseUrl);
+-      if (err?.name === "AbortError" && signal?.aborted) {
++      // Trace a stopped call by why its signal stopped it, whatever error the client gave:
++      // steering stops it with an AbortError, the message's deadline with a TimeoutError.
++      if (signal?.aborted && signal.reason?.name === "AbortError") {
+         this.trace?.end(span, { status: "steered", interrupted: true });
+       } else {
+-        this.trace?.fail(span, friendlyError);
++        this.trace?.fail(span, signal?.aborted ? signal.reason : friendlyError);
+       }
+===== remote.js
+diff --git "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\remote.js" "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\remote.js"
+index ad2ea7e..8f18a83 100644
+--- "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\remote.js"
++++ "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\remote.js"
+@@ -9,3 +9,3 @@ export async function fetchManifest(originUrl) {
+   const url = `${base}/agent-manifest.json`;
+-  const resp = await fetch(url);
++  const resp = await fetch(url, { credentials: "omit" }); // public file: send no cookies
+   if (!resp.ok) throw new Error(`manifest fetch ${resp.status} for ${url}`);
+@@ -16,3 +16,3 @@ export async function fetchManifest(originUrl) {
+ export async function fetchText(url) {
+-  const resp = await fetch(url);
++  const resp = await fetch(url, { credentials: "omit" }); // public file: send no cookies
+   if (!resp.ok) throw new Error(`fetch ${resp.status} for ${url}`);
+===== mcp.js
+diff --git "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\mcp.js" "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\mcp.js"
+index 7375088..50f28bf 100644
+--- "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\mcp.js"
++++ "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\mcp.js"
+@@ -1,2 +1,3 @@
+ // mcp.js ÔÇö an MCP (Model Context Protocol) client.
++// Changed by agentic-web. See README.md in this folder for what changed.
+ //
+@@ -37,3 +38,4 @@ export class McpClient {
+ 
+-      const resp = await fetch(this.url, { method: "POST", headers, body: JSON.stringify(body) });
++      // The peer policy saw only this.url, so a redirect fails instead of reaching another origin.
++      const resp = await fetch(this.url, { method: "POST", headers, body: JSON.stringify(body), redirect: "error" });
+       const sid = resp.headers.get("Mcp-Session-Id");
+===== engine.js
+diff --git "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\engine.js" "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\engine.js"
+index 41aaf18..6d244ff 100644
+--- "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\engine.js"
++++ "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\engine.js"
+@@ -12,3 +12,3 @@ import { TraceBus } from "./trace.js";
+ import { fetchManifest, fetchText, resolveUrl, RemoteRegistry } from "./remote.js";
+-import { runAgent, toolFailure } from "./runner.js";
++import { DeadlineClock, runAgent, toolFailure } from "./runner.js";
+ import { McpClient } from "./mcp.js";
+@@ -43,3 +43,3 @@ export async function isPublishedMockRouter(router, fetchImpl = fetch) {
+     const url = new URL(router);
+-    const response = await fetchImpl(`${url.origin}/agent-manifest.json`, { cache: "no-store" });
++    const response = await fetchImpl(`${url.origin}/agent-manifest.json`, { cache: "no-store", credentials: "omit" });
+     if (!response.ok) return false;
+@@ -163,4 +163,5 @@ export class Engine {
+   // confirmation or the link prompt. The time one is open is the visitor's, not the
+-  // agents': it moves the message's deadline on by as long. They are shown one at a
+-  // time, in the order asked, so no time is counted twice.
++  // agents': it moves the message's deadline on by as long, and the deadline's clock
++  // stops meanwhile, so a model call that runs during it is not stopped for it. They are
++  // shown one at a time, in the order asked, so no time is counted twice.
+   askVisitor(ask, composition = null) {
+@@ -168,2 +169,3 @@ export class Engine {
+       const shownAt = Date.now();
++      composition?.clock?.pause();
+       try {
+@@ -172,2 +174,3 @@ export class Engine {
+         if (Number.isFinite(composition?.deadline)) composition.deadline += Date.now() - shownAt;
++        composition?.clock?.resume();
+       }
+@@ -296,3 +299,3 @@ export class Engine {
+     try {
+-      const resp = await fetch(resolveUrl(base, "/links.json"), { cache: "no-store" });
++      const resp = await fetch(resolveUrl(base, "/links.json"), { cache: "no-store", credentials: "omit" });
+       if (!resp.ok) return {};
+@@ -575,2 +578,13 @@ export class Engine {
+     _turnControl?.attach(this.trace, runSpan);
++    const composition = {
++      remoteCalls: 0,
++      peerCalls: new Map(),
++      maxRemoteCalls: 4,
++      maxCallsPerPeer: 1,
++      agentCalls: 0,
++      maxAgentCalls: 24,
++      deadline: Date.now() + 90_000,
++    };
++    // The message's model calls, here and in partner networks, stop at its deadline.
++    composition.clock = new DeadlineClock(composition);
+     try {
+@@ -588,11 +602,3 @@ export class Engine {
+         turnControl: _turnControl,
+-        composition: {
+-          remoteCalls: 0,
+-          peerCalls: new Map(),
+-          maxRemoteCalls: 4,
+-          maxCallsPerPeer: 1,
+-          agentCalls: 0,
+-          maxAgentCalls: 24,
+-          deadline: Date.now() + 90_000,
+-        },
++        composition,
+       });
+@@ -620,2 +626,4 @@ export class Engine {
+       throw err;
++    } finally {
++      composition.clock.end();
+     }
+===== runner.js
+diff --git "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\runner.js" "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\runner.js"
+index c53bc61..35aa000 100644
+--- "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\runner.js"
++++ "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\runner.js"
+@@ -99,2 +99,83 @@ export function consumeAgentBudget(composition, now = Date.now()) {
+ 
++// What the visitor reads when a message's 90 seconds run out before its agents finish.
++export const OUT_OF_TIME = "The agents did not finish within the 90 seconds each message gets. Try again, or if your AI model is slow, choose a faster one in ÔÜÖ AI model settings.";
++
++// The message's deadline as a signal for its model calls, on this site and in partner
++// networks. It aborts when the agents' 90 seconds are up, so a model call still running
++// stops there and a later one fails at once. The time the visitor spends on a dialog is
++// theirs: Engine.askVisitor pauses the clock while one is open, moves the deadline on by
++// as long, and resumes it.
++export class DeadlineClock {
++  constructor(composition) {
++    this.composition = composition;
++    this.controller = new AbortController();
++    this.signal = this.controller.signal;
++    this.timer = null;
++    this.ended = false;
++    this.resume();
++  }
++
++  // Run the clock to the deadline, or abort the signal if the deadline has passed.
++  resume() {
++    this.pause();
++    if (this.ended || this.signal.aborted) return;
++    const left = this.composition.deadline - Date.now();
++    if (left > 0) this.timer = setTimeout(() => this.resume(), left);
++    else this.controller.abort(new DOMException(OUT_OF_TIME, "TimeoutError"));
++  }
++
++  // Stop the clock, as while the visitor has a dialog open.
++  pause() {
++    clearTimeout(this.timer);
++    this.timer = null;
++  }
++
++  // The message is done. Stop for good, so no timer outlives it.
++  end() {
++    this.ended = true;
++    this.pause();
++  }
++}
++
++// Run one model call within the message's deadline. Its signal aborts at the deadline,
++// together with steering's for the top front agent, and a call that would start after
++// the deadline fails at once. A call stopped at the deadline fails with the reason,
++// whatever error its client gives for an aborted request. Both runners call their model
++// through this; the LangChain runner gets it as helpers.runInterruptibleModelCall.
++export function runModelCallInTime(composition, turnControl, invoke) {
++  const deadline = composition?.clock?.signal;
++  if (!deadline) return runInterruptibleModelCall(turnControl, invoke);
++  return runInterruptibleModelCall(turnControl, async (steering) => {
++    deadline.throwIfAborted();
++    const either = steering ? eitherSignal(steering, deadline) : null;
++    try {
++      return await invoke(either ? either.signal : deadline);
++    } catch (error) {
++      throw deadline.aborted ? deadline.reason : error;
++    } finally {
++      either?.release();
++    }
++  });
++}
++
++// A signal that aborts when either of two does, with that one's reason, and a function
++// that stops it following them once the call is over. AbortSignal.any does the first,
++// but Safari has it only from 17.4, and iPhones that stop at iOS 16 never get it.
++function eitherSignal(a, b) {
++  const either = new AbortController();
++  const follow = () => either.abort(a.aborted ? a.reason : b.reason);
++  if (a.aborted || b.aborted) follow();
++  else {
++    a.addEventListener("abort", follow, { once: true });
++    b.addEventListener("abort", follow, { once: true });
++  }
++  return {
++    signal: either.signal,
++    release: () => {
++      a.removeEventListener("abort", follow);
++      b.removeEventListener("abort", follow);
++    },
++  };
++}
++
+ // Rough per-1M-token prices [input, output] for cost estimates. Approximate.
+@@ -659,3 +740,4 @@ export async function runAgent(ctx, agentName, userText, parentSpan, chain) {
+       buildToolTable, dispatchToolCall, executeToolCalls, schemaFor, argsToText,
+-      applyPendingSteering, runInterruptibleModelCall,
++      applyPendingSteering,
++      runInterruptibleModelCall: (turnControl, invoke) => runModelCallInTime(ctx.composition, turnControl, invoke),
+     })
+@@ -703,2 +785,3 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
+     let finalText = "";
++    let answered = false;
+     for (let step = 0; step < maxSteps; step++) {
+@@ -708,3 +791,3 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
+       const onContentDelta = isTopFrontMan ? (t) => ctx.onAnswerDelta?.(t) : undefined;
+-      const attempt = await runInterruptibleModelCall(isTopFrontMan ? ctx.turnControl : null, (signal) =>
++      const attempt = await runModelCallInTime(ctx.composition, isTopFrontMan ? ctx.turnControl : null, (signal) =>
+         llm.chat({ model, messages, tools: toolSchemas, origin, parentSpan: agentSpan, onContentDelta, signal }));
+@@ -721,2 +804,3 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
+         finalText = res.content;
++        answered = true;
+         break;
+@@ -736,2 +820,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
+     }
++    // A model that called tools on every step never answered. Fail, so the caller does
++    // not take an empty answer for one.
++    if (!answered) {
++      throw new Error(`Agent ${agentName} used all ${maxSteps} of its steps on tool calls and gave no answer.`);
++    }
+ 
+===== README.md
+diff --git "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\README.md" "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\README.md"
+index 1fe3390..1310fdc 100644
+--- "a/d:\\deliveryos-mesh\\sites\\deliveryos-devops\\runtime\\README.md"
++++ "b/C:\\Users\\VICTUS\\AppData\\Local\\Temp\\agentic-web-latest\\skills\\agentify-website\\runtime\\README.md"
+@@ -126,3 +126,6 @@ Edited files. Each one has a line near its top saying that it was changed:
+   A tool call streamed with no arguments goes back to the model with `"{}"`, not an
+-  empty string, which a provider can reject as malformed JSON.
++  empty string, which a provider can reject as malformed JSON. The trace shows a stopped
++  model call by why it stopped, whatever error the client gave: as steered when the
++  visitor's new message stopped it, otherwise as failed with the reason, such as the
++  message's 90 seconds running out.
+ - `model.js` adds `isPublishedModel`, the panel's model check. It ignores a `models/`
+@@ -135,2 +138,5 @@ Edited files. Each one has a line near its top saying that it was changed:
+   visitor's. The name is decoded, so `my%20net` finds the network `my net`.
++  It fetches a site's `agent-manifest.json` and network files with `credentials: "omit"`,
++  so they go without cookies, as `engine.js` does for `links.json` and for the manifest it
++  reads to check a saved router.
+ - `engine.js`, `ui.js` and `in-use-line.js` also support a publisher-funded router; see
+@@ -141,2 +147,4 @@ Edited files. Each one has a line near its top saying that it was changed:
+   also escapes the provider links, the theme's logo address and the log's event names.
++- `mcp.js` does not follow a redirect from an MCP server. The peer policy is checked on
++  the server's listed URL only, so the call fails instead of reaching another origin.
+ - `actions.js`, `action-transport.js`, `runner.js`, `engine.js` and `ui.js` carry
+@@ -149,2 +157,9 @@ Edited files. Each one has a line near its top saying that it was changed:
+   The calling agent still reads `Error from <host>: ...` (`toolFailure`).
++- `engine.js` and `runner.js` hold every model call to the message's 90 seconds, on this
++  site and in a partner network (`DeadlineClock`). A call still running when they pass is
++  stopped, one that would start after them fails at once, and the message fails with the
++  reason. The clock stops while the visitor has a dialog open. An agent whose model calls
++  tools on every step until its steps run out fails, instead of giving an empty answer. The
++  LangChain runner (`?runner=langchain`) still gives the empty answer: its loop is in the
++  prebuilt `generated/agent-runner.bundle.js`.

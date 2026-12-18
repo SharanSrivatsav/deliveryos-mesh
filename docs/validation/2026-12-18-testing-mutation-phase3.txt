@@ -1,0 +1,15 @@
+DeliveryOS Testing mutation checks
+start (UTC): 2026-12-18T14:44:11.3208068Z ; node v24.18.0
+working directory: d:\deliveryos-mesh
+command: node tools/mutation-check.mjs testing
+tested commit: 2386883 ; working tree dirty: False
+exit code: 0
+output:
+
+baseline green | mutation CAUGHT | Testing withholds a test name that the content policy flags (INJ-4) (failing: AC-testing-site-3.3 INJ-4: the flagged test name is withheld from findings, and the response is still valid; AC-testing-site-3.3 INJ-4: the flagged test name is withheld from findings, and the response is still valid)
+baseline green | mutation CAUGHT | Testing checks its own response before returning it (fail closed) (failing: SECURITY fails closed: a response that fails its own validation is never returned; SECURITY fails closed: a response that fails its own validation is never returned)
+baseline green | mutation CAUGHT | The shared validator applies the content policy (S-11) (failing: AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined; AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined)
+baseline green | mutation CAUGHT | The shared validator checks the responder identity (S-6) (failing: AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected; AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected)
+baseline green | mutation CAUGHT | The strict JSON scanner rejects duplicate keys (S-3) (failing: AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected; AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected)
+after restoring every file the tests are green
+all 5 safeguards are covered by a test that fails when the safeguard is removed.

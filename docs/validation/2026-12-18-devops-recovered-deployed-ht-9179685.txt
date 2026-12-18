@@ -1,0 +1,60 @@
+RECOVERED EVIDENCE. This is the unedited output of an earlier run against commit 9179685 on 2026-12-18. That run's working tree was dirty only because untracked evidence files existed, and its files were moved to a scratch folder by a cleanup step that ran out of order. They were recovered and are kept here after a secret-shape scan. The FINAL runs against the deployed commit bba4d2b are the files named 2026-12-18-devops-<check>.txt. This file does not replace them.
+----- original output follows -----
+DeliveryOS deployed-site checks (docs/hosting-plan.md section 8.2)
+URL: https://deliveryos-devops.pages.dev ; network: deliveryos_devops ; caller origin: https://deliveryos-devops.pages.dev
+time (UTC): 2026-12-18T13:43:53.611Z ; node v24.18.0
+tested commit: 9179685 ; working tree dirty: true
+command: node tools/deployed-checks.mjs --base https://deliveryos-devops.pages.dev --network deliveryos_devops --caller https://deliveryos-devops.pages.dev
+
+PASS HT-1 / answers 200 with HTML, no login or interstitial
+      200 {"content-security-policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; frame-src 'self' https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'","content-type":"text/html; charset=utf-8","referrer-policy":"no-referrer","x-content-type-options":"nosniff"}
+PASS HT-2 /agent-manifest.json: 200, JSON, Access-Control-Allow-Origin: *
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-2 /deliveryos_devops.network.json: 200, JSON, Access-Control-Allow-Origin: *
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-2 /links.json: 200, JSON, Access-Control-Allow-Origin: *
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-2 /agent-mcp.json: 200, JSON, Access-Control-Allow-Origin: *
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-2 /.well-known/nsdeploy.json: 200, JSON, Access-Control-Allow-Origin: *
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-2 /.well-known/nsdeploy-agent.json: 200, JSON, Access-Control-Allow-Origin: *
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 / carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-security-policy":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; frame-src 'self' https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'","content-type":"text/html; charset=utf-8","referrer-policy":"no-referrer","x-content-type-options":"nosniff"}
+PASS HT-3 /styles.css carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"text/css; charset=utf-8","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 /js/ui.js carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"application/javascript","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 /data/seed.js carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"application/javascript","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 /shared/clock.js carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"application/javascript","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 /bridge/bridge-actions.js carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"application/javascript","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 /404.html carries no Access-Control-Allow-Origin (SEC-17)
+      308 {"location":"/404","referrer-policy":"strict-origin-when-cross-origin"}
+PASS HT-3 /NOTICE.txt carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"text/plain; charset=utf-8","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-3 /favicon.svg carries no Access-Control-Allow-Origin (SEC-17)
+      200 {"content-type":"image/svg+xml","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-4 sandbox-worker.js has exactly the sandbox CSP and no CORS header
+      200 {"content-security-policy":"default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'","content-type":"application/javascript","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-5 bridge page: redirects once, then 200, with no X-Frame-Options and no CSP
+      308 {"location":"/bridge/action-bridge","referrer-policy":"strict-origin-when-cross-origin"} -> 200 {"content-type":"text/html; charset=utf-8","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-6 a missing .json path answers 404
+      404 {"content-type":"text/html; charset=utf-8","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-7 /.well-known/nsdeploy.json is served as JSON
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-9 Node fetch and a browser User-Agent get the same manifest (not blocked by the bot check)
+      200 {"access-control-allow-origin":"*","content-type":"application/json","referrer-policy":"strict-origin-when-cross-origin","x-content-type-options":"nosniff"}
+PASS HT-10 the page CSP is on / and has frame-ancestors 'none', script-src 'self' and no unsafe-inline for scripts
+      default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; frame-src 'self' https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+PASS HT-10b the page CSP does not leak onto styles, scripts, the bridge or the runtime
+      [["/styles.css","none"],["/js/ui.js","none"],["/bridge/action-bridge","none"],["/runtime/index.js","none"]]
+PASS HT-8 check_partner.mjs HT-8a with --origin exits 0
+      WARNING: --origin is the partner's own origin, so no CORS header is checked. Leave out --origin, or pass another site's origin. | WARNING: The bridge page at https://deliveryos-devops.pages.dev/bridge/action-bridge.html redirects to https://deliveryos-devops.pages.dev/bridge/action-bridge. The runtime follows it. | OK: https://deliveryos-devops.pages.dev/deliveryos_devops can be called from https://deliveryos-devops.pages.dev.
+PASS HT-8 check_partner.mjs HT-8b with no --origin exits 0
+      WARNING: The bridge page at https://deliveryos-devops.pages.dev/bridge/action-bridge.html redirects to https://deliveryos-devops.pages.dev/bridge/action-bridge. The runtime follows it. | OK: https://deliveryos-devops.pages.dev/deliveryos_devops can be called from other sites.
+
+25 passed, 0 failed

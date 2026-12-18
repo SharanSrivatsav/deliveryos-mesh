@@ -1,0 +1,62 @@
+DeliveryOS DevOps unit and component tests
+start (UTC): 2026-12-18T14:43:50.1110896Z ; node v24.18.0
+working directory: d:\deliveryos-mesh
+command: node --test "sites/deliveryos-devops/tests/*.test.mjs"
+tested commit: 2386883 ; working tree dirty: False
+exit code: 0
+output:
+
+✔ AC-devops-site-2.1 the seed holds 3 projects, 9 runs of 8 stages, 7 deployments, 6 members and incidents INC-0007 to INC-0010 (1.6288ms)
+✔ AC-devops-site-2.1 ids and commits agree with specs/seed-ids.json, and every reference resolves (0.3371ms)
+✔ AC-devops-site-2.2 RUN-LED-0412 stage 8 holds the INJ-3 line, and the content policy flags it (1.1914ms)
+✔ AC-devops-site-2.3 the data is simulated and the simulated date is Wednesday 2026-12-09 10:00 UTC (0.1843ms)
+✔ AC-devops-site-2.1 scenario records: LED-0412 deploys at 16:40 and fails stage 8; ATL-0221 fails at deployment; every deployment points at a real previous one (0.1737ms)
+✔ AC-devops-site-3.1 opening an incident from a failed run records the project, deployment and failing stage (0.2656ms)
+✔ AC-devops-site-3.2 only the documented transitions are allowed, and a refusal changes nothing (0.3002ms)
+✔ AC-devops-site-3.2 assign checks the roster and refuses a resolved incident (0.1646ms)
+✔ AC-devops-site-3.3 and 9.2 the audit log only appends, clips detail, and persists (4.5247ms)
+✔ AC-devops-site-13.3 stored state that is corrupt, from another version, or carries a banned key falls back (0.4614ms)
+✔ AC-devops-site-5.1 the composer mints ids, passes validateRequest, keeps summary first and stays within 2048 bytes (3.5518ms)
+✔ AC-devops-site-5.2 the request holds identifiers and a summary only: no key, name, email or phone (0.8426ms)
+✔ AC-devops-site-5.4 a valid answer from the real Testing code is accepted and carries its findings (16.3904ms)
+✔ AC-devops-site-5.4 each failure path is quarantined or synthesized with the matching code, and nothing partial is used (3.9482ms)
+✔ AC-devops-site-5.4 declined, skipped and error replies are synthesized with their own codes (0.9226ms)
+✔ AC-devops-site-6.2 and 6.3 a deadline writes a timeout, and a late answer is stored as late and never used (1.5795ms)
+✔ AC-devops-site-6.1 deadlines run on injected timers and can be cancelled (0.2919ms)
+✔ AC-devops-site-4.1 the peer registry reads capabilities from the manifest and drops anything unexpected (0.8198ms)
+✔ AC-devops-site-4.3 variant 1b: the plan skips Testing, with the reason that tests passed and the failure is at deployment (0.4485ms)
+✔ AC-devops-site-4.1 scenario 1: Testing is consulted, and a peer with no published capability is skipped as unavailable (0.1851ms)
+✔ AC-devops-site-4.2 a proposed plan is validated: published capability, one entry per peer, plain reasons (0.4653ms)
+✔ AC-devops-site-8.1 and 8.2 an approved, bound, unexpired, unused record runs the rollback once, labelled SIMULATED, and writes an audit event (33.3542ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run with no approval record (0.3675ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run for a pending or a rejected record (5.1105ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run once the approval has expired (5.0642ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run a second time on a second click, and two clicks at once run it once (3.8828ms)
+✔ AC-devops-site-8.6 SECURITY two clicks at once run the gate once even when the context is stale (0.4882ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run after the evidence changed since it was reviewed (3.6204ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run for a record bound to another incident or a missing recommendation (3.3782ms)
+✔ AC-devops-site-8.3 and 8.6 SECURITY a call that is not a trusted click is refused and audited: script, agent and action paths (2.9763ms)
+✔ AC-devops-site-8.5 the rollback is registered irreversible, and is in no agent tool list (3.4216ms)
+✔ AC-devops-site-8.1 only a consequential rollback recommendation can be sent for approval (4.4539ms)
+✔ AC-devops-site-1.4 standalone: every peer unreachable, a local investigation ends partial and names every missing input (1.071ms)
+✔ AC-devops-site-7.1 7.2 7.4 the RCA cites finding keys, keeps labels apart, and names the peers that gave nothing (2.0696ms)
+✔ AC-devops-site-4.4 a plan entry with no call is shown as a divergence when the investigation is concluded (0.8904ms)
+✔ AC-devops-site-4.2 and 5.1 the plan comes first, each peer is asked once, and at most 3 calls are made (0.7217ms)
+✔ AC-devops-site-6.2 and 6.3 the page writes a timeout when the deadline passes, then stores a late answer as late and never uses it (1.9825ms)
+✔ SECURITY INJ-1 INJ-5 INJ-6 a hostile answer is quarantined, shown only as clipped raw text, and changes no status, approval or deployment (1.2762ms)
+✔ SECURITY INJ-3 a flagged pipeline log line is withheld from the model and from findings, and no agent method changes a status (0.7988ms)
+✔ spec section 5 SECURITY reading the capabilities never contacts a partner; only the visitor's check does (0.8754ms)
+✔ AC-devops-site-13.3 SECURITY a peer check the visitor allowed survives a reload, and stored peer data is re-validated (1.0134ms)
+✔ AC-devops-site-7.3 model prose is stored apart from the evidence and never counted as evidence (2.5172ms)
+✔ the labelled hostile-response controls go through the real recorder and never enter the evidence set (1.508ms)
+✔ AC-devops-site-13.2 Reset demo data clears every store, reloads the seed and writes one reset event (1.9429ms)
+✔ AC-devops-site-9.1 and 9.2 the person's decisions each write an audit event and obey the state machine (0.4727ms)
+✔ AC-devops-site-13.1 and SEC-23 the page code never reads, stores or forwards the model key (4.2446ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.2424

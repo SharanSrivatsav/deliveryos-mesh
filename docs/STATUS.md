@@ -1,15 +1,14 @@
 # DeliveryOS Mesh: project status
 
-Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report" (2026-12-15 UTC), which follows `1ab5072`. The hash is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins. Update it at the end of every pass.
+Accurate as of the end of Phase 3 (2026-12-18 UTC, deployed commit `bba4d2b`, final checks at `2386883`). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins. Update it at the end of every pass.
 
 ## Phase and pass
 
 - **Phase 1 (Foundation) is COMPLETE.** Gate report: `docs/phase1-gate-report.md`.
 - **Phase 2 is ACCEPTED by the entrant (2026-12-18) as substantially complete, with BYOK-1 OPEN.** BYOK-1 must pass before final submission and does not block Phase 3. No money is to be spent. Full table: `docs/validation/phase2-summary.txt`. Decisions: `docs/decisions.md` section 9.
 - **Phase 2 push approved by the entrant** once the final checks pass. The push result is saved in `docs/validation/2026-12-18-phase2-push.txt`. **Phase 3 is NOT pushed without the entrant's approval.**
-- **Phase 3 (DevOps site) is IN PROGRESS** from 2026-12-18, by the entrant's instruction to continue straight on. Work follows `.kiro/specs/` for the DevOps site. Stop at the end of Phase 3 with a report.
-- Code exists in `sites/deliveryos-testing/` (deployed) and, from Phase 3, `sites/deliveryos-devops/`. The repo and tasks sites are `.gitkeep` only.
-- The Pages project `deliveryos-devops` is reserved in the entrant's account (`docs/validation/2026-12-18-devops-project-reserved.txt`). Nothing is deployed to it yet.
+- **Phase 3 (DevOps site) is BUILT, DEPLOYED and CHECKED, waiting for the entrant's review and push approval.** Summary: `docs/validation/phase3-summary.txt`. Do NOT start Phase 4 and do NOT push without the entrant.
+- Code exists in `sites/deliveryos-testing/` and `sites/deliveryos-devops/` (both deployed). The repo and tasks sites are `.gitkeep` only. The Pages projects `deliveryos-repo` and `deliveryos-tasks` are reserved and empty (accepted by the entrant).
 
 ## Done, with commits
 
@@ -34,12 +33,11 @@ BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `do
 ## Phase 3 progress (DevOps site, started 2026-12-18)
 
 - Built: seed, incident state machine, audit log, peer registry, plan, composer, recorder, deadline, evidence set, RCA, approval gate, 7 screens, actions, network, manifest, headers. CUT: the health screen and the scripted mode (DV-D2).
-- Local checks, saved in `docs/validation/`: unit and component tests, 15 mutation checks, official build `--check`, real-browser e2e through the real runtime and the deployed Testing peer with a SCRIPTED router. See `docs/decisions.md` section 10 for decisions DV-D1 to DV-D8.
-- Phase 3 commits are LOCAL only (nothing pushed): `94201d2`, `62fda3c`, `f891f84`, `ec0148e`, `a73e07c` (ask before contacting a partner), `9179685` (keep the approved peer check across a reload). `docs/decisions.md` DV-D9 and DV-D10 are written but may be uncommitted.
-- DEPLOYED: https://deliveryos-devops.pages.dev from `9179685` (Direct Upload, H-2a). Its deploy log says dirty because untracked evidence files sat under `docs/validation/`; `sites/` matched the commit, except that `9179685` also contains the throwaway file `sites/deliveryos-devops/tests/debug-flow.mjs`. REMOVE it with `git rm`, commit, redeploy.
-- Results seen (not yet all saved in `docs/validation/`): unit tests 46 of 46; 15 mutation checks caught; real-browser run on `9179685`: local 40 of 40, decline path 37 of 37, deployed page 29 of 29, all with a SCRIPTED router. Official Stage One (`conformance/check_site.mjs`, upstream `0cd82ff`) gave PASS on the earlier deploy `ec0148e` with one warning (P5, partner contacted before asking), fixed in `a73e07c`. The Stage One rerun on the final deploy is NOT captured.
-- BLOCKER when this was written: the shell tool stopped answering. Resume with: (1) `git status -sb`; (2) `git rm` the debug file and commit; (3) run `all-evidence` steps again from a clean tree (deploy, `tools/deployed-checks.mjs`, `tests/e2e/devops-e2e.mjs` three ways, `conformance/check_site.mjs`), saving outputs under `docs/validation/2026-12-18-devops-*`; (4) `node tools/run-checks.mjs devops-site --out docs/validation/2026-12-18-devops-site-checks.txt`; (5) compare our runtime copy with upstream `main` (DV-D9); (6) compliance matrix section M; (7) report at STOP POINT 4. Do NOT push Phase 3 without the entrant.
-- Resume: re-read this file, then `.kiro/specs/devops-site/tasks.md`. Reserved Pages projects: devops, repo, tasks (no content on repo and tasks).
+- DEPLOYED: https://deliveryos-devops.pages.dev from commit `bba4d2b` (Direct Upload, H-2a, built by `tools/stage-deploy.mjs`, DV-D11). Nothing under `sites/` has changed since. The debug file is gone from the repo and the site (12 absent paths, all 404).
+- Final results, all in `docs/validation/2026-12-18-devops-*` and `matrix section M`, run at `2386883` on a clean tree: unit 46 of 46; foundation plus DevOps 79 of 79; mutation 15 of 15; deployed header checks 25 of 25; real-browser e2e local 40, decline 37, deployed 29, all passed, SCRIPTED router only (no live AI); official Stage One PASS with the real model request SKIPPED (upstream `0cd82ff`); secret scan of the upload folder 0 matches, history 6 matches all the fake test key.
+- Entrant decisions applied (2026-12-18): strict `approve_action` kept, false positives documented (DV-D7); `compose_peer_request` stays `write`, steering line fixed (DV-D4); the reserved Pages projects accepted.
+- Runtime copy (`be495ff`) differs from upstream `main` `0cd82ff` in 6 of 39 files (DV-D9). Not updated. Entrant to decide when, ideally for all sites together before submission.
+- Phase 3 commits are LOCAL only, nothing pushed, `origin/main` is `8f1e2eb`. Next: the entrant reviews, then approves the push. Phase 4 has not been started.
 
 ## Open items
 
@@ -51,7 +49,8 @@ BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `do
 | **Otari credits** | **ENTRANT TO CONFIRM: were any received? yes/no.** If no, the independence declaration wording needs a fix (not edited here). | PENDING |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |
 | H-7 | Cloudflare product | DECIDED by the entrant: Pages (2026-12-15) |
-| DV-O1, MF-O1, MF-O3, XS-O1, XS-O2, RL-O1 | Spec decisions | DEFERRED to the start of their specs. None blocks Dec 18. |
+| DV-O1 | `compose_peer_request` effect | DECIDED 2026-12-18: `write` (DV-D4) |
+| MF-O1, MF-O3, XS-O1, XS-O2, RL-O1 | Spec decisions | DEFERRED to the start of their specs. |
 | IP-S1 | Scripted router spike | Optional, not a gate. UNVERIFIED. |
 | A-1 to A-5, O-1 to O-5, P-1 | Runtime and contract unknowns | UNKNOWN or UNVERIFIED; settled in `cross-site-integration` |
 | DH-1 | Contract v1.1.0 `metrics[]` | ACCEPTED; task MF-13 in Phase 2 |
@@ -106,4 +105,4 @@ BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `do
 
 ## Resume note
 
-A fresh session re-reads this file and `docs/master-prompt.md`, then continues Phase 3 (see the Phase 3 progress section). Standing items: H-2a is ACCEPTED (Direct Upload, name the commit on every deploy, never delete or recreate a project); the licence for our own code is DEFERRED (keep upstream licences); the "No cruse block" build warning is expected; the Workers half of SPIKE-1 was not measured; `callerOrigins` holds the now-owned `https://deliveryos-devops.pages.dev` plus two test origins to remove before submission (SEC-20-cleanup, `docs/decisions.md` section 8); peer links on the Testing page are deferred; the Testing analysis is rule-based, never call it "AI analysis"; Python's default User-Agent is blocked by Cloudflare (error 1010). The wrangler login is still active; `npx wrangler logout` is optional later.
+A fresh session re-reads this file and `docs/master-prompt.md`, then waits for the entrant's decision on the Phase 3 push (see the Phase 3 progress section). It does not start Phase 4 unasked. Standing items: H-2a is ACCEPTED (Direct Upload, name the commit on every deploy, never delete or recreate a project); the licence for our own code is DEFERRED (keep upstream licences); the "No cruse block" build warning is expected; the Workers half of SPIKE-1 was not measured; `callerOrigins` holds the now-owned `https://deliveryos-devops.pages.dev` plus two test origins to remove before submission (SEC-20-cleanup, `docs/decisions.md` section 8); peer links on the Testing page are deferred; the Testing analysis is rule-based, never call it "AI analysis"; Python's default User-Agent is blocked by Cloudflare (error 1010). The wrangler login is still active; `npx wrangler logout` is optional later.

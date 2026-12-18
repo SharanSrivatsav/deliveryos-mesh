@@ -1,0 +1,35 @@
+Official build_network.mjs --check for the DevOps site (script from reference/ at be495ff)
+start (UTC): 2026-12-18T14:44:13.5506867Z ; node v24.18.0
+working directory: d:\deliveryos-mesh\sites\deliveryos-devops
+command: node ..\..\reference\agentic-web\skills\agentify-website\scripts\build_network.mjs deliveryos_devops.hocon --manifest agent-manifest.json --check
+tested commit: 2386883 ; working tree dirty: False
+exit code: 0
+output:
+
+Network: deliveryos_devops
+Front agent: incident_commander
+Agents: 1
+Toolbox agents for website actions: 8, 8 of them added by this build for names agents list
+  - incident_commander: 4011 instruction chars (+0 CRUSE context added by the runtime); tools: [website_list_incidents, website_get_incident, website_get_pipeline_run, website_list_peer_capabilities, website_record_investigation_plan, website_compose_peer_request, website_record_peer_response, website_record_model_summary, https://deliveryos-testing.pages.dev/deliveryos_testing]
+  - website_list_incidents: toolbox agent for the website action list_incidents (added)
+  - website_get_incident: toolbox agent for the website action get_incident (added)
+  - website_get_pipeline_run: toolbox agent for the website action get_pipeline_run (added)
+  - website_list_peer_capabilities: toolbox agent for the website action list_peer_capabilities (added)
+  - website_record_investigation_plan: toolbox agent for the website action record_investigation_plan (added)
+  - website_compose_peer_request: toolbox agent for the website action compose_peer_request (added)
+  - website_record_peer_response: toolbox agent for the website action record_peer_response (added)
+  - website_record_model_summary: toolbox agent for the website action record_model_summary (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: deliveryos_testing -> https://deliveryos-testing.pages.dev/deliveryos_testing ("DeliveryOS Testing")
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: incident_commander: instructions do not say when to call deliveryos_testing, the tool for https://deliveryos-testing.pages.dev/deliveryos_testing.
+WARNING: Manifest: allowed_peers lists https://deliveryos-repo.pages.dev, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://deliveryos-tasks.pages.dev, but no agent calls a network or MCP server there.
+OK: these files are up to date:
+  - deliveryos_devops.network.json
+  - agent-mcp.json
+  - .well-known\nsdeploy.json
+  - .well-known\nsdeploy-agent.json
+  - bridge\action-bridge.html
+  - bridge\agent-manifest.json

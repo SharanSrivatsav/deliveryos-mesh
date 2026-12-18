@@ -1,0 +1,22 @@
+RECOVERED EVIDENCE. This is the unedited output of an earlier run against commit 9179685 on 2026-12-18. That run's working tree was dirty only because untracked evidence files existed, and its files were moved to a scratch folder by a cleanup step that ran out of order. They were recovered and are kept here after a secret-shape scan. The FINAL runs against the deployed commit bba4d2b are the files named 2026-12-18-devops-<check>.txt. This file does not replace them.
+----- original output follows -----
+DeliveryOS DevOps deploy to Cloudflare Pages (Direct Upload, decision H-2a)
+time (UTC): 2026-12-18T13:43:28.1230137Z
+commit: 9179685484aececdd6c253ae413813cf3d5329f7 ; working tree dirty: true
+working directory: d:\deliveryos-mesh\sites\deliveryos-devops
+command: npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-devops --branch release --commit-hash 9179685484aececdd6c253ae413813cf3d5329f7 --commit-dirty=true
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-devops --branch release --commit-hash 9179685484aececdd6c253ae413813cf3d5329f7 --commit-dirty=true
+
+ ⛅️ wrangler 4.173.1 (update available 4.176.0)
+───────────────────────────────────────────────
+Uploading... (92/97)
+Uploading... (94/97)
+Uploading... (95/97)
+Uploading... (97/97)
+✨ Success! Uploaded 5 files (92 already uploaded) (2.02 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://5735fcf6.deliveryos-devops.pages.dev
+exit code: 0

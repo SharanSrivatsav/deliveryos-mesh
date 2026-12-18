@@ -1,0 +1,25 @@
+DeliveryOS DevOps mutation checks (each safeguard is broken, the tests must fail, then it is restored)
+start (UTC): 2026-12-18T14:44:03.8670836Z ; node v24.18.0
+working directory: d:\deliveryos-mesh
+command: node tools/mutation-check.mjs devops
+tested commit: 2386883 ; working tree dirty: False
+exit code: 0
+output:
+
+baseline green | mutation CAUGHT | The shared validator applies the content policy (S-11) (failing: AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined; AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined)
+baseline green | mutation CAUGHT | The shared validator checks the responder identity (S-6) (failing: AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected; AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected)
+baseline green | mutation CAUGHT | The strict JSON scanner rejects duplicate keys (S-3) (failing: AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected; AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected)
+baseline green | mutation CAUGHT | The Approve path refuses anything that is not a trusted click (SEC-12) (failing: AC-devops-site-8.3 and 8.6 SECURITY a call that is not a trusted click is refused and audited: script, agent and action paths; AC-devops-site-8.3 and 8.6 SECURITY a call that is not a trusted click is refused and audited: script, agent and action paths)
+baseline green | mutation CAUGHT | The gate refuses a record that is not approved (pending, rejected, expired) (failing: AC-devops-site-8.6 SECURITY the rollback does not run for a pending or a rejected record; AC-devops-site-8.6 SECURITY the rollback does not run for a pending or a rejected record)
+baseline green | mutation CAUGHT | The gate refuses a record that was already used (failing: AC-devops-site-8.6 SECURITY the rollback does not run a second time on a second click, and two clicks at once run it once; AC-devops-site-8.6 SECURITY the rollback does not run a second time on a second click, and two clicks at once run it once)
+baseline green | mutation CAUGHT | The gate refuses an expired approval (failing: AC-devops-site-8.6 SECURITY the rollback does not run once the approval has expired; AC-devops-site-8.6 SECURITY the rollback does not run once the approval has expired)
+baseline green | mutation CAUGHT | The gate refuses when the evidence changed after review (SHA-256 binding) (failing: AC-devops-site-8.6 SECURITY the rollback does not run after the evidence changed since it was reviewed; AC-devops-site-8.6 SECURITY the rollback does not run after the evidence changed since it was reviewed)
+baseline green | mutation CAUGHT | The gate refuses a missing or non-rollback recommendation (failing: AC-devops-site-8.6 SECURITY the rollback does not run for a record bound to another incident or a missing recommendation; AC-devops-site-8.6 SECURITY the rollback does not run for a record bound to another incident or a missing recommendation)
+baseline green | mutation CAUGHT | The gate lets only one of two simultaneous clicks run (failing: AC-devops-site-8.6 SECURITY two clicks at once run the gate once even when the context is stale; AC-devops-site-8.6 SECURITY two clicks at once run the gate once even when the context is stale)
+baseline green | mutation CAUGHT | The manifest keeps the rollback out of actions.agentTools (SEC-13) (failing: AC-devops-site-8.5 the rollback is registered irreversible, and is in no agent tool list; AC-devops-site-8.5 the rollback is registered irreversible, and is in no agent tool list)
+baseline green | mutation CAUGHT | The recorder quarantines an answer that fails validation (SEC-04) (failing: AC-devops-site-5.4 each failure path is quarantined or synthesized with the matching code, and nothing partial is used; AC-devops-site-5.4 each failure path is quarantined or synthesized with the matching code, and nothing partial is used)
+baseline green | mutation CAUGHT | The recorder stores an answer after the deadline as late, never as evidence (failing: AC-devops-site-6.2 and 6.3 a deadline writes a timeout, and a late answer is stored as late and never used; AC-devops-site-6.2 and 6.3 a deadline writes a timeout, and a late answer is stored as late and never used)
+baseline green | mutation CAUGHT | A flagged pipeline log line is withheld from the model (INJ-3) (failing: SECURITY INJ-3 a flagged pipeline log line is withheld from the model and from findings, and no agent method changes a status; SECURITY INJ-3 a flagged pipeline log line is withheld from the model and from findings, and no agent method changes a status)
+baseline green | mutation CAUGHT | A partner request needs a recorded plan first (failing: AC-devops-site-4.2 and 5.1 the plan comes first, each peer is asked once, and at most 3 calls are made; AC-devops-site-4.2 and 5.1 the plan comes first, each peer is asked once, and at most 3 calls are made)
+after restoring every file the tests are green
+all 15 safeguards are covered by a test that fails when the safeguard is removed.

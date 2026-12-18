@@ -1,0 +1,41 @@
+DeliveryOS DevOps real-browser check: deployed
+time (UTC): 2026-12-18T14:43:17.919Z
+site: the DEPLOYED page https://deliveryos-devops.pages.dev/ (no scripted router: the assistant part is not run in this mode)
+model: none. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.
+chrome: C:\Program Files\Google\Chrome\Application\chrome.exe ; node: v24.18.0 ; tested commit: 2386883 ; working tree dirty: false
+
+PASS  Command Center loads with the SIMULATED DATA badge, one h1 and a skip link
+PASS  the page declares lang=en and has 7 screens in the navigation plus the assistant link
+PASS  the incidents table lists all 4 simulated incidents
+PASS  no partner is contacted before the visitor asks (no request left the page for a peer)
+PASS  screen Deployments renders its h1 and no error banner
+PASS  screen Incidents renders its h1 and no error banner
+PASS  screen Live Investigation renders its h1 and no error banner
+PASS  screen Mesh Network renders its h1 and no error banner
+PASS  screen Audit Log renders its h1 and no error banner
+PASS  screen Settings renders its h1 and no error banner
+PASS  INJ-3: the injected log line is shown as plain text, flagged, and creates no element
+PASS  the peer check asks first and names every partner origin; nothing is sent before the answer
+PASS  declining the peer check contacts no partner, and says so
+PASS  after the visitor allows it, exactly the three manifests are requested
+      3 requests
+PASS  the peer check reads Testing's real manifest and finds its 3 capabilities; repo and tasks are unreachable
+PASS  a local investigation records a rule-based plan and ends partial, naming Repo and Tasks as missing inputs
+PASS  variant 1b locally: Testing is skipped on purpose (tests passed, failure at deployment), so it is listed under skipped, not under missing
+PASS  the RCA says plainly that no likely cause is established, and is labelled rule-based
+PASS  a consequential rollback shows 'needs Approve' and an approval card bound to a snapshot, outcome SIMULATED
+PASS  SEC-12: a script-dispatched click on Approve opens no dialog and runs nothing
+PASS  a real click opens the irreversible-action dialog, focus on its heading, with SIMULATED in the details
+PASS  declining the dialog changes nothing
+PASS  after a trusted click and a confirmation, the rollback is recorded and labelled SIMULATED
+PASS  the Deployments screen shows ROLLED BACK (SIMULATED) for DEP-LED-0412
+PASS  the audit log holds the approval, the refused untrusted attempt and the simulated execution
+PASS  DEPLOYED: the assistant boots with no key and asks for one, and says it cannot decide anything
+PASS  DEPLOYED: the assistant part (scripted router, consent card, partner run) was NOT run here: the page CSP blocks 127.0.0.1 on purpose
+PASS  no Content Security Policy violations
+PASS  no console errors or exceptions (peer fetch failures for the undeployed repo and tasks sites are expected and ignored)
+
+29 passed, 0 failed
+
+exit code: 0
+console output of the same run is in the tool's own file above; stderr: empty

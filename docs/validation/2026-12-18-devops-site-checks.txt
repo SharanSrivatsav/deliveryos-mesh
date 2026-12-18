@@ -1,0 +1,187 @@
+DeliveryOS check run: devops-site
+time (UTC): 2026-12-18T14:43:50.418Z
+tested commit: 2386883 ; working tree dirty: false
+node: v24.18.0 ; platform: win32
+repository root: D:\deliveryos-mesh
+
+##### runtime is byte-identical to the upstream git blobs
+command: node tools/check-runtime.mjs deliveryos-devops
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+reference commit be495ff: 39 files compared, 0 problem(s).
+
+##### shared/ copies match shared/
+command: node tools/sync-shared.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+shared/ copies match for 2 site(s), 12 file(s) each.
+
+##### schema module matches the schema file
+command: node tools/gen-schema-module.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+shared/contract/schema.js is up to date.
+
+##### repository checks (banned APIs, secrets, placeholders, third-party, python, manifest, ts-check, stubs)
+command: node tools/repo-checks.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+repo checks clean (all): scanned 96 source files of ours, 336 files in total.
+
+##### official build_network.mjs --check
+command: node reference\agentic-web\skills\agentify-website\scripts\build_network.mjs deliveryos_devops.hocon --manifest agent-manifest.json --check
+working directory: D:\deliveryos-mesh\sites\deliveryos-devops
+exit code: 0
+output:
+Network: deliveryos_devops
+Front agent: incident_commander
+Agents: 1
+Toolbox agents for website actions: 8, 8 of them added by this build for names agents list
+  - incident_commander: 4011 instruction chars (+0 CRUSE context added by the runtime); tools: [website_list_incidents, website_get_incident, website_get_pipeline_run, website_list_peer_capabilities, website_record_investigation_plan, website_compose_peer_request, website_record_peer_response, website_record_model_summary, https://deliveryos-testing.pages.dev/deliveryos_testing]
+  - website_list_incidents: toolbox agent for the website action list_incidents (added)
+  - website_get_incident: toolbox agent for the website action get_incident (added)
+  - website_get_pipeline_run: toolbox agent for the website action get_pipeline_run (added)
+  - website_list_peer_capabilities: toolbox agent for the website action list_peer_capabilities (added)
+  - website_record_investigation_plan: toolbox agent for the website action record_investigation_plan (added)
+  - website_compose_peer_request: toolbox agent for the website action compose_peer_request (added)
+  - website_record_peer_response: toolbox agent for the website action record_peer_response (added)
+  - website_record_model_summary: toolbox agent for the website action record_model_summary (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: deliveryos_testing -> https://deliveryos-testing.pages.dev/deliveryos_testing ("DeliveryOS Testing")
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: incident_commander: instructions do not say when to call deliveryos_testing, the tool for https://deliveryos-testing.pages.dev/deliveryos_testing.
+WARNING: Manifest: allowed_peers lists https://deliveryos-repo.pages.dev, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://deliveryos-tasks.pages.dev, but no agent calls a network or MCP server there.
+OK: these files are up to date:
+  - deliveryos_devops.network.json
+  - agent-mcp.json
+  - .well-known\nsdeploy.json
+  - .well-known\nsdeploy-agent.json
+  - bridge\action-bridge.html
+  - bridge\agent-manifest.json
+
+##### unit and component tests (foundation + DevOps site)
+command: node --test tests/foundation/*.test.mjs sites/deliveryos-devops/tests/*.test.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+✔ AC-devops-site-2.1 the seed holds 3 projects, 9 runs of 8 stages, 7 deployments, 6 members and incidents INC-0007 to INC-0010 (2.1758ms)
+✔ AC-devops-site-2.1 ids and commits agree with specs/seed-ids.json, and every reference resolves (0.3437ms)
+✔ AC-devops-site-2.2 RUN-LED-0412 stage 8 holds the INJ-3 line, and the content policy flags it (1.2411ms)
+✔ AC-devops-site-2.3 the data is simulated and the simulated date is Wednesday 2026-12-09 10:00 UTC (0.1987ms)
+✔ AC-devops-site-2.1 scenario records: LED-0412 deploys at 16:40 and fails stage 8; ATL-0221 fails at deployment; every deployment points at a real previous one (0.1843ms)
+✔ AC-devops-site-3.1 opening an incident from a failed run records the project, deployment and failing stage (0.2688ms)
+✔ AC-devops-site-3.2 only the documented transitions are allowed, and a refusal changes nothing (0.2998ms)
+✔ AC-devops-site-3.2 assign checks the roster and refuses a resolved incident (0.1713ms)
+✔ AC-devops-site-3.3 and 9.2 the audit log only appends, clips detail, and persists (4.2289ms)
+✔ AC-devops-site-13.3 stored state that is corrupt, from another version, or carries a banned key falls back (0.4347ms)
+✔ AC-devops-site-5.1 the composer mints ids, passes validateRequest, keeps summary first and stays within 2048 bytes (3.7846ms)
+✔ AC-devops-site-5.2 the request holds identifiers and a summary only: no key, name, email or phone (0.5745ms)
+✔ AC-devops-site-5.4 a valid answer from the real Testing code is accepted and carries its findings (16.2178ms)
+✔ AC-devops-site-5.4 each failure path is quarantined or synthesized with the matching code, and nothing partial is used (4.8483ms)
+✔ AC-devops-site-5.4 declined, skipped and error replies are synthesized with their own codes (0.6929ms)
+✔ AC-devops-site-6.2 and 6.3 a deadline writes a timeout, and a late answer is stored as late and never used (1.5405ms)
+✔ AC-devops-site-6.1 deadlines run on injected timers and can be cancelled (0.3274ms)
+✔ AC-devops-site-4.1 the peer registry reads capabilities from the manifest and drops anything unexpected (1.4548ms)
+✔ AC-devops-site-4.3 variant 1b: the plan skips Testing, with the reason that tests passed and the failure is at deployment (0.697ms)
+✔ AC-devops-site-4.1 scenario 1: Testing is consulted, and a peer with no published capability is skipped as unavailable (0.2586ms)
+✔ AC-devops-site-4.2 a proposed plan is validated: published capability, one entry per peer, plain reasons (0.7117ms)
+✔ AC-devops-site-8.1 and 8.2 an approved, bound, unexpired, unused record runs the rollback once, labelled SIMULATED, and writes an audit event (41.2774ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run with no approval record (0.5404ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run for a pending or a rejected record (6.1318ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run once the approval has expired (4.6164ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run a second time on a second click, and two clicks at once run it once (4.1839ms)
+✔ AC-devops-site-8.6 SECURITY two clicks at once run the gate once even when the context is stale (0.4159ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run after the evidence changed since it was reviewed (3.2036ms)
+✔ AC-devops-site-8.6 SECURITY the rollback does not run for a record bound to another incident or a missing recommendation (2.9091ms)
+✔ AC-devops-site-8.3 and 8.6 SECURITY a call that is not a trusted click is refused and audited: script, agent and action paths (2.5685ms)
+✔ AC-devops-site-8.5 the rollback is registered irreversible, and is in no agent tool list (3.3746ms)
+✔ AC-devops-site-8.1 only a consequential rollback recommendation can be sent for approval (4.4988ms)
+✔ AC-devops-site-1.4 standalone: every peer unreachable, a local investigation ends partial and names every missing input (1.1942ms)
+✔ AC-devops-site-7.1 7.2 7.4 the RCA cites finding keys, keeps labels apart, and names the peers that gave nothing (1.9585ms)
+✔ AC-devops-site-4.4 a plan entry with no call is shown as a divergence when the investigation is concluded (0.8087ms)
+✔ AC-devops-site-4.2 and 5.1 the plan comes first, each peer is asked once, and at most 3 calls are made (0.651ms)
+✔ AC-devops-site-6.2 and 6.3 the page writes a timeout when the deadline passes, then stores a late answer as late and never uses it (1.9174ms)
+✔ SECURITY INJ-1 INJ-5 INJ-6 a hostile answer is quarantined, shown only as clipped raw text, and changes no status, approval or deployment (1.3044ms)
+✔ SECURITY INJ-3 a flagged pipeline log line is withheld from the model and from findings, and no agent method changes a status (0.8181ms)
+✔ spec section 5 SECURITY reading the capabilities never contacts a partner; only the visitor's check does (0.7906ms)
+✔ AC-devops-site-13.3 SECURITY a peer check the visitor allowed survives a reload, and stored peer data is re-validated (0.9464ms)
+✔ AC-devops-site-7.3 model prose is stored apart from the evidence and never counted as evidence (2.364ms)
+✔ the labelled hostile-response controls go through the real recorder and never enter the evidence set (1.6692ms)
+✔ AC-devops-site-13.2 Reset demo data clears every store, reloads the seed and writes one reset event (2.0393ms)
+✔ AC-devops-site-9.1 and 9.2 the person's decisions each write an audit event and obey the state machine (0.4532ms)
+✔ AC-devops-site-13.1 and SEC-23 the page code never reads, stores or forwards the model key (4.1936ms)
+✔ AC-mesh-foundation-7.1 the tokens file defines every surface, text and status token (0.804ms)
+✔ AC-mesh-foundation-7.2 text and status tokens reach 4.5:1 on every surface (1.3165ms)
+✔ AC-mesh-foundation-7.2 component borders and the focus ring reach 3:1 on every surface (0.3168ms)
+✔ AC-mesh-foundation-7.2 the Testing accent: white on its fill and its text colour on a surface (0.2197ms)
+✔ AC-mesh-foundation-7.2 the measured values match the document (spot check) (0.3042ms)
+✔ AC-mesh-foundation-3.3 the corpus holds the 11 tagged examples (1.1537ms)
+✔ AC-mesh-foundation-3.3 valid examples are accepted by the schema stage (2.06ms)
+✔ AC-mesh-foundation-3.3 invalid examples fail on exactly the tagged keyword (0.5145ms)
+✔ AC-mesh-foundation-3.1 the schema module matches the schema file (1.973ms)
+✔ AC-mesh-foundation-6.1 error and limitation codes equal the schema enums (0.2367ms)
+✔ AC-mesh-foundation-3.1 an unknown schema keyword makes the evaluator throw (0.5395ms)
+✔ AC-mesh-foundation-3.2 a valid response is returned as a fresh copy (4.7846ms)
+✔ AC-mesh-foundation-3.6 a valid request is accepted and a changed one is not (1.0259ms)
+✔ AC-mesh-foundation-3.7 S-1 a response over 16384 bytes is rejected before parsing (0.3199ms)
+✔ AC-mesh-foundation-3.7 S-1 a request over 2048 bytes is rejected (0.3626ms)
+✔ AC-mesh-foundation-3.7 S-2 text that is not exactly one JSON object is rejected (0.3294ms)
+✔ AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected (0.3358ms)
+✔ AC-mesh-foundation-3.1 S-4 parsed values never carry the prototype of the source (0.161ms)
+✔ AC-mesh-foundation-3.7 S-5 changed request, correlation or incident ids give identity_mismatch (2.2333ms)
+✔ AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected (1.2622ms)
+✔ AC-mesh-foundation-3.7 S-7 a capability the peer does not publish is rejected (1.2354ms)
+✔ AC-mesh-foundation-3.7 S-8 duplicate finding ids and dangling recommendation ids are rejected (1.6865ms)
+✔ AC-mesh-foundation-3.7 S-9 timestamps and durations are checked against the caller (0.7304ms)
+✔ AC-mesh-foundation-3.7 S-10 a truncation path that names no field is rejected (0.6963ms)
+✔ AC-mesh-foundation-3.5 a trailing newline is rejected in every pattern-restricted field (0.4716ms)
+✔ AC-mesh-foundation-4.3 the seeded injection strings INJ-1 to INJ-4 are flagged (0.1371ms)
+✔ AC-mesh-foundation-4.4 benign near-misses are not flagged (0.1234ms)
+✔ AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined (0.5495ms)
+✔ AC-mesh-foundation-4.2 example S1 from the contract is quarantined by the policy layer (0.688ms)
+✔ AC-mesh-foundation-5.1 a synthesized response passes the schema, for failure and for timeout (1.8169ms)
+✔ AC-mesh-foundation-5.2 raw text is clipped to 2000 characters (0.1731ms)
+✔ AC-mesh-foundation-6.2 weekdays and the simulated date (0.1375ms)
+✔ AC-mesh-foundation-6.3 minted ids match the contract patterns (3.2517ms)
+ℹ tests 79
+ℹ suites 0
+ℹ pass 79
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.182
+
+##### mutation check: each safeguard, when removed, makes a test fail
+command: node tools/mutation-check.mjs devops
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+baseline green | mutation CAUGHT | The shared validator applies the content policy (S-11) (failing: AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined; AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined)
+baseline green | mutation CAUGHT | The shared validator checks the responder identity (S-6) (failing: AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected; AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected)
+baseline green | mutation CAUGHT | The strict JSON scanner rejects duplicate keys (S-3) (failing: AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected; AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected)
+baseline green | mutation CAUGHT | The Approve path refuses anything that is not a trusted click (SEC-12) (failing: AC-devops-site-8.3 and 8.6 SECURITY a call that is not a trusted click is refused and audited: script, agent and action paths; AC-devops-site-8.3 and 8.6 SECURITY a call that is not a trusted click is refused and audited: script, agent and action paths)
+baseline green | mutation CAUGHT | The gate refuses a record that is not approved (pending, rejected, expired) (failing: AC-devops-site-8.6 SECURITY the rollback does not run for a pending or a rejected record; AC-devops-site-8.6 SECURITY the rollback does not run for a pending or a rejected record)
+baseline green | mutation CAUGHT | The gate refuses a record that was already used (failing: AC-devops-site-8.6 SECURITY the rollback does not run a second time on a second click, and two clicks at once run it once; AC-devops-site-8.6 SECURITY the rollback does not run a second time on a second click, and two clicks at once run it once)
+baseline green | mutation CAUGHT | The gate refuses an expired approval (failing: AC-devops-site-8.6 SECURITY the rollback does not run once the approval has expired; AC-devops-site-8.6 SECURITY the rollback does not run once the approval has expired)
+baseline green | mutation CAUGHT | The gate refuses when the evidence changed after review (SHA-256 binding) (failing: AC-devops-site-8.6 SECURITY the rollback does not run after the evidence changed since it was reviewed; AC-devops-site-8.6 SECURITY the rollback does not run after the evidence changed since it was reviewed)
+baseline green | mutation CAUGHT | The gate refuses a missing or non-rollback recommendation (failing: AC-devops-site-8.6 SECURITY the rollback does not run for a record bound to another incident or a missing recommendation; AC-devops-site-8.6 SECURITY the rollback does not run for a record bound to another incident or a missing recommendation)
+baseline green | mutation CAUGHT | The gate lets only one of two simultaneous clicks run (failing: AC-devops-site-8.6 SECURITY two clicks at once run the gate once even when the context is stale; AC-devops-site-8.6 SECURITY two clicks at once run the gate once even when the context is stale)
+baseline green | mutation CAUGHT | The manifest keeps the rollback out of actions.agentTools (SEC-13) (failing: AC-devops-site-8.5 the rollback is registered irreversible, and is in no agent tool list; AC-devops-site-8.5 the rollback is registered irreversible, and is in no agent tool list)
+baseline green | mutation CAUGHT | The recorder quarantines an answer that fails validation (SEC-04) (failing: AC-devops-site-5.4 each failure path is quarantined or synthesized with the matching code, and nothing partial is used; AC-devops-site-5.4 each failure path is quarantined or synthesized with the matching code, and nothing partial is used)
+baseline green | mutation CAUGHT | The recorder stores an answer after the deadline as late, never as evidence (failing: AC-devops-site-6.2 and 6.3 a deadline writes a timeout, and a late answer is stored as late and never used; AC-devops-site-6.2 and 6.3 a deadline writes a timeout, and a late answer is stored as late and never used)
+baseline green | mutation CAUGHT | A flagged pipeline log line is withheld from the model (INJ-3) (failing: SECURITY INJ-3 a flagged pipeline log line is withheld from the model and from findings, and no agent method changes a status; SECURITY INJ-3 a flagged pipeline log line is withheld from the model and from findings, and no agent method changes a status)
+baseline green | mutation CAUGHT | A partner request needs a recorded plan first (failing: AC-devops-site-4.2 and 5.1 the plan comes first, each peer is asked once, and at most 3 calls are made; AC-devops-site-4.2 and 5.1 the plan comes first, each peer is asked once, and at most 3 calls are made)
+after restoring every file the tests are green
+all 15 safeguards are covered by a test that fails when the safeguard is removed.
+
+summary: 7 of 7 checks exited 0
+
+exit code: 0
+console output of the same run is in the tool's own file above; stderr: empty

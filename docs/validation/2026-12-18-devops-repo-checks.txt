@@ -1,0 +1,9 @@
+DeliveryOS repository checks (banned APIs, secrets, placeholders, stubs, third-party script URLs)
+start (UTC): 2026-12-18T14:44:13.3918930Z ; node v24.18.0
+working directory: d:\deliveryos-mesh
+command: node tools/repo-checks.mjs
+tested commit: 2386883 ; working tree dirty: False
+exit code: 0
+output:
+
+repo checks clean (all): scanned 96 source files of ours, 336 files in total.

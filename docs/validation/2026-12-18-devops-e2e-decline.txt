@@ -1,0 +1,51 @@
+DeliveryOS DevOps real-browser check: local-decline (decline path)
+time (UTC): 2026-12-18T14:43:50.005Z
+site: sites/deliveryos-devops served at http://127.0.0.1:8101 ; peer: the DEPLOYED Testing site https://deliveryos-testing.pages.dev (internet allowed)
+model: a SCRIPTED router at http://127.0.0.1:8791 with a fake key. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.
+chrome: C:\Program Files\Google\Chrome\Application\chrome.exe ; node: v24.18.0 ; tested commit: 2386883 ; working tree dirty: false
+
+PASS  Command Center loads with the SIMULATED DATA badge, one h1 and a skip link
+PASS  the page declares lang=en and has 7 screens in the navigation plus the assistant link
+PASS  the incidents table lists all 4 simulated incidents
+PASS  no partner is contacted before the visitor asks (no request left the page for a peer)
+PASS  screen Deployments renders its h1 and no error banner
+PASS  screen Incidents renders its h1 and no error banner
+PASS  screen Live Investigation renders its h1 and no error banner
+PASS  screen Mesh Network renders its h1 and no error banner
+PASS  screen Audit Log renders its h1 and no error banner
+PASS  screen Settings renders its h1 and no error banner
+PASS  INJ-3: the injected log line is shown as plain text, flagged, and creates no element
+PASS  the peer check asks first and names every partner origin; nothing is sent before the answer
+PASS  declining the peer check contacts no partner, and says so
+PASS  after the visitor allows it, exactly the three manifests are requested
+      3 requests
+PASS  the peer check reads Testing's real manifest and finds its 3 capabilities; repo and tasks are unreachable
+PASS  a local investigation records a rule-based plan and ends partial, naming Repo and Tasks as missing inputs
+PASS  variant 1b locally: Testing is skipped on purpose (tests passed, failure at deployment), so it is listed under skipped, not under missing
+PASS  the RCA says plainly that no likely cause is established, and is labelled rule-based
+PASS  a consequential rollback shows 'needs Approve' and an approval card bound to a snapshot, outcome SIMULATED
+PASS  SEC-12: a script-dispatched click on Approve opens no dialog and runs nothing
+PASS  a real click opens the irreversible-action dialog, focus on its heading, with SIMULATED in the details
+PASS  declining the dialog changes nothing
+PASS  after a trusted click and a confirmation, the rollback is recorded and labelled SIMULATED
+PASS  the Deployments screen shows ROLLED BACK (SIMULATED) for DEP-LED-0412
+PASS  the audit log holds the approval, the refused untrusted attempt and the simulated execution
+PASS  variant 1b through the runtime: the plan skips Testing with the reason that tests passed and the failure is at deployment
+PASS  variant 1b: no partner request was made (no consent card, no partner model call)
+PASS  the model's summary is shown apart, labelled model-written and unverified
+PASS  the consent card names DeliveryOS Testing and its host, and shows the request summary first (at most 140 characters)
+      140 characters
+PASS  before the visitor answers, no partner model call has been made
+PASS  DECLINE: no partner model call was made after the visitor declined
+PASS  DECLINE: the recorder stored a synthesized consent_declined response and the RCA names Testing as missing
+PASS  SEC-13: across every model request, no tool named for a rollback or an approval was ever offered
+      11 model requests checked
+PASS  the assistant offered exactly the 8 website tools plus the one partner tool
+PASS  the key reached only the scripted router
+PASS  no Content Security Policy violations
+PASS  no console errors or exceptions (peer fetch failures for the undeployed repo and tasks sites are expected and ignored)
+
+37 passed, 0 failed
+
+exit code: 0
+console output of the same run is in the tool's own file above; stderr: empty

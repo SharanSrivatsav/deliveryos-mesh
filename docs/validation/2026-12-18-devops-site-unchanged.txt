@@ -1,0 +1,16 @@
+Deployed commit versus current HEAD: has anything under sites/ changed since the deployment?
+time (UTC): 2026-12-18T14:43:08.6724212Z
+deployed commit: bba4d2b83e078076881fab94f1a02c3005080086
+current HEAD: 2386883a82f9a31953fdf8d48c4398c03a3632e1
+command: git diff --name-status bba4d2b HEAD -- sites/
+output:
+(files listed above: 0)
+
+command: git diff --name-status 9179685 bba4d2b -- sites/   (the earlier deployed commit versus the final deployed commit)
+D	sites/deliveryos-devops/tests/debug-flow.mjs
+
+command: git ls-tree -r --name-only bba4d2b sites/deliveryos-devops   (files that exist in the commit; the upload excludes tests/, .gitkeep, .wrangler)
+sites/deliveryos-devops/.gitkeep
+sites/deliveryos-devops/tests/domain.test.mjs
+sites/deliveryos-devops/tests/helpers.mjs
+sites/deliveryos-devops/tests/page.test.mjs
