@@ -228,7 +228,7 @@ try {
   const inv7 = await text("#view");
   const partnerRuns = router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response"));
   if (DECLINE) {
-    note("DECLINE: no partner model call and no bridge traffic after the visitor declined", partnerRuns.length === 0);
+    note("DECLINE: no partner model call was made after the visitor declined", partnerRuns.length === 0);
     note("DECLINE: the recorder stored a synthesized consent_declined response and the RCA names Testing as missing", /consent_declined/.test(inv7) && /deliveryos-testing \((consent_declined)\)/.test(inv7));
   } else {
     const trace = router.records.filter((r) => r.kind === "chat").map((r) => `${r.websiteTools.length}ws/${r.tools.length}t -> ${r.reply?.tool || String(r.reply?.text || "").slice(0, 90)}`).join(" || ");

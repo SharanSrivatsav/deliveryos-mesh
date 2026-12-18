@@ -24,13 +24,19 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 
 ## Next step: Phase 3, the DevOps site. BYOK-1 stays OPEN in the background.
 
-BYOK-1 results so far (OBSERVED, entrant's browser, keys never in files or chat):
+BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `docs/validation/2026-12-18-byok-1.txt`):
 
-- **OpenRouter, "Connect with OpenRouter" on the Testing page:** the connect flow worked and the key was saved. Three attempts, on `google/gemma-4-31b-it:free` and probably `z-ai/glm-5.3:free` (the second model change is unconfirmed), all ended with HTTP 429 "Provider returned error". Result: **INCONCLUSIVE**, not a pass. Free models share rate limits. A paid model such as `openai/gpt-oss-20b` needs credit on the entrant's account.
-- **Constraint (2026-12-18):** the entrant has no API key and cannot spend money. Free routes are listed in `docs/validation/2026-12-18-byok-1.txt`; widening the Testing CSP for a free-tier provider needs the entrant's approval.
-- **Anthropic direct:** NOT TESTED. Whether the entrant's Anthropic organization allows browser calls is UNKNOWN. Steps: Testing page, ⚙ AI model settings, click Anthropic, paste the key into the page field only, Save and start, send "Which tests failed in run TR-LED-0412?". Record PASS or FAIL with the exact error and any Console lines.
-- **Partner call with a live model:** NOT TESTED. A caller page is deployed at https://deliveryos-spike-pages.pages.dev (it calls the Testing network; ask "Ask Testing which tests failed in run TR-LED-0412."). Accept the consent card.
-- When a key is available (free routes only; no CSP change without the entrant's approval): rerun the tests, extend `docs/validation/2026-12-18-byok-1.txt`, update `docs/inference-plan.md` section 4.1. Delete the saved setups in the browser and revoke or cap the keys afterwards.
+- **OpenRouter Connect on the Testing page:** the connect flow worked, then every answer ended in HTTP 429 on free models. INCONCLUSIVE, not a pass.
+- **Anthropic direct and a partner call on a live model:** NOT TESTED. The entrant has no key and cannot spend money. Free routes need a CSP change, which needs the entrant's approval.
+- Live AI inference on the DevOps site has NEVER been run. Every DevOps browser check uses a scripted router and says so.
+- When a key exists: rerun on the deployed pages, extend the evidence file, update `docs/inference-plan.md` section 4.1, then delete the saved setups and revoke the keys.
+
+## Phase 3 progress (DevOps site, started 2026-12-18)
+
+- Built: seed, incident state machine, audit log, peer registry, plan, composer, recorder, deadline, evidence set, RCA, approval gate, 7 screens, actions, network, manifest, headers. CUT: the health screen and the scripted mode (DV-D2).
+- Local checks, saved in `docs/validation/`: unit and component tests, 15 mutation checks, official build `--check`, real-browser e2e through the real runtime and the deployed Testing peer with a SCRIPTED router. See `docs/decisions.md` section 10 for decisions DV-D1 to DV-D8.
+- Commits are local only. Deployment, Stage One alone and the Phase 3 report come last.
+- Resume: re-read this file, then `.kiro/specs/devops-site/tasks.md`. Reserved Pages projects: devops, repo, tasks (no content on repo and tasks).
 
 ## Open items
 

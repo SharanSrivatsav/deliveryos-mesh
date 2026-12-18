@@ -330,3 +330,50 @@ Source: the entrant's review message at STOP POINT 3. All are ACCEPTED instructi
 - **All earlier architectural decisions are unchanged.**
 - **Phase 3 may start at once, and Phase 2 may be pushed after the final checks.** Phase 3 is not pushed without the entrant's approval.
 - **Optional, built last:** the delivery health engine and the scripted inference mode.
+
+---
+
+## 10. Phase 3 decisions: the DevOps site (2026-12-18)
+
+Recorded while building `sites/deliveryos-devops/`. Labels as in `docs/architecture.md` section 1. None of them changes an accepted decision.
+
+### DV-D1. Store and logger live in the DevOps site, not in `shared/`
+
+- **Status:** JUDGMENT. `mesh-foundation` planned `shared/store.js` and `shared/logger.js`.
+- **Decision.** They are `sites/deliveryos-devops/js/lib/store.js` and `logger.js`. Only DevOps keeps durable state in v1.
+- **Rejected.** Adding them to `shared/`: `tools/sync-shared.mjs` copies every shared file into every site, so the already deployed Testing bundle would drift from the repository for code it never uses.
+- **Revisit** if Repo or Tasks need stored state.
+
+### DV-D2. The delivery health screen and score are CUT; the scripted mode is not built
+
+- **Status:** ACCEPTED by the entrant's Phase 3 brief ("keep the delivery health engine and scripted inference mode optional"). This is the second scope cut of D-5 (revised) and the first one together.
+- **Consequence.** The site has 7 screens, not 8. There is no Delivery Health nav entry, no placeholder (AC-devops-site-11.3). The RCA still carries a rule-based delivery-risk estimate, labelled PREDICTION with its basis. Contract v1.1.0 `metrics[]` (DH-1) is not started.
+- **Matrix.** Rows that mention the health score stay NOT STARTED and say why.
+
+### DV-D3. Two paths to an investigation: a local rule-based one and the assistant
+
+- **Decision.** "Run local investigation" records a plan written by rules and builds the evidence set from DevOps's own records only. It is not AI and contacts nobody. Every peer is listed as a missing input ("not consulted"). Partner calls happen only when the visitor asks the assistant, who then uses the runtime's consent card. The official mechanism has no other way to call a peer.
+- **Agents never change status.** The agent-facing writes only record a plan, a request, an answer and a model remark. Acknowledge, assign, escalate, resolve, request approval, approve and reject are page methods with no registered action.
+
+### DV-D4. `compose_peer_request` and the other recording actions are `write`
+
+- **Status:** ASSUMPTION, answering open item DV-O1 as the spec proposed. `agent-development-guidelines.md` section 4 says "a read action" mints the ids. The code treats it as `write` because it changes visible page state (a pending request). The steering sentence is NOT edited; the entrant should confirm.
+- **Why it is safe either way.** The edited runtime runs `read` and `write` without a dialog, and nothing consequential is a `write`.
+
+### DV-D5. A flagged pipeline log line is withheld from the model
+
+- **Decision.** `get_pipeline_run` replaces a log line the content policy flags with "(log line withheld: flagged by the content policy)". The page still shows the raw line, escaped, with a flag. DevOps's own findings are built from structured fields and parsed numbers, never copied from log text (INJ-3). This is containment, not detection (SEC-08).
+
+### DV-D6. Warnings from the official build, explained
+
+- `No "cruse" block`: a tool convention. The spec only links the CRUSE document. We draw our own screens.
+- `instructions do not say when to call deliveryos_testing`: AC-devops-site-4.1 forbids a hardcoded peer name in the instructions. The instructions say to call "the partner's tool" for each peer marked consult. The skill's check wants the tool named. We keep the requirement. If a live model fails to call the tool, this is the first thing to revisit.
+- `allowed_peers lists ...repo / ...tasks, but no agent calls`: those sites and their tools arrive in `cross-site-integration`. The origins are listed now, and the two Pages projects are reserved (`docs/validation/2026-12-18-peer-projects-reserved.txt`) so nobody else can serve content on them.
+
+### DV-D7. Known limit: the shared content policy refuses some plain wording
+
+- `approve_action` matches "run ... deployment" in ordinary prose, so a model's plan reason such as "the run failed after deployment" is refused. The refusal names the signal and tells the model to reword. The shared policy is a security heuristic and is not loosened here. Revisit with the contract owner if a live model keeps hitting it.
+
+### DV-D8. The real-browser check serves the site on port 8101
+
+- `tests/e2e/devops-e2e.mjs` serves the bundle on `http://127.0.0.1:8101` because the deployed Testing bridge lists that origin as a caller. It is one of the two temporary origins to remove before submission (`SEC-20-cleanup`). The scripted router is a test tool, not a visitor mode, and its output is never described as live AI.
