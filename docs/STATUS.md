@@ -7,7 +7,9 @@ Accurate as of the end of Phase 3 (2026-12-18 UTC, deployed commit `bba4d2b`, fi
 - **Phase 1 (Foundation) is COMPLETE.** Gate report: `docs/phase1-gate-report.md`.
 - **Phase 2 is ACCEPTED by the entrant (2026-12-18) as substantially complete, with BYOK-1 OPEN.** BYOK-1 must pass before final submission and does not block Phase 3. No money is to be spent. Full table: `docs/validation/phase2-summary.txt`. Decisions: `docs/decisions.md` section 9.
 - **Phase 2 push approved by the entrant** once the final checks pass. The push result is saved in `docs/validation/2026-12-18-phase2-push.txt`. **Phase 3 is NOT pushed without the entrant's approval.**
-- **Phase 3 (DevOps site) is BUILT, DEPLOYED and CHECKED, waiting for the entrant's review and push approval.** Summary: `docs/validation/phase3-summary.txt`. Do NOT start Phase 4 and do NOT push without the entrant.
+- **Phase 3 (DevOps site) is COMPLETE and PUSHED** (origin/main `ba83d8b`, 2026-12-18, `docs/validation/2026-12-18-phase3-push.txt`). Outstanding: live inference never run (BYOK-1 OPEN) and Stage One P2 skipped. Summary: `docs/validation/phase3-summary.txt`.
+- **Phase 4 (Repo site) is BUILT and being verified** (see Phase 4 progress). Do NOT push Phase 4 without the entrant. Do NOT start Phase 5.
+- **Entrant decisions (2026-12-18):** one coordinated runtime update to a pinned upstream commit before submission, then retest every site (not done yet); Testing redeployed with staged files and without test origins (done in Phase 4); credit economy: reuse shared code, targeted tests, no extra planning docs.
 - Code exists in `sites/deliveryos-testing/` and `sites/deliveryos-devops/` (both deployed). The repo and tasks sites are `.gitkeep` only. The Pages projects `deliveryos-repo` and `deliveryos-tasks` are reserved and empty (accepted by the entrant).
 
 ## Done, with commits
@@ -38,6 +40,13 @@ BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `do
 - Entrant decisions applied (2026-12-18): strict `approve_action` kept, false positives documented (DV-D7); `compose_peer_request` stays `write`, steering line fixed (DV-D4); the reserved Pages projects accepted.
 - Runtime copy (`be495ff`) differs from upstream `main` `0cd82ff` in 6 of 39 files (DV-D9). Not updated. Entrant to decide when, ideally for all sites together before submission.
 - Phase 3 commits are LOCAL only, nothing pushed, `origin/main` is `8f1e2eb`. Next: the entrant reviews, then approves the push. Phase 4 has not been started.
+
+## Phase 4 progress (Repo site, started 2026-12-18)
+
+- Built from the Testing pattern: `sites/deliveryos-repo/` (seed, indicators, evidence builder, 6 read actions, bridge, page, manifest, hocon, `_headers`). Decisions RP-D1 to RP-D3 and DV-D12 in `docs/decisions.md` section 11.
+- Local: 21 Repo tests, `run-checks repo-site` 7 of 7 steps exit 0 (5 Repo mutations caught). Commit `701c77d` (local, unpushed).
+- DV-D12: the DevOps request summary had to stop naming the pipeline run (the content policy refused it for INC-0008). Needs the DevOps redeploy.
+- Resume: deploy Repo, Testing (no test origins) and DevOps from a clean commit with `tools/stage-deploy.mjs`; run the final checks (`run-checks` for repo, testing and devops, `deployed-checks`, `deployed-absent-check`, `check_partner`, DevOps e2e, Stage One for Repo); save evidence as `docs/validation/2026-12-18-repo-*`; matrix section N; report. Never push.
 
 ## Open items
 

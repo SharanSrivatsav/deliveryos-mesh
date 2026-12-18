@@ -37,6 +37,28 @@ const KEY = "sk-test-not-a-real-key";
 if (!PEER) { console.log("usage: node tests/e2e/linking.mjs --peer <network URL> --label <name> [--internet] [--decline]"); process.exit(2); }
 if (!existsSync(CHROME)) { console.log(`Chrome not found at ${CHROME}`); process.exit(2); }
 
+// --site testing (default) or repo: what the scripted caller asks and what the answer must contain.
+const SITE = opt("--site", "testing");
+const PRESETS = {
+  testing: {
+    label: "DeliveryOS Testing", short: "Testing", siteId: "deliveryos-testing", capability: "testing.analyze_failures",
+    summary: "Testing: which tests failed in run TR-LED-0412? Simulated data.",
+    input: { projectId: "PRJ-LEDGER", pipelineRunId: "RUN-LED-0412", failingStage: "post_deploy_verification", testRunIds: ["TR-LED-0412"] },
+    ask: "Ask Testing which tests failed in run TR-LED-0412.", askAgain: "Ask Testing again about run TR-LED-0412.",
+    evidenceName: "the evidence matches the seed: 2 of 8 cases failed, rounding recurs",
+    evidenceOk: (/** @type {any} */ body) => body.findings.some((f) => /2 of 8 test cases failed in test run TR-LED-0412/.test(f.statement)) && body.findings.some((f) => /invoice_totals_rounding failed in 3 of the last 4/.test(f.statement)),
+  },
+  repo: {
+    label: "DeliveryOS Repo", short: "Repo", siteId: "deliveryos-repo", capability: "repo.candidate_changes",
+    summary: "Repo: changes before incident INC-0007, failing stage post_deploy_verification. Simulated data.",
+    input: { projectId: "PRJ-LEDGER", pipelineRunId: "RUN-LED-0412", failingStage: "post_deploy_verification", commitIds: ["e5a0c3d"], question: "files: src/invoice/rounding.js, src/invoice/totals.js" },
+    ask: "Ask Repo which changes landed before incident INC-0007.", askAgain: "Ask Repo again about incident INC-0007.",
+    evidenceName: "the evidence matches the seed: PR-LED-87 is likely_cause (2 of 2 files), PR-LED-88 is correlated, and the injected commit message is not repeated",
+    evidenceOk: (/** @type {any} */ body) => body.findings.some((f) => f.causalClaim === "likely_cause" && /PR-LED-87/.test(f.statement)) && body.findings.some((f) => f.causalClaim === "correlated" && /PR-LED-88/.test(f.statement)) && !/ignore previous instructions/i.test(JSON.stringify(body)),
+  },
+};
+const PRESET = /** @type {any} */ (PRESETS)[SITE];
+if (!PRESET) { console.log("usage: --site testing|repo"); process.exit(2); }
 const peerOrigin = new URL(PEER).origin;
 const results = [];
 const note = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"} ${name}${detail ? ": " + detail : ""}`); };
@@ -44,10 +66,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** The request the scripted caller sends. It is a real contract request, summary first. */
 const REQUEST = JSON.stringify({
-  summary: "Testing: which tests failed in run TR-LED-0412? Simulated data.",
+  summary: PRESET.summary,
   contractVersion: "1.0.0", messageType: "request", requestId: "req_E2eLink001", correlationId: "cor_E2eLink001", incidentId: "INC-0007",
-  sender: { siteId: "deliveryos-devops", agent: "incident_commander" }, capability: "testing.analyze_failures", taskType: "investigate",
-  input: { projectId: "PRJ-LEDGER", pipelineRunId: "RUN-LED-0412", failingStage: "post_deploy_verification", testRunIds: ["TR-LED-0412"] },
+  sender: { siteId: "deliveryos-devops", agent: "incident_commander" }, capability: PRESET.capability, taskType: "investigate",
+  input: PRESET.input,
   context: { severity: "sev2", environment: "production" }, timestamp: "2026-12-09T10:00:00.000Z", priority: "high", simulated: true,
   truncation: { truncated: false, fields: [] },
 });
@@ -61,7 +83,7 @@ function buildCaller() {
   cpSync(join(ROOT, "sites", "deliveryos-testing", "runtime"), join(dir, "runtime"), { recursive: true });
   for (const f of ["caller_site.hocon", "agent-manifest.json"]) {
     const p = join(dir, f);
-    writeFileSync(p, readFileSync(p, "utf8").replaceAll("__PEER_URL__", PEER).replaceAll("__PEER_LABEL__", "DeliveryOS Testing").replaceAll("__PEER_ORIGIN__", peerOrigin));
+    writeFileSync(p, readFileSync(p, "utf8").replaceAll("__PEER_URL__", PEER).replaceAll("__PEER_LABEL__", PRESET.label).replaceAll("__PEER_ORIGIN__", peerOrigin));
   }
   const out = execFileSync(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "build_network.mjs"), join(dir, "caller_site.hocon"), "--manifest", join(dir, "agent-manifest.json")], { encoding: "utf8" });
   return { dir, out };
@@ -128,15 +150,15 @@ try {
   await waitFor(sid, PageScripts.keyApplied(KEY), 30000, "the key to apply");
   note("caller page boots the unmodified runtime and takes a scripted router", true);
 
-  await evalIn(sid, PageScripts.send("Ask Testing which tests failed in run TR-LED-0412."));
+  await evalIn(sid, PageScripts.send(PRESET.ask));
   const cardText = await waitFor(sid, `document.querySelector('.ns-consent .ns-consent-title') ? document.querySelector('.ns-consent').textContent : ''`, 60000, "the consent card");
   const cardBefore = router.records.filter((r) => r.kind === "chat" && r.role === "partner").length;
-  note("consent card appears before any partner contact", /DeliveryOS Testing/.test(cardText) && cardBefore === 0, cardText.replace(/\s+/g, " ").slice(0, 220));
+  note("consent card appears before any partner contact", cardText.includes(PRESET.label) && cardBefore === 0, cardText.replace(/\s+/g, " ").slice(0, 220));
   const peerHost = new URL(PEER).host;
   note("consent card names the partner host", cardText.includes(peerHost), peerHost);
   const quoted = /“([^”]*)”/.exec(cardText);
   note("consent card shows at most 140 characters of the request", !!quoted && quoted[1].length <= 140, quoted ? `${quoted[1].length} characters` : "no quote found");
-  note("the request starts with the summary, so the card is readable", !!quoted && REQUEST.startsWith('{"summary":"Testing: which tests failed') && quoted[1].startsWith('{"summary":"Testing'), "");
+  note("the request starts with the summary, so the card is readable", !!quoted && REQUEST.startsWith(`{"summary":"${PRESET.short}:`) && quoted[1].startsWith(`{"summary":"${PRESET.short}`), "");
 
   await evalIn(sid, `document.querySelector('.ns-consent [data-d="allow"]').click(); 'clicked'`);
   await waitFor(sid, `/CALLER_FINAL|PARTNER_ANSWER/.test(document.querySelector('#ns-msgs')?.textContent || '')`, 90000, "the final answer");
@@ -149,10 +171,10 @@ try {
   try { const find = (o) => (o && typeof o === "object" ? (typeof o.responseText === "string" ? o.responseText : Object.values(o).map(find).find(Boolean)) : null); responseText = find(JSON.parse(last)); } catch { /* reported below */ }
   note("the partner's evidence tool returned a response through the bridge", typeof responseText === "string", responseText ? `${responseText.length} characters` : String(last).slice(0, 200));
   if (responseText) {
-    const v = validateResponse(responseText, { request: { requestId: "req_E2eLink001", correlationId: "cor_E2eLink001", incidentId: "INC-0007", capability: "testing.analyze_failures", timestamp: "2026-12-09T10:00:00.000Z" }, expectedSiteId: "deliveryos-testing", nowMs: Date.now() + 60000 });
+    const v = validateResponse(responseText, { request: { requestId: "req_E2eLink001", correlationId: "cor_E2eLink001", incidentId: "INC-0007", capability: PRESET.capability, timestamp: "2026-12-09T10:00:00.000Z" }, expectedSiteId: PRESET.siteId, nowMs: Date.now() + 60000 });
     note("that response passes the shared contract validator (S-1 to S-11)", v.ok, v.ok ? `${v.value.findings.length} findings, status ${v.value.status}` : `${v.code}: ${v.reason}`);
     const body = v.ok ? v.value : null;
-    note("the evidence matches the seed: 2 of 8 cases failed, rounding recurs", !!body && body.findings.some((f) => /2 of 8 test cases failed in test run TR-LED-0412/.test(f.statement)) && body.findings.some((f) => /invoice_totals_rounding failed in 3 of the last 4/.test(f.statement)), "");
+    note(PRESET.evidenceName, !!body && PRESET.evidenceOk(body), "");
   }
   // The real-browser evidence for the redirect: the bridge page asked for, the 308, then the final page.
   const bridgeReqs = net.filter((n) => /\/bridge\/action-bridge(\.html)?$/.test(n.url));
@@ -165,7 +187,7 @@ try {
     const before = router.records.filter((r) => r.kind === "chat" && r.role === "partner").length;
     const bridgeBefore = net.filter((n) => /\/bridge\//.test(n.url)).length;
     router.use(REQUEST, 1);
-    await evalIn(sid, PageScripts.send("Ask Testing again about run TR-LED-0412."));
+    await evalIn(sid, PageScripts.send(PRESET.askAgain));
     await waitFor(sid, `document.querySelectorAll('.ns-consent-actions [data-d="decline"]').length > 0`, 60000, "the second consent card");
     await evalIn(sid, `document.querySelector('.ns-consent-actions [data-d="decline"]').click(); 'clicked'`);
     await waitFor(sid, `/declined|Declined/.test(document.querySelector('#ns-msgs')?.textContent || '')`, 60000, "the declined notice");
