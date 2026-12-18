@@ -1,0 +1,74 @@
+Local check_partner.mjs runs against the Testing site
+time (UTC): 2026-12-18T12:14:14.287Z ; node v24.18.0 ; tested commit: accdf19 ; working tree dirty: true
+server: node reference/agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/deliveryos-testing --port 8102 --open-as localhost
+working directory: d:\deliveryos-mesh
+
+##### command: node reference/agentic-web/skills/agentify-website/scripts/check_partner.mjs http://localhost:8102/deliveryos_testing --origin http://127.0.0.1:8101
+exit code: 0
+output:
+Partner network: http://localhost:8102/deliveryos_testing
+Caller origin: http://127.0.0.1:8101
+Read: http://localhost:8102/agent-manifest.json (200)
+Read: http://localhost:8102/deliveryos_testing.network.json (200)
+Read: http://localhost:8102/links.json (200)
+Read: http://localhost:8102/bridge/action-bridge.html (200)
+Read: http://localhost:8102/runtime/action-bridge.js (200)
+Read: http://localhost:8102/bridge/agent-manifest.json (200)
+Read: http://localhost:8102/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://localhost:8102/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the DeliveryOS Testing website. You help with simulated test runs, test failures, recurring failures and flaky tests, and you answer evidence requests from other DeliveryOS sites."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - quality_analyst (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action list_test_runs, if the partner's bridge shares it with this site
+      website action get_test_run, if the partner's bridge shares it with this site
+      website action analyze_failures, if the partner's bridge shares it with this site
+      website action get_failure_history, if the partner's bridge shares it with this site
+      website action find_test_runs, if the partner's bridge shares it with this site
+      website action build_evidence_response, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://localhost:8102"
+  tools of the calling agent: "http://localhost:8102/deliveryos_testing"
+  link_labels in the .hocon: "http://localhost:8102/deliveryos_testing": "DeliveryOS Testing Assistant" (suggested; write your own)
+  Tool name the model sees: deliveryos_testing
+
+OK: http://localhost:8102/deliveryos_testing can be called from http://127.0.0.1:8101.
+
+##### command: node reference/agentic-web/skills/agentify-website/scripts/check_partner.mjs http://localhost:8102/deliveryos_testing
+exit code: 0
+output:
+Partner network: http://localhost:8102/deliveryos_testing
+Caller origin: any site. Pass --origin <this site's origin> to check yours.
+Read: http://localhost:8102/agent-manifest.json (200)
+Read: http://localhost:8102/deliveryos_testing.network.json (200)
+Read: http://localhost:8102/links.json (200)
+Read: http://localhost:8102/bridge/action-bridge.html (200)
+Read: http://localhost:8102/runtime/action-bridge.js (200)
+Read: http://localhost:8102/bridge/agent-manifest.json (200)
+Read: http://localhost:8102/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://localhost:8102/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the DeliveryOS Testing website. You help with simulated test runs, test failures, recurring failures and flaky tests, and you answer evidence requests from other DeliveryOS sites."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - quality_analyst (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action list_test_runs, if the partner's bridge shares it with this site
+      website action get_test_run, if the partner's bridge shares it with this site
+      website action analyze_failures, if the partner's bridge shares it with this site
+      website action get_failure_history, if the partner's bridge shares it with this site
+      website action find_test_runs, if the partner's bridge shares it with this site
+      website action build_evidence_response, if the partner's bridge shares it with this site
+  links.json: none
+
+A site that calls this network adds:
+  allowed_peers in agent-manifest.json: "http://localhost:8102"
+  tools of the calling agent: "http://localhost:8102/deliveryos_testing"
+  link_labels in the .hocon: "http://localhost:8102/deliveryos_testing": "DeliveryOS Testing Assistant" (suggested; write your own)
+  Tool name the model sees: deliveryos_testing
+
+OK: http://localhost:8102/deliveryos_testing can be called from other sites.
+
+summary: both forms exit 0

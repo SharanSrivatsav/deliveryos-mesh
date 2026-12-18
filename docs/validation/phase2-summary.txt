@@ -1,0 +1,70 @@
+PHASE 2 SUMMARY: gates and the Testing site
+written (UTC): 2026-12-18 ; repository HEAD when the checks ran: accdf19 ; node v24.18.0 ; Windows
+deployed URL: https://deliveryos-testing.pages.dev (Cloudflare Pages project deliveryos-testing, production branch release, deployed from commit 8006e5d; nothing under sites/ changed after that commit)
+nothing is pushed. Local commits ahead of origin/main (cf1af30): 7.
+
+Labels: VERIFIED = a command was run and its output is saved in the named file. OBSERVED = seen by a person, reported, not a saved command output. NOT TESTED, UNKNOWN, UNVERIFIED as defined in docs/architecture.md section 1.
+
+PHASE 2 VERDICT
+- Testing site: built, deployed and checked. Every automated check passes.
+- BYOK-1 (task 0b): OPEN. No provider has passed. This is the one gate not met.
+- Phase 2 is therefore complete except for BYOK-1. Whether Phase 3 may start with the gate open is for the entrant to decide.
+
+1. CHECK RESULTS
+| # | Check | Result | Label | Evidence |
+|---|---|---|---|---|
+| 1 | Preflight: clean tree at cf1af30, upstream compared, no official validation script published | done | VERIFIED | 2026-12-15-upstream-check.txt |
+| 2 | SPIKE-1 Pages half: _headers works, CORS removable, exact sandbox CSP, 404s, 308 on bridge/ | all pass | VERIFIED | 2026-12-15-spike1-pages.txt, -pages-control.txt, -hosting-headers.txt |
+| 3 | SPIKE-1 Workers half | not measured (no workers.dev subdomain could be registered by command) | NOT TESTED | 2026-12-15-spike1-deploy-log.txt |
+| 4 | H-7 decided by the entrant: Cloudflare Pages | recorded in docs/decisions.md | DECIDED | 2026-12-15-spike1-h7-recommendation.md |
+| 5 | Runtime copy equals upstream git blobs at be495ff (39 files) | 0 problems | VERIFIED | 2026-12-18-testing-site-checks-final.txt |
+| 6 | shared/ copies match shared/ (1 site, 12 files) | exit 0 | VERIFIED | same |
+| 7 | Schema module and Testing seed match their generators | exit 0 | VERIFIED | same |
+| 8 | Repo checks: banned APIs, secrets, placeholders, third-party URLs, python under sites/, manifest rules, ts-check | exit 0 (46 source files, 227 files) | VERIFIED | same |
+| 9 | Official build_network.mjs --check on the Testing site | exit 0, files up to date | VERIFIED | same |
+| 10 | Unit and component tests | 57 of 57 pass | VERIFIED | same |
+| 11 | Mutation check: each of 5 safeguards, removed, makes a test fail | 5 of 5 caught, files restored | VERIFIED | same |
+| 12 | check_partner.mjs, local and deployed, with and without --origin | exit 0 each (the deployed runs print the bridge 308 warning, explained below) | VERIFIED | local: 2026-12-18-check-partner-local.txt (both forms exit 0); deployed: 2026-12-15-testing-deployed-ht.txt (HT-8a, HT-8b) |
+| 13 | Deployed checks HT-1 to HT-10 (200, CORS only on the six public files, sandbox CSP, 404, bridge 308 then 200 without X-Frame-Options, page CSP) | 25 of 25 pass | VERIFIED | 2026-12-15-testing-deployed-ht.txt |
+| 14 | Real Chrome linking check against the deployed Testing site: consent card names the host, shows at most 140 characters, bridge frame loads after the 308, response passes the shared validator, declining sends nothing | 16 of 16 pass (scripted router, fake key) | VERIFIED, no live model | 2026-12-15-e2e-linking-deployed.txt ; local run: 2026-12-15-e2e-linking-local.txt |
+| 15 | Page smoke check on the deployed page, including 360 px width, CSP violations, console errors | 19 of 19 pass | VERIFIED | 2026-12-15-e2e-page-deployed.txt |
+| 16 | Deploy log | commit 8006e5d, exit 0 | VERIFIED | 2026-12-15-testing-deploy.txt |
+| 17 | Secret scan: staged diff at every commit | exit 0 each time | VERIFIED | commit helper output (not saved to a file) |
+| 18 | Secret-shape scan of the whole git history (19 commits, 30099 added lines) | 1 match, a false positive (the fake test key "sk-test-not-a-real-key") | VERIFIED, pattern limits stated | 2026-12-18-secret-scan-history.txt |
+| 19 | Line endings: no BOM, one trailing newline, balanced code fences, on every committed file | 0 problems per commit | VERIFIED | commit helper output (not saved to a file) |
+| 20 | Official validation script | none published (upstream main 4d220d4, only docs/agentic_websites.md changed vs the clone) | VERIFIED absence on 2026-12-15; re-check before the next milestone | 2026-12-15-upstream-check.txt |
+| 21 | BYOK-1 OpenRouter | connect flow worked; 4 attempts ended in HTTP 429 from free models | INCONCLUSIVE, OBSERVED by the entrant | 2026-12-18-byok-1.txt |
+| 22 | BYOK-1 Anthropic direct | not run, entrant has no key and cannot spend money | NOT TESTED | 2026-12-18-byok-1.txt |
+| 23 | BYOK-1 partner call on a live model | not run | NOT TESTED | 2026-12-18-byok-1.txt |
+| 24 | Keyboard and screen-reader pass on the Testing page | not run | NOT TESTED | none |
+| 25 | TS-7: does a live model relay the evidence response unchanged (A-1, O-2) | not run, needs a working key | NOT TESTED | none |
+
+2. WARNINGS FROM THE OFFICIAL TOOLS, EXPLAINED
+- build_network.mjs: "No cruse block. The render_cruse tool and generative UI context will be off." We chose not to add a cruse block: the Testing page draws its own tables and charts and the analyst only answers questions. This is a tool convention, not a spec requirement: a search of the spec at reference/agentic-web/docs/worldwide_agentic_web_mvp_spec.md for "cruse" finds only a reference link to the CRUSE document (line 463), no requirement (OBSERVED, grep). The effect is that the assistant cannot render generated forms or charts.
+- build_network.mjs on the test caller: "partner_rules differs from templates/network.hocon". The caller page is a test fixture, not a shipped site. The DevOps site must copy partner_rules per the skill when it is built.
+- check_partner.mjs: "WARNING: The bridge page ... redirects ... The runtime follows it." Cloudflare Pages answers /bridge/action-bridge.html with a 308 to /bridge/action-bridge and offers no switch to turn that off (SPIKE-1). A real Chrome followed it on the deployed host (row 14). What the spec says: it says the runtime follows normal browser redirects when it fetches the network definition (spec line 250) and that a redirect to a different origin is a new consent destination (line 395). It says nothing about a redirect on the bridge page, and ours stays on the same origin. So the bridge redirect is neither required nor forbidden by the spec text I found (OBSERVED, grep for "redirect"). What the tools enforce: check_partner.mjs prints the warning and exits 0, and the runtime follows it.
+- What the spec requires versus what the skill's template enforces was kept apart as far as the sources allow. The only tool-enforced items I could confirm are the ones the tools print above. No conformance claim beyond "these official tools exit 0" is made.
+
+3. FILES CHANGED SINCE cf1af30 (the last pushed commit)
+- 160 files changed, 19384 insertions, 30 deletions (git diff --shortstat cf1af30..HEAD, before the last two evidence commits).
+- By folder: sites/deliveryos-testing 78 files; docs/validation 46 (incl. spike content); tests/e2e 7; tests/foundation 3; shared/ 12 files; tools 9 scripts; specs/seed-ids.json; docs/decisions.md, compliance-matrix.md, STATUS.md, inference-plan.md; .gitignore; .gitattributes.
+- Line counts of tracked files: Testing site excluding runtime/ and shared/ 3176; unmodified runtime copy 9337; shared/ 1881; tools/ 935; tests/ 767; Testing site tests 231.
+- Commits, oldest first: f638335 SPIKE-1 and H-7; 27a5779 Testing site, shared foundation, checks, browser tests; 8006e5d deployed-site check tool; eb5d6a5 deploy and browser evidence; 8f74b43 compliance matrix; fc22198 STATUS; accdf19 BYOK-1 state; plus the Phase 2 close commit.
+
+4. DECISIONS MADE IN PHASE 2 (docs/decisions.md)
+H-7 Pages (entrant). TOOL-2 wrangler 4.173.1 via npx, not in the repo. TOOL-3 official Chrome harness used read-only. TS-D1 the Testing evidence response is built by code, the model only relays it (so the analysis is rule-based, not AI). TS-D2 a test name flagged by the content policy is withheld. D-11a template-derived site.js is exempt from ts-check. H-2a deploy by Direct Upload instead of Git integration, because nothing may be pushed: NEEDS THE ENTRANT'S CONFIRMATION.
+
+5. OPEN RISKS AND ITEMS FOR THE ENTRANT
+1. BYOK-1 open (rows 21 to 23). The project rule blocks submission until two providers pass. Free options that cost no money are listed in 2026-12-18-byok-1.txt. Widening the Testing CSP for Google AI Studio or Groq is a change that needs the entrant's approval.
+2. H-2a: a Direct Upload Pages project cannot later be switched to Git integration (hosting-plan S-7); the workaround is delete and recreate.
+3. Only the Testing site exists. DevOps (the submitted URL), Repo and Tasks do not.
+4. SEC-20-cleanup: the Testing bridge callerOrigins hold https://deliveryos-devops.pages.dev (planned, project not created, so the name is unreserved and anyone could claim it), plus two test origins (http://127.0.0.1:8101 and https://deliveryos-spike-pages.pages.dev) that must be removed before submission.
+5. No LICENSE file for our own code (only NOTICE.txt and the runtime's LICENSE.txt). The license choice is the entrant's.
+6. The OpenRouter key from the Connect flow is still saved in the entrant's browser. Delete the setup and revoke the key.
+7. The wrangler login (broad OAuth scopes) is still active. Optional: npx wrangler logout.
+8. The spike projects deliveryos-spike-pages (now the BYOK-1 caller) and deliveryos-spike-pages-control still exist.
+9. Cloudflare error 1010 blocks Python's default urllib User-Agent. Not a problem for browsers, curl or Node. A judging script using that User-Agent would be blocked (UNKNOWN whether any does).
+10. Peer links in the Testing page header are deferred until the other sites exist.
+11. Never describe the Testing analysis as "AI analysis".
+12. Still open from earlier: RULES-1 (live rules text, HTTP 403), the Otari credits yes or no, H-4 (no custom domain, unconfirmed), Q7 and Q5a drafted and not posted, Q1, Q3, Q4 unanswered.
+13. Peer-answer containment limit (SEC-10) is unchanged and untested on a live model.

@@ -5,9 +5,9 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 ## Phase and pass
 
 - **Phase 1 (Foundation) is COMPLETE.** Gate report: `docs/phase1-gate-report.md`.
-- **Phase 2 is IN PROGRESS (updated 2026-12-15).** Done: SPIKE-1, H-7 (Pages), the Testing site built and deployed at https://deliveryos-testing.pages.dev, official-flow checks, compliance matrix section L. **Open: BYOK-1 (task 0b) and the Phase 2 close (summary file, STOP POINT 3).**
+- **Phase 2 is COMPLETE EXCEPT BYOK-1 (updated 2026-12-18). STOP POINT 3: waiting for the entrant's review.** Done: SPIKE-1, H-7 (Pages), the Testing site built and deployed at https://deliveryos-testing.pages.dev, official-flow checks, compliance matrix section L. Full table: `docs/validation/phase2-summary.txt`. **Open: BYOK-1 (task 0b).** Phase 3 (DevOps) does not start until the entrant approves it.
 - Only `sites/deliveryos-testing/` has code. The devops, repo and tasks sites are `.gitkeep` only.
-- Local commits are 5 ahead of `origin/main` (`cf1af30`). **Nothing is pushed.** Push only after STOP POINT 3 and the entrant's OK.
+- Local commits are ahead of `origin/main` (`cf1af30`). **Nothing is pushed.** Push only after the entrant's OK at STOP POINT 3, then print `git ls-remote origin refs/heads/main` and `git log -1 --oneline`.
 
 ## Done, with commits
 
@@ -25,6 +25,7 @@ Accurate as of the commit "Phase 1 Pass 3: specs, hooks, decisions, gate report"
 BYOK-1 results so far (OBSERVED, entrant's browser, keys never in files or chat):
 
 - **OpenRouter, "Connect with OpenRouter" on the Testing page:** the connect flow worked and the key was saved. Three attempts, on `google/gemma-4-31b-it:free` and probably `z-ai/glm-5.3:free` (the second model change is unconfirmed), all ended with HTTP 429 "Provider returned error". Result: **INCONCLUSIVE**, not a pass. Free models share rate limits. A paid model such as `openai/gpt-oss-20b` needs credit on the entrant's account.
+- **Constraint (2026-12-18):** the entrant has no API key and cannot spend money. Free routes are listed in `docs/validation/2026-12-18-byok-1.txt`; widening the Testing CSP for a free-tier provider needs the entrant's approval.
 - **Anthropic direct:** NOT TESTED. Whether the entrant's Anthropic organization allows browser calls is UNKNOWN. Steps: Testing page, ⚙ AI model settings, click Anthropic, paste the key into the page field only, Save and start, send "Which tests failed in run TR-LED-0412?". Record PASS or FAIL with the exact error and any Console lines.
 - **Partner call with a live model:** NOT TESTED. A caller page is deployed at https://deliveryos-spike-pages.pages.dev (it calls the Testing network; ask "Ask Testing which tests failed in run TR-LED-0412."). Accept the consent card.
 - After the tests: write `docs/validation/<date>-byok-1.txt` (no key material, PASS or FAIL per provider), update `docs/inference-plan.md` section 4.1, commit locally. If Anthropic fails, fall back to OpenRouter plus one other OpenAI-compatible provider. Then delete the saved setups in the browser and revoke or cap the keys.

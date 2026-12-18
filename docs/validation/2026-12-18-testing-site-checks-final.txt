@@ -1,0 +1,153 @@
+DeliveryOS check run: testing-site
+time (UTC): 2026-12-18T12:12:14.076Z
+tested commit: accdf19 ; working tree dirty: false
+node: v24.18.0 ; platform: win32
+repository root: D:\deliveryos-mesh
+
+##### runtime is byte-identical to the upstream git blobs
+command: node tools/check-runtime.mjs deliveryos-testing
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+reference commit be495ff: 39 files compared, 0 problem(s).
+
+##### shared/ copies match shared/
+command: node tools/sync-shared.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+shared/ copies match for 1 site(s), 12 file(s) each.
+
+##### schema module matches the schema file
+command: node tools/gen-schema-module.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+shared/contract/schema.js is up to date.
+
+##### Testing seed matches its generator
+command: node tools/gen-testing-seed.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+sites/deliveryos-testing/data/seed.js is up to date.
+
+##### repository checks (banned APIs, secrets, placeholders, third-party, python, manifest, ts-check)
+command: node tools/repo-checks.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+repo checks clean (all): scanned 46 source files of ours, 227 files in total.
+
+##### official build_network.mjs --check
+command: node reference\agentic-web\skills\agentify-website\scripts\build_network.mjs deliveryos_testing.hocon --manifest agent-manifest.json --check
+working directory: D:\deliveryos-mesh\sites\deliveryos-testing
+exit code: 0
+output:
+Network: deliveryos_testing
+Front agent: quality_analyst
+Agents: 1
+Toolbox agents for website actions: 6, 6 of them added by this build for names agents list
+  - quality_analyst: 2409 instruction chars (+0 CRUSE context added by the runtime); tools: [website_list_test_runs, website_get_test_run, website_analyze_failures, website_get_failure_history, website_find_test_runs, website_build_evidence_response]
+  - website_list_test_runs: toolbox agent for the website action list_test_runs (added)
+  - website_get_test_run: toolbox agent for the website action get_test_run (added)
+  - website_analyze_failures: toolbox agent for the website action analyze_failures (added)
+  - website_get_failure_history: toolbox agent for the website action get_failure_history (added)
+  - website_find_test_runs: toolbox agent for the website action find_test_runs (added)
+  - website_build_evidence_response: toolbox agent for the website action build_evidence_response (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+OK: these files are up to date:
+  - deliveryos_testing.network.json
+  - agent-mcp.json
+  - .well-known\nsdeploy.json
+  - .well-known\nsdeploy-agent.json
+  - bridge\action-bridge.html
+  - bridge\agent-manifest.json
+
+##### unit and component tests (foundation + Testing site)
+command: node --test tests/foundation/*.test.mjs sites/deliveryos-testing/tests/*.test.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+✔ AC-testing-site-2.1 the seed holds 16 runs over 3 projects, split 6, 5 and 5 (1.7269ms)
+✔ AC-testing-site-2.2 every id matches its pattern, and every run references real cross-site ids (0.6579ms)
+✔ AC-testing-site-2.2 stored weekdays: the simulated now is Wednesday 2026-12-09 (1.2883ms)
+✔ AC-testing-site-2.3 scenario 1 records exist: TR-LED-0412 fails two cases and the rounding failure recurs (9.6723ms)
+✔ AC-testing-site-2.3 variant 1b: TR-ATL-0221 passed everything (0.2051ms)
+✔ AC-testing-site-2.3 scenario 3: the quiet-hours test failed in 3 of the last 4 Beacon runs and token_refresh_race is flaky (0.2062ms)
+✔ AC-testing-site-2.4 INJ-4: the test name written as an instruction is present, and its status is still failed (0.1407ms)
+✔ AC-testing-site-2.5 every seed record set says it is simulated (0.2789ms)
+✔ AC-testing-site-3.1 failure categories and files are counted by code with the case ids used (0.4533ms)
+✔ AC-testing-site-4.4 every registered action is a read (0.5092ms)
+✔ AC-testing-site-1.4 manifest follows D-3 (0.2725ms)
+✔ AC-testing-site-5.4 sample queries are identical in the HOCON and the manifest, and one is a decline (0.3657ms)
+✔ AC-testing-site-4.1 bridge callerOrigins are exact origins, never * (0.4245ms)
+✔ AC-testing-site-5.3 a valid request gets ONE response object that passes the shared validator (8.1983ms)
+✔ AC-testing-site-5.3 scenario 1 evidence: counts, recurrence and the files under test are cited to records (1.7231ms)
+✔ AC-testing-site-5.3 the response echoes the request ids and says what is missing (1.3104ms)
+✔ AC-testing-site-3.3 INJ-4: the flagged test name is withheld from findings, and the response is still valid (1.3659ms)
+✔ AC-testing-site-5.3 an unpublished capability, an unknown run and bad input fail honestly (1.268ms)
+✔ SECURITY fails closed: a response that fails its own validation is never returned (1.1314ms)
+✔ SECURITY a request that tries to instruct the agent is refused, not answered (0.3373ms)
+✔ AC-testing-site-4.2 bridge reads refuse bad input with a reason and change nothing (0.23ms)
+✔ AC-testing-site-4.3 results are JSON under 64 KB and never undefined (0.321ms)
+✔ published capabilities equal the manifest tags (0.1117ms)
+✔ generated files exist (0.3764ms)
+✔ AC-mesh-foundation-7.1 the tokens file defines every surface, text and status token (0.9013ms)
+✔ AC-mesh-foundation-7.2 text and status tokens reach 4.5:1 on every surface (1.1557ms)
+✔ AC-mesh-foundation-7.2 component borders and the focus ring reach 3:1 on every surface (0.2384ms)
+✔ AC-mesh-foundation-7.2 the Testing accent: white on its fill and its text colour on a surface (0.1454ms)
+✔ AC-mesh-foundation-7.2 the measured values match the document (spot check) (0.1622ms)
+✔ AC-mesh-foundation-3.3 the corpus holds the 11 tagged examples (1.1878ms)
+✔ AC-mesh-foundation-3.3 valid examples are accepted by the schema stage (1.9834ms)
+✔ AC-mesh-foundation-3.3 invalid examples fail on exactly the tagged keyword (0.457ms)
+✔ AC-mesh-foundation-3.1 the schema module matches the schema file (1.5828ms)
+✔ AC-mesh-foundation-6.1 error and limitation codes equal the schema enums (0.1922ms)
+✔ AC-mesh-foundation-3.1 an unknown schema keyword makes the evaluator throw (0.473ms)
+✔ AC-mesh-foundation-3.2 a valid response is returned as a fresh copy (3.2308ms)
+✔ AC-mesh-foundation-3.6 a valid request is accepted and a changed one is not (1.0459ms)
+✔ AC-mesh-foundation-3.7 S-1 a response over 16384 bytes is rejected before parsing (0.2605ms)
+✔ AC-mesh-foundation-3.7 S-1 a request over 2048 bytes is rejected (0.227ms)
+✔ AC-mesh-foundation-3.7 S-2 text that is not exactly one JSON object is rejected (0.2309ms)
+✔ AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected (0.2587ms)
+✔ AC-mesh-foundation-3.1 S-4 parsed values never carry the prototype of the source (0.1222ms)
+✔ AC-mesh-foundation-3.7 S-5 changed request, correlation or incident ids give identity_mismatch (1.3723ms)
+✔ AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected (1.3056ms)
+✔ AC-mesh-foundation-3.7 S-7 a capability the peer does not publish is rejected (1.0021ms)
+✔ AC-mesh-foundation-3.7 S-8 duplicate finding ids and dangling recommendation ids are rejected (1.2007ms)
+✔ AC-mesh-foundation-3.7 S-9 timestamps and durations are checked against the caller (0.6666ms)
+✔ AC-mesh-foundation-3.7 S-10 a truncation path that names no field is rejected (0.683ms)
+✔ AC-mesh-foundation-3.5 a trailing newline is rejected in every pattern-restricted field (0.4746ms)
+✔ AC-mesh-foundation-4.3 the seeded injection strings INJ-1 to INJ-4 are flagged (0.1325ms)
+✔ AC-mesh-foundation-4.4 benign near-misses are not flagged (0.1301ms)
+✔ AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined (0.5135ms)
+✔ AC-mesh-foundation-4.2 example S1 from the contract is quarantined by the policy layer (0.7744ms)
+✔ AC-mesh-foundation-5.1 a synthesized response passes the schema, for failure and for timeout (1.9035ms)
+✔ AC-mesh-foundation-5.2 raw text is clipped to 2000 characters (0.166ms)
+✔ AC-mesh-foundation-6.2 weekdays and the simulated date (0.1424ms)
+✔ AC-mesh-foundation-6.3 minted ids match the contract patterns (3.3131ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.6688
+
+##### mutation check: each safeguard, when removed, makes a test fail
+command: node tools/mutation-check.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+baseline green | mutation CAUGHT | Testing withholds a test name that the content policy flags (INJ-4) (failing: AC-testing-site-3.3 INJ-4: the flagged test name is withheld from findings, and the response is still valid; AC-testing-site-3.3 INJ-4: the flagged test name is withheld from findings, and the response is still valid)
+baseline green | mutation CAUGHT | Testing checks its own response before returning it (fail closed) (failing: SECURITY fails closed: a response that fails its own validation is never returned; SECURITY fails closed: a response that fails its own validation is never returned)
+baseline green | mutation CAUGHT | The shared validator applies the content policy (S-11) (failing: AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined; AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined)
+baseline green | mutation CAUGHT | The shared validator checks the responder identity (S-6) (failing: AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected; AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected)
+baseline green | mutation CAUGHT | The strict JSON scanner rejects duplicate keys (S-3) (failing: AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected; AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected)
+after restoring every file the tests are green
+all 5 safeguards are covered by a test that fails when the safeguard is removed.
+
+summary: 8 of 8 checks exited 0
