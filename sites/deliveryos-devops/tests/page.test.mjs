@@ -284,6 +284,24 @@ test("SECURITY INJ-3 a flagged pipeline log line is withheld from the model and 
   assert.equal(page.state.approvals.length, 0);
 });
 
+test("spec section 5 SECURITY reading the capabilities never contacts a partner; only the visitor's check does", async () => {
+  const { createPage } = await import("../js/page.js");
+  const { MemoryStorage } = await import("../js/lib/store.js");
+  const calls = [];
+  const page = createPage({ storage: new MemoryStorage(), fetchFn: async (url) => { calls.push(url); return { ok: false, status: 404, text: async () => "" }; }, timers: { set: () => 0, clear: () => {} } });
+  const r = page.listPeerCapabilities();
+  assert.equal(r.ok, true);
+  assert.equal(calls.length, 0, "no request was made");
+  assert.ok(r.peers.every((p) => p.status === "not_checked" && p.capabilities.length === 0));
+  assert.match(r.note, /Check peers now/);
+  const plan = page.recordInvestigationPlan({ incidentId: "INC-0007", entries: [{ peerSiteId: "deliveryos-testing", decision: "consult", capability: "testing.analyze_failures", reason: "post-deploy tests may explain the failure" }] });
+  assert.equal(plan.ok, false, "a consult needs a checked peer");
+  assert.match(plan.reason, /has not been checked/);
+  assert.equal(calls.length, 0);
+  await page.refreshPeers();
+  assert.equal(calls.length, 3, "the visitor's check reads exactly the three manifests");
+});
+
 test("AC-devops-site-7.3 model prose is stored apart from the evidence and never counted as evidence", async () => {
   const { page } = makePage();
   await investigateWithTesting(page);

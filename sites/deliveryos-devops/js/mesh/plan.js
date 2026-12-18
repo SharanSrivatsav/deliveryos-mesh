@@ -58,6 +58,7 @@ export function validatePlan(entries, registry) {
     let capability = typeof e.capability === "string" ? e.capability : "";
     if (e.decision === "consult") {
       const reg = registry.find((r) => r.siteId === peer.siteId);
+      if (reg && reg.status === "not_checked") return { ok: false, reason: `${peer.siteId} has not been checked. Ask the visitor to press Check peers now on the Mesh Network screen, or mark it skip with that reason.`, field: "capability" };
       if (!publishes(reg, capability)) return { ok: false, reason: `${peer.siteId} does not publish "${capability.slice(0, 60)}"${reg && reg.capabilities.length ? `. It publishes: ${reg.capabilities.join(", ")}` : ", or its manifest could not be read. Mark it skip with that reason"}.`, field: "capability" };
     } else capability = capability && /^[a-z]+\.[a-z0-9_]{3,48}$/.test(capability) ? capability : "";
     // Whether a skipped peer was unavailable is decided by code from the registry, not by the agent.

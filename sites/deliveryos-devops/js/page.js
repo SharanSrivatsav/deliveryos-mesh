@@ -142,10 +142,17 @@ export function createPage(opts = {}) {
       };
     },
 
-    async listPeerCapabilities() {
-      const stale = state.registry.every((e) => e.lastCheckedAt === null) || state.registry.some((e) => e.lastCheckedAt && nowMs() - Date.parse(e.lastCheckedAt) > 60000);
-      if (stale) await page.refreshPeers();
-      return { ok: true, simulated: true, peers: state.registry.map((e) => ({ siteId: e.siteId, status: e.status, capabilities: e.capabilities, networkUrl: e.networkUrl, brand: e.brand, reason: e.reason || null })), note: "Choose peers by published capability. A peer with no capability cannot be consulted." };
+    listPeerCapabilities() {
+      // Reading the registry never contacts a partner (spec section 5: consent before contact). Only the visitor's
+      // "Check peers now" button, behind a confirmation that names the origins, reads the partners' manifests.
+      const unchecked = state.registry.every((e) => e.lastCheckedAt === null);
+      return {
+        ok: true, simulated: true,
+        peers: state.registry.map((e) => ({ siteId: e.siteId, status: e.status, capabilities: e.capabilities, networkUrl: e.networkUrl, brand: e.brand, reason: e.reason || null })),
+        note: unchecked
+          ? "No partner has been checked yet, so no capability is known. Tell the visitor to press Check peers now on the Mesh Network screen, which asks their permission. Until then, record every peer as skip with that reason. Do not guess capabilities."
+          : "Choose peers by published capability. A peer with no capability cannot be consulted.",
+      };
     },
 
     async refreshPeers() {

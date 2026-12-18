@@ -3,7 +3,7 @@
 // and the message flow. A link is highlighted only when a recorded communication exists for that peer
 // (AC-devops-site-12.3). Nothing is animated.
 import { table } from "../../shared/ui/dom.js";
-import { h, svg, chip, code, when, Notice } from "./widgets.js";
+import { h, svg, chip, code, when, Notice, confirmDialog } from "./widgets.js";
 
 /** @param {string} text @param {number} x @param {number} y @param {string} cls */
 const label = (text, x, y, cls) => { const t = svg("text", { x, y, class: cls, "text-anchor": "middle" }); t.textContent = text; return t; };
@@ -33,7 +33,14 @@ export function renderMesh(root, page) {
   const s = page.getState();
   const st = { ...s, comms: page.state.comms };
   const note = Notice.node();
-  const button = h("button", { text: "Check peers now", attrs: { "data-key": "refresh" }, on: { click: async () => { Notice.set("Reading each peer's manifest…"); try { await page.refreshPeers(); Notice.set("Checked."); } catch (e) { Notice.set("The check failed. Nothing was changed."); } } } });
+  const origins = s.registry.map((/** @type {any} */ e) => e.origin);
+  const button = h("button", { text: "Check peers now", attrs: { "data-key": "refresh" }, on: { click: async () => {
+    // Contacting a third-party site needs the visitor's consent, naming the destination and the request (spec section 5).
+    const ok = await confirmDialog({ title: "Read the partner sites' public manifests?", sentence: "This page will fetch one public file, agent-manifest.json, from each partner site below, to learn which capabilities it publishes. Nothing else is sent: no key, no incident, no personal data. The partners see your IP address and browser, as any website does.", confirm: "Check the partner sites", decline: "Do not contact them", details: Object.fromEntries(origins.map((/** @type {string} */ o, /** @type {number} */ i) => [`Partner ${i + 1}`, `${o}/agent-manifest.json`])) });
+    if (!ok) { Notice.set("Not contacted. No partner capability is known."); return; }
+    Notice.set("Reading each peer's manifest…");
+    try { await page.refreshPeers(); Notice.set("Checked."); } catch (e) { Notice.set("The check failed. Nothing was changed."); }
+  } } });
   root.append(h("h1", { text: "Mesh Network" }), h("p", { class: "dm-lead", text: "DevOps asks three partner sites for evidence. A partner's identity and capabilities come from its own published manifest. A link lights up only when a call was recorded." }), diagram(st), h("div", { class: "dm-controls" }, [button]), note);
   for (const e of s.registry) {
     root.append(h("article", { class: "dm-card" }, [
