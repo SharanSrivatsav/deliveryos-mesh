@@ -264,14 +264,14 @@ try {
   await ev(PageScripts.send("Investigate incident INC-0007 and tell me the likely cause."));
   // Three partners, one consent card each, in the plan's order. Nothing is sent to a partner until its card is answered.
   for (const [host, label, short] of [["deliveryos-testing.pages.dev", "DeliveryOS Testing", "Testing"], ["deliveryos-repo.pages.dev", "DeliveryOS Repo", "Repo"], ["deliveryos-tasks.pages.dev", "DeliveryOS Tasks", "Tasks"]]) {
-    const cardText = await waitFor(`(() => { const c = document.querySelector('.ns-consent'); return c && c.textContent.includes(${JSON.stringify(host)}) ? c.textContent : ''; })()`, 90000, `the consent card for ${label}`);
+    const cardText = await waitFor(`(() => { const c = [...document.querySelectorAll('.ns-consent')].find((x) => x.textContent.includes(${JSON.stringify(host)})); return c ? c.textContent : ''; })()`, 90000, `the consent card for ${label}`);
     const quoted = /“([^”]*)”/.exec(cardText);
     const okCard = cardText.includes(label) && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith(`{"summary":"${short}: evidence for incident INC-0007`);
     const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
     note(`the consent card names ${label} and its host, and shows the request summary first (at most 140 characters)`, okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
     const before = router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length;
     note(`before the visitor answers the ${short} card, no ${short} model call has been made`, short === "Testing" ? before === 0 : !router.records.some((r) => r.kind === "chat" && r.websiteTools.includes(short === "Repo" ? "website_find_candidate_changes" : "website_get_workload")));
-    await ev(`document.querySelector('.ns-consent [data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
+    await ev(`[...document.querySelectorAll('.ns-consent')].find((x) => x.textContent.includes(${JSON.stringify(host)})).querySelector('[data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
     await sleep(500);
   }
   await waitFor(`((document.querySelector('#ns-msgs')?.textContent || '').match(/CALLER_FINAL/g) || []).length >= 2`, 90000, "the assistant's second final answer");
@@ -305,7 +305,8 @@ try {
   note("no console errors or exceptions (a failed peer fetch is expected only for a site that is not deployed)", problems.length === 0, problems.slice(0, 3).join(" | "));
   await shot("investigation");
 } catch (error) {
-  note("harness completed", false, error instanceof Error ? error.message : String(error));
+  const trace = router.records.filter((r) => r.kind === "chat").map((r) => `${r.websiteTools.length}ws/${r.tools.length}t -> ${r.reply?.tool || String(r.reply?.text || "").slice(0, 90)} | last result: ${String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 160)}`).join("\n      ");
+  note("harness completed", false, `${error instanceof Error ? error.message : String(error)}\n      model requests:\n      ${trace}`);
 } finally {
   const failed = results.filter((r) => !r.pass).length;
   const head = (() => { try { return execFileSync("git", ["-C", ROOT, "rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim(); } catch { return "unknown"; } })();
