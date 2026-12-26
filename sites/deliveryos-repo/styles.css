@@ -112,3 +112,9 @@ body > dialog button { margin-right: 8px; }
 
 /* A record that the content policy flags. Shown with text as well as colour. */
 .dm-flag { border-color: var(--dm-warn); color: var(--dm-warn); }
+/* The runtime draws these light by default; on this dark page their text was unreadable. */
+#agent-app .ns-anode { background: var(--dm-bg-raised); color: var(--dm-text-primary); }
+#agent-app .ns-consent-req { color: var(--dm-text-secondary); }
+#agent-app .ns-consent-actions button.ghost { color: var(--dm-warn); }
+#agent-app .ns-consent-done { color: var(--dm-ok); }
+#agent-app .ns-mact { background: var(--dm-bg-raised); }

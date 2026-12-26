@@ -26,6 +26,6 @@
 # approved set) and the three partner origins (SEC-21: the page reads each peer's manifest). frame-src lists the
 # partner origins, where the runtime loads each peer's hidden bridge frame. A router that is not listed is blocked.
 /
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; frame-src 'self' https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; frame-src 'self' https://deliveryos-testing.pages.dev https://deliveryos-repo.pages.dev https://deliveryos-tasks.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff

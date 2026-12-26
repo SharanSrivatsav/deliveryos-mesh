@@ -52,7 +52,7 @@ Cloudflare Pages. `_headers` removes the platform's default CORS header everywhe
 
 - Simulated data only. Nothing here measures real tests.
 - A model relays the evidence text. A live model could change it. The caller validates the text before using it and quarantines what fails, but a harmless-looking change in wording would pass.
-- The page CSP allows these model providers only: api.otari.ai, otari.ai, openrouter.ai, api.anthropic.com, api.openai.com. A key for another provider is blocked by the browser on this site.
+- The page CSP allows these model providers only: api.otari.ai, otari.ai, openrouter.ai, api.anthropic.com, api.openai.com, generativelanguage.googleapis.com. A key for another provider is blocked by the browser on this site.
 - The "requests served" view shows no number, because a request served to another site runs in that site's visitor's browser and this site has no server to count it.
 - The bridge page redirects once (`bridge/action-bridge.html` to `bridge/action-bridge`), a Cloudflare Pages behavior that cannot be turned off. The runtime and `check_partner.mjs` follow it (`docs/validation/2026-12-15-e2e-linking-deployed.txt`).
 - Cloudflare's bot check blocks Python's default `urllib` user-agent on this host (error 1010). curl, Node `fetch` and browsers are not blocked.

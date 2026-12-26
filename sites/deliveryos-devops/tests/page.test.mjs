@@ -395,3 +395,18 @@ test("AC-devops-site-13.1 and SEC-23 the page code never reads, stores or forwar
   assert.equal(site.split("byokKey").length - 1, needsKey.split("byokKey").length - 1, "byokKey appears only inside needsKey");
   assert.equal(/console\.[a-z]+\([^)]*(byok|key)/i.test(site) || /localStorage|sessionStorage/.test(site), false);
 });
+
+test("AC-devops-site-4.2 after a run that already asked a partner, only the person's Start a new investigation allows a new plan", async () => {
+  const { page } = makePage();
+  await investigateWithTesting(page);
+  const entries = [
+    { peerSiteId: "deliveryos-testing", decision: "consult", capability: "testing.analyze_failures", reason: "post-deploy tests failed" },
+    { peerSiteId: "deliveryos-repo", decision: "skip", reason: "not asked in this check" },
+    { peerSiteId: "deliveryos-tasks", decision: "skip", reason: "not asked in this check" },
+  ];
+  assert.equal(page.recordInvestigationPlan({ incidentId: "INC-0007", entries }).ok, false);
+  assert.equal(page.startInvestigation("INC-0007").ok, true);
+  assert.equal(page.recordInvestigationPlan({ incidentId: "INC-0007", entries }).ok, true);
+  assert.equal(page.composePeerRequest({ incidentId: "INC-0007", peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" }).ok, true);
+  assert.equal(page.startInvestigation("INC-0007").ok, false);
+});

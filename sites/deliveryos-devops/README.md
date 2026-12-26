@@ -55,7 +55,7 @@ npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-devops --bra
 
 `_headers` gives the six public agent files `Access-Control-Allow-Origin: *`, removes it everywhere else, sets the sandbox CSP on `runtime/sandbox-worker.js`, and sets the page CSP on `/` only. Cloudflare answers `bridge/action-bridge.html` with a 308 redirect to `bridge/action-bridge`, which the runtime follows (docs/validation/2026-12-15-spike1-pages.txt).
 
-The page CSP allows the model providers `api.otari.ai`, `otari.ai`, `openrouter.ai`, `api.anthropic.com` and `api.openai.com`, and the three partner origins for reading each partner's manifest and loading its bridge frame. A key for another provider is blocked by the browser.
+The page CSP allows the model providers `api.otari.ai`, `otari.ai`, `openrouter.ai`, `api.anthropic.com`, `api.openai.com` and `generativelanguage.googleapis.com`, and the three partner origins for reading each partner's manifest and loading its bridge frame. A key for another provider is blocked by the browser.
 
 ## Known limits
 

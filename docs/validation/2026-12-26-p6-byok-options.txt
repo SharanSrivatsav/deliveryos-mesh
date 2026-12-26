@@ -40,3 +40,21 @@ OBSERVED, entrant's browser, after Phase 6 (message and screenshot pasted by the
   (inference; the Developer panel trace was not captured). The model that openrouter/free routed to is UNKNOWN.
   Result for provider 1 (OpenRouter): standalone reply with tool use PASS, on the Testing page only.
   Still open: a partner call on a live model, and a second provider.
+  DevOps page, live model (entrant's paste): "Investigate incident INC-0007 and tell me the likely cause."
+    A consent card for DeliveryOS Repo appeared with the composed request summary and was allowed. The run then ended with
+    the runtime message "The agents did not finish within the 90 seconds each message gets."
+    So the live model reached the website tools and a partner tool call, and no full investigation finished.
+    Whether Testing was consulted first, and whether Repo answered, is UNKNOWN (timeline not captured).
+  DevOps page, second live message (Testing only). website_record_investigation_plan refused twice ("The plan must be
+    recorded before the first partner request"). The model reported the refusal, contacted no partner, invented no
+    evidence and offered no action it cannot take. Its incident facts (DEP-LED-0412, post_deploy_verification,
+    commit e5a0c3d, sev2) were read from the page.
+    It also reported that the earlier live run had planned Testing as SKIP and Repo and Tasks as consult, although
+    post-deploy tests failed (TR-LED-0412). Both points are defects to fix: the planning guidance, and no way to retry.
+  DevOps page, third live message (Testing only, after the entrant was asked to reset). The consent card for DeliveryOS
+    Testing appeared and was allowed; the run ended with the runtime's 90 second limit. openrouter/free has not completed
+    a partner call inside the budget (3 DevOps messages, no completed partner answer seen). Partner step: NOT PASSED.
+  DevOps page, Testing only, with a free Nemotron model offered in chat (entrant's statement and screenshot; exact model id not shown): consent for DeliveryOS
+    Testing allowed, the Testing agent shown as active, then the 90 second limit. NOT PASSED.
+  UI defect seen in the same screenshot: on the dark page, the agent names in "Agents working for you" (pale text on
+    white cards) and the request preview on the consent card are close to unreadable.

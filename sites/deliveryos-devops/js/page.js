@@ -171,7 +171,7 @@ export function createPage(opts = {}) {
       if (!checked.ok) return checked;
       let inv = latestInvestigation(incidentId);
       if (inv && (inv.communicationIds.length > 0 || [...state.pending.values()].some((p) => p.correlationId === inv.correlationId))) {
-        return refuse("The plan must be recorded before the first partner request. Requests were already made for this investigation.", "entries");
+        return refuse("The plan must be recorded before the first partner request. Requests were already made for this investigation. The visitor can press Start a new investigation on the Live Investigation screen.", "entries");
       }
       if (!inv) inv = page.createInvestigation(inc, "assistant");
       inv.plan = checked.plan;
@@ -303,7 +303,13 @@ export function createPage(opts = {}) {
     startInvestigation(/** @type {string} */ incidentId) {
       const inc = findIncident(incidentId);
       if (!inc) return refuse("No such incident.", "incidentId");
-      const inv = latestInvestigation(incidentId) && !latestInvestigation(incidentId)?.endedAt ? latestInvestigation(incidentId) : page.createInvestigation(inc, "assistant");
+      // Only the person starts again (the button), never the assistant. A run that stopped part way, for example at the
+      // runtime's time limit, keeps its records; the new investigation begins with no plan and no evidence.
+      const latest = latestInvestigation(incidentId);
+      const asked = latest ? [...state.pending.values()].filter((p) => p.correlationId === latest.correlationId) : [];
+      if (asked.some((p) => p.state === "open")) return refuse("A request is still waiting for its answer or its deadline. Try again after the deadline.", "incidentId");
+      const unused = latest && !latest.endedAt && latest.communicationIds.length === 0 && asked.length === 0;
+      const inv = unused ? latest : page.createInvestigation(inc, "assistant");
       if (inc.status === "open" || inc.status === "acknowledged") page.markInvestigating(incidentId);
       changed();
       return { ok: true, investigationId: inv.id };

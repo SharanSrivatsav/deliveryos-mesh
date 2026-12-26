@@ -24,6 +24,6 @@
 # 4. Page CSP on "/" only, never "/*", so it cannot reach sandbox-worker.js or bridge/ (SEC-19, SEC-21).
 # connect-src lists the model routers a visitor can use. A router that is not listed is blocked by the browser.
 /
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://otari.ai https://openrouter.ai https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff

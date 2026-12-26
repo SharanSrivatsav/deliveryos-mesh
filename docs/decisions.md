@@ -477,3 +477,11 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Decision.** Step 2 of the DevOps instructions now says what `deliveryos_testing`, `deliveryos_repo` and `deliveryos_tasks` answer and when to consult or skip each, and the plan lists them in the order testing, repo, tasks so validated evidence can be carried forward (XS-D1).
 - **Conflict.** `.kiro/steering/agent-development-guidelines.md` section 4 says peer names are not hardcoded in agent instructions. The entrant asked for the registered tool names (Phase 6 brief, 2026-12-26). The entrant's instruction is followed. Choice still depends on the published capability (`testing.*`, `repo.*`, `tasks.*`) and the plan is still validated against it by code.
 - **Effect.** The three "instructions do not say when to call" build warnings are gone. Expanded instructions are 4,957 characters (guideline: under about 5,000). `max_steps` and the call budget are unchanged. Whether a live model follows the rules is NOT TESTED.
+
+### XS-D3. Fixes from the first live-model runs (approved by the entrant, 2026-12-26)
+
+- **CSP.** `connect-src` on all four sites now also allows `https://generativelanguage.googleapis.com` (Google AI Studio), so a second no-cost provider can be tried for BYOK-1. A page can now send requests, with the visitor's Google key, to that origin. Nothing else is widened.
+- **Retry.** A run that stopped at the runtime's 90-second limit left an investigation that refused a new plan. The person can now press **Start a new investigation** on the Live Investigation screen once no request is waiting. The assistant cannot.
+- **Planning.** The live model skipped Testing although post-deploy tests had failed. The instructions now say to consult Testing when `post_deploy_verification` failed.
+- **Contrast.** The runtime's light agent cards and consent preview were unreadable on the dark pages. Site CSS overrides them.
+- **Not solved.** A full three-partner investigation may still exceed 90 seconds with a slow model.

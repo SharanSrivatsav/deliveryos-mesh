@@ -50,6 +50,7 @@ function controls(v, page, say) {
   const list = [h("button", { text: "Run local investigation (rule-based, no AI)", attrs: { "data-key": "local" }, on: { click: () => say(page.runLocalInvestigation(id)) } })];
   if (v.investigation) list.push(h("button", { text: "Conclude investigation", attrs: { "data-key": "conclude" }, on: { click: () => say(page.concludeInvestigation(id)) } }));
   else list.push(h("button", { text: "Start investigation for the assistant", attrs: { "data-key": "start" }, on: { click: () => say(page.startInvestigation(id)) } }));
+  if (v.investigation && (v.investigation.communicationIds.length || v.pending.length)) list.push(h("button", { text: "Start a new investigation", attrs: { "data-key": "restart" }, on: { click: () => say(page.startInvestigation(id)) } }));
   return h("section", { class: "dm-card" }, [
     h("h3", { text: "Investigate" }),
     h("p", { text: "A local investigation uses only this site's own records and a plan written by rules. It is not AI, and it does not contact any partner site." }),
