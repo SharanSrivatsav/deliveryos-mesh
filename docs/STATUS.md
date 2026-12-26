@@ -9,7 +9,7 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 - **Do NOT push without the entrant. Do NOT start Phase 7 without approval.**
 - **BYOK-1 PASSED, observed by the entrant** (OpenRouter and Google AI Studio; one live partner answer accepted). A live three-partner run has not completed. Matrix section R.
 - Live: https://deliveryos-devops.pages.dev (the URL to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
-- All four sites are deployed from `6785998` (XS-D3: Google AI Studio in the CSP, restart button, planning guidance, contrast). Matrix section Q.
+- Testing, Repo and Tasks are deployed from `6785998` and DevOps from `5fdb93f` (XS-D3 and XS-D4: Google AI Studio in the CSP, restart button, planning guidance, contrast, 90 s partner deadline). Matrix sections Q and R.
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified, all four sites.
 ## Done, with commits
 
