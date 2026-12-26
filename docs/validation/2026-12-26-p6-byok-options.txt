@@ -23,3 +23,20 @@ OPTION 3 Google AI Studio. Free, no card (third-party sources). NEEDS a CSP chan
   Free-tier prompts may be used by Google to improve products; our data is synthetic.
 NOT PRACTICAL: Groq free (https://console.groq.com/docs/rate-limits shows 8K tokens a minute and 100 requests a day for
   gpt-oss-120b; too low for the DevOps prompt; also needs a CSP change). OpenAI and Anthropic need payment.
+
+OBSERVED, entrant's browser, after Phase 6 (message and screenshot pasted by the entrant; no key material copied here):
+  Testing page, question "Which tests failed in run TR-LED-0412?". Error: HTTP 429 from openrouter.ai, "Provider returned error".
+  The settings panel showed model google/gemma-4-31b-it:free in use, so z-ai/glm-5.3:free has NOT been tried yet.
+  Result: not a pass. No reply and no tool call.
+  Otari: the entrant states they are not among the first 100 registrants and have no free credits. Option 2 is closed without payment.
+  Second attempt (entrant screenshot): model in use z-ai/glm-5.3:free. Same HTTP 429 "Provider returned error". Not a pass.
+  Third attempt: model setting openrouter/free (settings screenshot). The entrant pasted a reply on the Testing page.
+  Question: "Which tests failed in run TR-LED-0412?"
+  Reply (summarized): project PRJ-LEDGER, suite post_deploy, started 2026-12-08; 8 tests, 2 failed, 6 passed.
+    invoice_totals_rounding (regression): expected total 100.05, got 100.04 (rounding mode half_even instead of half_up)
+    invoice_api_contract_v2 (api): GET /v2/invoices/INV-1042 returned status 500, expected 200
+  Checked against sites/deliveryos-testing/data/seed.js (run TR-LED-0412): names, categories, messages, suite, date and
+  the two failures match. These values are only available through the site's read actions, so a tool call ran
+  (inference; the Developer panel trace was not captured). The model that openrouter/free routed to is UNKNOWN.
+  Result for provider 1 (OpenRouter): standalone reply with tool use PASS, on the Testing page only.
+  Still open: a partner call on a live model, and a second provider.
