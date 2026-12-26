@@ -434,3 +434,31 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 
 - **Finding.** The new Repo compatibility test built a real request for `INC-0008` and the shared content policy refused it (`approve_action`): the summary "evidence for run RUN-ATL-0221 failing at deployment" has "run" within 25 characters of "deployment". DV-D7's known false positive blocked DevOps's own request for variant 1b. No earlier test composed that request, because no peer for it existed.
 - **Fix.** `composer.js` writes "evidence for incident INC-0008, failing stage deployment". The pipeline run id stays in `input.pipelineRunId`. The policy is not loosened. The DevOps site needs a redeploy for this (done with the coordinated runtime update).
+
+## 12. Phase 5 decisions: the Tasks site, DevOps peer wiring and the runtime update (2026-12-26)
+
+### TK-D1. Overdue tasks count in the workload window
+
+- `docs/data-model.md` says the workload counts open tasks "due within the window". The code counts every open task due on or before the last day of the 14-day window, so a task that is already overdue counts. Its hours are still to be done, and the scenario needs MBR-01's overdue `TSK-ATL-199` in the 1.42 ratio. Every input is listed with an `overdue` flag. The window is 2026-12-09 to 2026-12-23 and the 14 days used for availability end on 2026-12-22.
+- Availability risk: an open task whose assignee is unavailable on working days before its due date. An overdue task is measured over the window instead.
+- The seed holds 9 open tasks for 6 members, so some tasks carry 50 to 60 remaining hours (epic-sized). Remaining hours use half-hour steps (113.5 and 57.5), which round to the targets 1.42 and 0.90.
+
+### TK-D2. Tasks builds the contract response by code
+
+- Same as TS-D1 and RP-D1. Every workload fact carries its formula, inputs and the `workload_calculation` id. The band, the bottleneck and the blocked chain are `AGENT_FINDING`s with `causalClaim: none`. The milestone risk is a `PREDICTION` with a stated basis. Advice about people is a recommendation with `consequential: true` and says it concerns planned work. Pull requests are cited as records of the Repo site. Reads and responses give member ids and roles, never display names.
+- With no pull request named, `tasks.task_for_change` lists the overdue and blocked tasks of the project and says so. With no member named, `tasks.workload` lists the assignees of open tasks.
+
+### XS-D1. DevOps carries validated evidence between peers (star topology kept)
+
+- **Decision.** `compose_peer_request` builds each request from the answers already ACCEPTED in the same investigation (`js/mesh/handoff.js`). Repo's request carries the failing files that Testing's validated findings name, as `files: a, b` in `input.question` (RP-D1). Tasks' request carries the pull request ids that Repo's validated findings cite (`input.pullRequestIds`), likely causes first. Only plain repository paths and valid ids are taken, never prose. A quarantined, synthesized, late or declined answer carries nothing. The timeline says what was carried and from which request.
+- **Order.** The plan lists peers as Testing, Repo, Tasks, and the assistant asks them one at a time, recording each answer before composing the next request. Peers never call each other. Each partner contact still needs the runtime's consent card. Three calls stay inside the budget of 4.
+- **Capability choice (`plan.js`).** Repo: `repo.candidate_changes` for a case with a pipeline run, `repo.pr_risk` for a risk case. Tasks: `tasks.task_for_change`, or `tasks.milestone_risk` for a milestone risk case. A risk case has no test results, so Testing is skipped for it and Repo and Tasks are consulted.
+- **Tool choice.** The compose result names `partnerNetworkUrl`, and the instructions tell the model to call the partner tool with that address. DevOps now has 8 website tools and 3 partner tools. No tool can approve, reject, roll back or change an incident.
+- **RCA.** A peer's causal claim is printed in front of its statement (`[likely cause]`, `[correlated]`), so a correlation is not read as a cause.
+
+### RT-D1. One coordinated runtime update, pinned
+
+- **Pinned commit:** `3655714f0182f834c561b78ba012a9c604b569c1` of https://github.com/cognizant-ai-labs/agentic-web `main` (2026-12-25 16:33 PST, merge of PR #411), fetched on 2026-12-26. Approved by the entrant. All four sites got the same 39 runtime files, written from git blobs by `tools/check-runtime.mjs --write`, so the bytes equal the official ones. `LICENSE.txt` and the attribution in each `NOTICE.txt` and README name the new commit.
+- **What changed in the runtime since `be495ff`** (8 files, 287 insertions, 61 deletions; `docs/validation/2026-12-26-runtime-update.txt`): a 90-second deadline that stops model calls (already in the earlier comparison, DV-D9), public files fetched without cookies, MCP redirects refused, a saved link removed when the peer policy refuses it, an unknown consent answer counted as a decline (fail closed), Otari sign-in changes, and the clock that skips late calls. No change to what our sites register.
+- **`reference/agentic-web`** was moved to that commit (`git checkout --detach`, after fetching from the official URL without changing any config), so the build, partner and serve scripts and `check-runtime` all use the pinned version. Its content is untouched. The upstream template `site.js` changed only in a comment (our `consent` already returns the card's answer unchanged), and `build_network.mjs` only in one warning text. Our generated files did not change on rebuild.
+- **Rollback path.** The previous runtime is commit `bba4d2b` and earlier in this repository.

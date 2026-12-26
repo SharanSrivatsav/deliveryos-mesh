@@ -33,4 +33,4 @@ Deploy with the staged folder (committed files only, no tests): `node tools/stag
 
 ## Attribution
 
-`runtime/` is an unmodified copy of the agentic-web browser runtime (Apache License 2.0, see `runtime/LICENSE.txt` and `NOTICE.txt`), copied from the official skill at commit `be495ff`.
+`runtime/` is an unmodified copy of the agentic-web browser runtime (Apache License 2.0, see `runtime/LICENSE.txt` and `NOTICE.txt`), copied from the official skill at commit `3655714`.

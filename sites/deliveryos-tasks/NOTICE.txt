@@ -7,7 +7,7 @@ Third-party software in this site
 ---------------------------------
 The folder runtime/ is an unmodified copy of the browser runtime from the agentify-website skill of
 the agentic-web repository (https://github.com/cognizant-ai-labs/agentic-web), skills/agentify-website/runtime,
-at commit be495ff20bb06af2034dd466513d21cba6d7f4e5 (2026-12-14).
+at commit 3655714f0182f834c561b78ba012a9c604b569c1 (2026-12-25).
 
 According to runtime/README.md, that runtime is a copy of the nsdeploy browser runtime
 (https://github.com/cognizant-ai-lab/nsdeploy) at commit 53a787c, with the edits the README lists.

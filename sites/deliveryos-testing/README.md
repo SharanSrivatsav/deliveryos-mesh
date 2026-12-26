@@ -60,4 +60,4 @@ Cloudflare Pages. `_headers` removes the platform's default CORS header everywhe
 
 ## Attribution
 
-`runtime/` is an unmodified copy of the agentify-website runtime from https://github.com/cognizant-ai-labs/agentic-web at commit `be495ff`, licensed Apache-2.0 (`runtime/LICENSE.txt`). See `NOTICE.txt`.
+`runtime/` is an unmodified copy of the agentify-website runtime from https://github.com/cognizant-ai-labs/agentic-web at commit `3655714`, licensed Apache-2.0 (`runtime/LICENSE.txt`). See `NOTICE.txt`.
