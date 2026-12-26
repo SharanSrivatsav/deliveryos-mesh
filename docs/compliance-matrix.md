@@ -204,6 +204,20 @@ All four sites run the unmodified runtime of upstream commit `3655714f0182f834c5
 | P5-EV-9 | Runtime update from `be495ff` to the pin | `runtime-update`, P5-EV-1 | 8 runtime files changed upstream | VERIFIED |
 | P5-EV-10 | Any live-model behavior | none | never run | NOT VERIFIED (BYOK-1 OPEN) |
 
+## P. Phase 6 evidence (cross-site integration)
+
+Only DevOps changed (instructions, XS-D2) and it was redeployed from `58eb179`; the three peers are unchanged since Phase 5. Browser runs use a SCRIPTED router: no live AI ran. Faults are applied to the Repo partner only. Files are `docs/validation/2026-12-26-p6-<name>.txt`.
+
+| ID | Claim | Evidence | Result | Status |
+| --- | --- | --- | --- | --- |
+| P6-EV-1 | DevOps offline suite after the instruction change | `devops-site-checks` | 7 of 7 steps exit 0 | VERIFIED |
+| P6-EV-2 | Deployment; headers and `check_partner.mjs` for all four sites; non-public files on DevOps | `devops-deploy`, `<site>-deployed-ht`, `devops-deployed-absent` | 25 of 25 per site; 12 of 12 paths | VERIFIED |
+| P6-EV-3 | Three peers, consent accepted and declined, simulated rollback after a trusted click | `devops-e2e-local`, `-decline`, `-deployed` | 47, 41 and 29 passed, 0 failed | VERIFIED, scripted router |
+| P6-EV-4 | Through the real runtime: peer unreachable, policy denial, off-contract answer, prompt injection, deadline and late answer. Each ends partial, names Repo as missing with its code, keeps the other two answers | `devops-fault-unreachable`, `-denied`, `-invalid`, `-injection`, `-timeout` | 43 to 44 passed, 0 failed each | VERIFIED, scripted router |
+| P6-EV-5 | Official Stage One on the DevOps URL | `devops-stage1-official` | PASS: 26 PASS, 0 FAIL, INFO P2 (SKIPPED, no key) and P4 | VERIFIED for what it covers |
+| P6-EV-6 | Secrets: DevOps upload folder and history | `devops-secret-scan-upload`, `secret-scan-history` | upload 0; history 9 matching lines, the same count reviewed in P5-EV-8 as the fake test key | VERIFIED for key shapes only |
+| P6-EV-7 | BYOK-1, Stage One P2, live tool use and live partner calls | `byok-options` | no live model was called | NOT VERIFIED (BYOK-1 OPEN) |
+
 ## Gray areas requiring organizer clarification
 
 Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Posted 2026-12-15. The wording in the table below is the **posted wording**, quoted from the entrant's paste. The log, with the full verbatim post and reply tracking, is `docs/organizer-qa.md`. Q1, Q3 and Q4 are UNANSWERED. Q5 is PARTLY answered and Q6 is ANSWERED, both by organizer comments in other entrants' threads (`docs/validation/2026-12-15-devpost-discussions.txt`, an entrant-copied file). Q2 was withdrawn (the rules answer it).

@@ -1,14 +1,14 @@
 # DeliveryOS Mesh: project status
 
-Accurate as of the end of Phase 5 (2026-12-26 UTC by the machine clock). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins. Update it at the end of every pass.
+Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins. Update it at the end of every pass.
 
 ## Phase and pass
 
-- **Phases 1 to 4 are DONE and PUSHED** (origin/main `b58588b`, `docs/validation/2026-12-18-phase4-push.txt`).
-- **Phase 5 (Tasks site, DevOps peer wiring, runtime update) is BUILT, DEPLOYED and CHECKED. It is NOT pushed.** Summary: `docs/validation/phase5-summary.txt`; matrix section O; decisions section 12.
-- **Do NOT push without the entrant. Do NOT start Phase 6 without approval.**
-- **BYOK-1 is OPEN.** No live model has ever run. Stage One P2 is skipped on all four sites.
-- Live: https://deliveryos-devops.pages.dev (the URL to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
+- **Phases 1 to 5 are DONE and PUSHED** (origin/main `d5f7ade`, `docs/validation/2026-12-26-phase5-push.txt`).
+- **Phase 6 (cross-site integration) is BUILT, DEPLOYED and CHECKED with a scripted router. It is NOT pushed.** Matrix section P; decisions section 13.
+- **Do NOT push without the entrant. Do NOT start Phase 7 without approval.**
+- **BYOK-1 is OPEN and is the top priority.** No live model has run. Waiting for the entrant (see below).
+- Live: https://deliveryos-devops.pages.dev (the URL to submit, deployed from `58eb179`), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified, all four sites.
 ## Done, with commits
 
@@ -21,21 +21,17 @@ Accurate as of the end of Phase 5 (2026-12-26 UTC by the machine clock). The has
 | `1ab5072` | Organizer replies logged; D-5 revised; BYOK-1 gate; runtime-head evidence |
 | Pass 3 commit | Step 0 alignment, 7 Kiro specs (21 files), hooks proposal, full decision log, gate report, five stale texts aligned with D-5 |
 
-## Next step: the entrant reviews Phase 5 and decides on the push. BYOK-1 stays OPEN.
+## Next step: the entrant runs BYOK-1. Options and limits: `docs/validation/2026-12-26-p6-byok-options.txt`.
 
-BYOK-1 (OBSERVED, entrant's browser, keys never in files or chat; details in `docs/validation/2026-12-18-byok-1.txt`):
-
-- **OpenRouter Connect on the Testing page:** the connect flow worked, then every answer ended in HTTP 429 on free models. INCONCLUSIVE, not a pass.
-- **Anthropic direct and a partner call on a live model:** NOT TESTED. The entrant has no key and cannot spend money. Free routes need a CSP change, which needs the entrant's approval.
-- Live AI inference on the DevOps site has NEVER been run. Every DevOps browser check uses a scripted router and says so.
-- When a key exists: rerun on the deployed pages, extend the evidence file, update `docs/inference-plan.md` section 4.1, then delete the saved setups and revoke the keys.
-
+1. OpenRouter first (no CSP change): on the Testing page, then DevOps, model `z-ai/glm-5.3:free`.
+2. Second provider: Otari if a voucher is held (also runs Stage One P2), else the entrant approves a CSP change for Google AI Studio.
+3. Earlier attempt (2026-12-18): OpenRouter connected, then HTTP 429 on free models. Keys never go into files or chat.
 ## Open items
 
 | ID | Item | State |
 | --- | --- | --- |
 | **SPIKE-1** | Pages versus Workers | DONE 2026-12-15; Pages chosen (H-7) |
-| **BYOK-1** | BYOK with OpenRouter and Anthropic direct | OPEN. OpenRouter inconclusive (HTTP 429 on free models). Anthropic direct untested; whether the entrant's organization allows browser calls is UNKNOWN. |
+| **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | OPEN. Zero providers shown. Waiting for the entrant. |
 | **RULES-1** | Live rules re-capture. The fetch returned HTTP 403 on 2026-12-15. | PENDING: entrant to paste the page text |
 | **Otari credits** | **ENTRANT TO CONFIRM: were any received? yes/no.** If no, the independence declaration wording needs a fix (not edited here). | PENDING |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |

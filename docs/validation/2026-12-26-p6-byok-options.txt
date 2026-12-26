@@ -1,0 +1,25 @@
+No-cost inference options for BYOK-1, checked 2026-12-26 (machine clock). No key was used and no model was called.
+
+CORS preflight (curl OPTIONS, Origin https://deliveryos-devops.pages.dev, request headers authorization,content-type):
+  openrouter.ai/api/v1/chat/completions                         204, allow-origin *
+  generativelanguage.googleapis.com/v1beta/openai/...           200, allow-origin the DevOps origin
+  api.groq.com/openai/v1/chat/completions                       204, allow-origin *
+  api.otari.ai/api/v1/chat/completions                          200, allow-origin *
+A preflight does not prove that a streamed answer with a tool call works.
+
+OPTION 1 OpenRouter free models. No CSP change. No card. Built-in Connect button.
+  Limits (https://openrouter.ai/docs/api/reference/limits): 20 requests a minute, 50 a day below 10 credits bought.
+  Model to try: z-ai/glm-5.3:free. Third-party reliability page reports 0.16% broken tool calls, no prompt retention
+  (https://providers.dottxt.ai/m/z-ai/glm-5.3/). nvidia/nemotron-3-ultra free: 2.81%, retains and trains on prompts.
+  Earlier result: HTTP 429 from the provider on google/gemma-4-31b-it:free (2026-12-18-byok-1.txt).
+  A scripted three-peer investigation makes about 23 model requests, so 50 a day is about two runs.
+OPTION 2 Hosted Otari. No CSP change. Needs credit. The official README says the first 100 hackathon registrants get
+  free credits by voucher (reference/agentic-web/README.md, "Mozilla's Otari"). An organizer comment says all were
+  claimed. Whether the entrant holds a voucher is UNKNOWN. This is the only route to Stage One P2 as the sites are
+  configured, because their default router is Otari. Model: alibaba/qwen3.8-flash.
+OPTION 3 Google AI Studio. Free, no card (third-party sources). NEEDS a CSP change: add
+  https://generativelanguage.googleapis.com to connect-src on the four sites. Not made: needs approval.
+  Third-party reports of free limits: Flash about 20 requests a day, Flash-Lite about 500 a day; confirm in AI Studio.
+  Free-tier prompts may be used by Google to improve products; our data is synthetic.
+NOT PRACTICAL: Groq free (https://console.groq.com/docs/rate-limits shows 8K tokens a minute and 100 requests a day for
+  gpt-oss-120b; too low for the DevOps prompt; also needs a CSP change). OpenAI and Anthropic need payment.
