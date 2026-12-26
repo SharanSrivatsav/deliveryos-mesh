@@ -469,3 +469,11 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Limits.** The pinned runtime sets no upper bound on a network's own `max_steps` (default 12; `runtime/runner.js`, `engine.js`), and the pinned reference documents none that we found. The per-message budgets (4 partner calls, 24 agent calls, 90 s) are unchanged. The official build and Stage One check passed with 20.
 - **Side effect.** A called partner's step limit is the lower of its own value and the caller's, so the ceiling DevOps puts on a partner is now 20 instead of 12. Our three peers declare 12.
 - **History note.** Commit `51223ca` raised the value in the `.hocon` only; its committed `deliveryos_devops.network.json` is stale (still 12). Commit `4a55266` adds the regenerated file, and HEAD holds 20 (`docs/validation/2026-12-26-generated-file-note.txt`). History is not rewritten.
+
+## 13. Phase 6 decisions: cross-site integration (2026-12-26)
+
+### XS-D2. The DevOps instructions name the three partner tools
+
+- **Decision.** Step 2 of the DevOps instructions now says what `deliveryos_testing`, `deliveryos_repo` and `deliveryos_tasks` answer and when to consult or skip each, and the plan lists them in the order testing, repo, tasks so validated evidence can be carried forward (XS-D1).
+- **Conflict.** `.kiro/steering/agent-development-guidelines.md` section 4 says peer names are not hardcoded in agent instructions. The entrant asked for the registered tool names (Phase 6 brief, 2026-12-26). The entrant's instruction is followed. Choice still depends on the published capability (`testing.*`, `repo.*`, `tasks.*`) and the plan is still validated against it by code.
+- **Effect.** The three "instructions do not say when to call" build warnings are gone. Expanded instructions are 4,957 characters (guideline: under about 5,000). `max_steps` and the call budget are unchanged. Whether a live model follows the rules is NOT TESTED.

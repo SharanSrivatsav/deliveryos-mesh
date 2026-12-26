@@ -1,7 +1,7 @@
 // Repository checks (SEC-02, SEC-22, SEC-28, D-3, D-11, TOOL-1). Zero dependencies, Node built-ins only.
 // Usage: node tools/repo-checks.mjs [--staged] [--only <name>]
 //   --staged  scan only the added lines of `git diff --cached` for secrets (use before a commit)
-//   --only    run one check: banned-apis, secrets, placeholders, third-party, python, manifest, ts-check
+//   --only    run one check: banned-apis, private-channels, secrets, placeholders, third-party, python, manifest, ts-check
 // Exit codes: 0 clean, 1 findings, 2 usage or environment error.
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -114,7 +114,16 @@ function stubs() {
   }
 }
 
-const checks = { "banned-apis": bannedApis, secrets, placeholders, "third-party": thirdParty, python, manifest: manifests, "ts-check": tsCheck, stubs };
+/** AC-xsi-2.4: sites talk to each other through the runtime only. No postMessage, and no fetch of a peer's data files. */
+function privateChannels() {
+  for (const f of ours.filter((x) => x.startsWith("sites/") && /\.(js|mjs|html)$/.test(x) && !generated(x) && !x.includes("/tests/"))) {
+    text(f).split("\n").forEach((l, i) => {
+      if (/\bpostMessage\s*\(/.test(l) || /https:\/\/deliveryos-[a-z]+\.pages\.dev\/data\//.test(l)) report("private-channels", `${f}:${i + 1}`, "private cross-site channel");
+    });
+  }
+}
+
+const checks = { "private-channels": privateChannels, "banned-apis": bannedApis, secrets, placeholders, "third-party": thirdParty, python, manifest: manifests, "ts-check": tsCheck, stubs };
 if (only && !checks[/** @type {keyof typeof checks} */ (only)]) { console.log(`unknown check "${only}"`); process.exit(2); }
 for (const [name, fn] of Object.entries(checks)) if (!only || only === name) fn();
 if (findings.length) {
