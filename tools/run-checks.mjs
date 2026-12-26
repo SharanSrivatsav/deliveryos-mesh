@@ -31,6 +31,15 @@ const SUITES = {
     { label: "unit and component tests (foundation + DevOps site)", args: ["--test", "tests/foundation/*.test.mjs", "sites/deliveryos-devops/tests/*.test.mjs"] },
     { label: "mutation check: each safeguard, when removed, makes a test fail", args: ["tools/mutation-check.mjs", "devops"] },
   ],
+  "tasks-site": [
+    { label: "runtime is byte-identical to the upstream git blobs", args: ["tools/check-runtime.mjs", "deliveryos-tasks"] },
+    { label: "shared/ copies match shared/", args: ["tools/sync-shared.mjs", "--check"] },
+    { label: "schema module matches the schema file", args: ["tools/gen-schema-module.mjs", "--check"] },
+    { label: "repository checks (banned APIs, secrets, placeholders, third-party, python, manifest, ts-check, stubs)", args: ["tools/repo-checks.mjs"] },
+    { label: "official build_network.mjs --check", cwd: "sites/deliveryos-tasks", args: [join(SKILL, "build_network.mjs"), "deliveryos_tasks.hocon", "--manifest", "agent-manifest.json", "--check"] },
+    { label: "unit and component tests (foundation + Tasks site, with the DevOps compatibility tests)", args: ["--test", "tests/foundation/*.test.mjs", "sites/deliveryos-tasks/tests/*.test.mjs"] },
+    { label: "mutation check: each safeguard, when removed, makes a test fail", args: ["tools/mutation-check.mjs", "tasks"] },
+  ],
   "repo-site": [
     { label: "runtime is byte-identical to the upstream git blobs", args: ["tools/check-runtime.mjs", "deliveryos-repo"] },
     { label: "shared/ copies match shared/", args: ["tools/sync-shared.mjs", "--check"] },
@@ -45,7 +54,7 @@ const SUITES = {
 const suite = process.argv[2];
 const out = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "";
 if (!SUITES[/** @type {keyof typeof SUITES} */ (suite)] || !out) {
-  console.log("usage: node tools/run-checks.mjs testing-site|devops-site|repo-site --out <file>");
+  console.log("usage: node tools/run-checks.mjs testing-site|devops-site|repo-site|tasks-site --out <file>");
   process.exit(2);
 }
 const git = (/** @type {string[]} */ a) => spawnSync("git", ["-C", ROOT, ...a], { encoding: "utf8" }).stdout.trim();

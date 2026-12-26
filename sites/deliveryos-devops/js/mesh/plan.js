@@ -7,7 +7,17 @@ import { checkContent } from "../../shared/contract/content-policy.js";
 import { PEERS } from "./peer-registry.js";
 
 /** The capability to ask for first, by peer, when the peer publishes it. */
-const PREFERRED = { "deliveryos-testing": ["testing.analyze_failures"], "deliveryos-repo": [], "deliveryos-tasks": [] };
+/**
+ * @param {string} siteId @param {any} incident @param {any} run
+ * @returns {string[]}
+ */
+function preferred(siteId, incident, run) {
+  const milestone = /milestone/i.test(String(incident && incident.title));
+  if (siteId === "deliveryos-testing") return ["testing.analyze_failures"];
+  if (siteId === "deliveryos-repo") return run ? ["repo.candidate_changes"] : ["repo.pr_risk"];
+  if (siteId === "deliveryos-tasks") return !run && milestone ? ["tasks.milestone_risk"] : ["tasks.task_for_change"];
+  return [];
+}
 
 /** @param {any} entry @param {string} cap */
 const publishes = (entry, cap) => Boolean(entry && entry.capabilities.includes(cap));
@@ -19,12 +29,14 @@ const publishes = (entry, cap) => Boolean(entry && entry.capabilities.includes(c
 export function suggestPlan({ incident, run, registry }) {
   return PEERS.map((p) => {
     const entry = registry.find((e) => e.siteId === p.siteId);
-    /** @type {string[]} */
-    const wanted = /** @type {any} */ (PREFERRED)[p.siteId] || [];
+    const wanted = preferred(p.siteId, incident, run);
     const cap = wanted.find((c) => publishes(entry, c)) || (entry && entry.capabilities[0]) || "";
     const skip = (/** @type {string} */ reason, unavailable = false) => ({ peerSiteId: p.siteId, capability: cap, decision: /** @type {const} */ ("skip"), reason, unavailable });
     if (!cap) return skip(entry && entry.status === "reachable" ? "this site publishes no capability that applies" : `no capability is known: the site did not answer (${entry && entry.reason ? entry.reason : "not checked"})`, true);
-    if (!run) return skip("this case has no pipeline run, so there is nothing for this site to analyse yet");
+    if (!run) {
+      if (p.siteId === "deliveryos-testing") return skip("this case has no pipeline run, so there are no test results to analyse");
+      return { peerSiteId: p.siteId, capability: cap, decision: /** @type {const} */ ("consult"), unavailable: false, reason: "this case has no pipeline run, but this site's records show delivery risk on their own" };
+    }
     const failing = run.stages.find((/** @type {any} */ s) => s.status === "failed");
     const testsPassed = run.stages.find((/** @type {any} */ s) => s.name === "automated_testing")?.status === "passed";
     if (p.siteId === "deliveryos-testing" && failing && failing.name === "deployment" && testsPassed) return skip("tests passed in the pipeline and the failure is at deployment, so test evidence adds little");

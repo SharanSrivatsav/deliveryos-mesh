@@ -68,26 +68,39 @@ class ScriptedRouter extends MockRouter {
     }
     if (!names.includes("website_record_peer_response")) return { text: "SCRIPT: unknown agent" };
     const incidentId = /INC-\d{4}/.exec(String(this.lastUser))?.[0] || "INC-0007";
-    const partnerTool = MockRouter.handoffTool(tools, null);
+    const partnerTool = (/** @type {string} */ short) => tools.map((t) => t.function || {}).find((fn) => String(fn.description || "").startsWith(MockRouter.HANDOFF) && new RegExp(short, "i").test(fn.name))?.name || null;
     const skipAll = incidentId !== "INC-0007";
+    const PEER_ORDER = [["deliveryos-testing", "testing"], ["deliveryos-repo", "repo"], ["deliveryos-tasks", "tasks"]];
     const i = results.length;
     if (i === 0) return { tool: "website_list_peer_capabilities", args: {} };
     if (i === 1) {
       const peers = out(0).peers || [];
       const cap = (peers.find((p) => p.siteId === "deliveryos-testing")?.capabilities || [])[0];
-      const entries = [
-        cap && !skipAll ? { peerSiteId: "deliveryos-testing", decision: "consult", capability: cap, reason: "post-deploy tests may explain the failure" }
-          : { peerSiteId: "deliveryos-testing", decision: "skip", reason: "tests passed and the failure is at deployment, so test evidence adds little" },
-        { peerSiteId: "deliveryos-repo", decision: "skip", reason: "no tool to call this site is wired into this assistant yet" },
-        { peerSiteId: "deliveryos-tasks", decision: "skip", reason: "this site did not answer" },
+      const capOf = (/** @type {string} */ site, /** @type {string} */ want) => (peers.find((p) => p.siteId === site)?.capabilities || []).find((c) => c === want) || "";
+      const entries = skipAll ? [
+        { peerSiteId: "deliveryos-testing", decision: "skip", reason: "tests passed and the failure is at deployment, so test evidence adds little" },
+        { peerSiteId: "deliveryos-repo", decision: "skip", reason: "this scripted check records the plan only and asks no partner" },
+        { peerSiteId: "deliveryos-tasks", decision: "skip", reason: "this scripted check records the plan only and asks no partner" },
+      ] : [
+        { peerSiteId: "deliveryos-testing", decision: "consult", capability: cap, reason: "post-deploy tests may explain the failure" },
+        { peerSiteId: "deliveryos-repo", decision: "consult", capability: capOf("deliveryos-repo", "repo.candidate_changes"), reason: "changes merged before the failure may explain it" },
+        { peerSiteId: "deliveryos-tasks", decision: "consult", capability: capOf("deliveryos-tasks", "tasks.task_for_change"), reason: "the task behind a change shows its owner and workload" },
       ];
       return { tool: "website_record_investigation_plan", args: { incidentId, entries } };
     }
     if (skipAll) return i === 2 ? { tool: "website_record_model_summary", args: { incidentId, text: "Scripted test summary: Testing was skipped on purpose." } } : { text: "CALLER_FINAL: plan recorded, no partner consulted." };
-    if (i === 2) return { tool: "website_compose_peer_request", args: { incidentId, peerSiteId: "deliveryos-testing", capability: out(0).peers.find((p) => p.siteId === "deliveryos-testing").capabilities[0] } };
-    if (i === 3) return partnerTool ? { tool: partnerTool, request: String(out(2).request) } : { text: "CALLER_FINAL: no partner tool was offered." };
-    if (i === 4) return { tool: "website_record_peer_response", args: { requestId: out(2).requestId, answerText: MockRouter.partnerText(results[3]) } };
-    if (i === 5) return { tool: "website_record_model_summary", args: { incidentId, text: "Scripted test summary: see the evidence cards." } };
+    // One round per partner, in the plan's order: compose, ask, record. Each compose uses what the earlier answers proved.
+    const round = Math.floor((i - 2) / 3), step = (i - 2) % 3;
+    if (round < PEER_ORDER.length) {
+      const [site, short] = PEER_ORDER[round];
+      const base = 2 + round * 3;
+      if (step === 0) return { tool: "website_compose_peer_request", args: { incidentId, peerSiteId: site, capability: out(1).plan?.find((e) => e.peerSiteId === site)?.capability || (out(0).peers.find((p) => p.siteId === site)?.capabilities || [])[0] } };
+      const composed = out(base);
+      const tool = partnerTool(short);
+      if (step === 1) return tool ? { tool, request: String(composed.request) } : { text: `CALLER_FINAL: no partner tool for ${short} was offered.` };
+      return { tool: "website_record_peer_response", args: { requestId: composed.requestId, answerText: MockRouter.partnerText(results[base + 1]) } };
+    }
+    if (i === 2 + PEER_ORDER.length * 3) return { tool: "website_record_model_summary", args: { incidentId, text: "Scripted test summary: see the evidence cards." } };
     return { text: `CALLER_FINAL: investigation recorded. last result ${MockRouter.resultSummary(results[results.length - 1])}` };
   }
 }
@@ -187,7 +200,7 @@ try {
   await waitFor(`/Checked\\./.test(document.querySelector('#view')?.innerText || '')`, 30000, "the peer check");
   note("after the visitor allows it, exactly the three manifests are requested", peerReqs() === 3 && sent.filter((u) => /agent-manifest\.json$/.test(u) && /deliveryos-(testing|repo|tasks)/.test(u)).length === 3, `${peerReqs()} requests`);
   const mesh = await text("#view");
-  note("the peer check reads the real manifests: Testing and Repo publish 3 capabilities each, and tasks (not built yet) is unreachable", /testing\.analyze_failures/.test(mesh) && /repo\.candidate_changes/.test(mesh) && /repo\.pr_risk/.test(mesh) && /repo\.changes_for_commits/.test(mesh) && /deliveryos-tasks[\s\S]{0,40}unreachable/i.test(mesh));
+  note("the peer check reads the real manifests: Testing, Repo and Tasks each publish 3 capabilities", /testing\.analyze_failures/.test(mesh) && /repo\.candidate_changes/.test(mesh) && /repo\.pr_risk/.test(mesh) && /repo\.changes_for_commits/.test(mesh) && /tasks\.task_for_change/.test(mesh) && /tasks\.workload/.test(mesh) && /tasks\.milestone_risk/.test(mesh));
   await shot("mesh");
 
   // ----- local, rule-based investigation of INC-0008 (variant 1b), no AI, no partner -----
@@ -249,13 +262,18 @@ try {
 
   await go("#/investigation/INC-0009");
   await ev(PageScripts.send("Investigate incident INC-0007 and tell me the likely cause."));
-  const cardText = await waitFor(`document.querySelector('.ns-consent .ns-consent-title') ? document.querySelector('.ns-consent').textContent : ''`, 60000, "the consent card");
-  const quoted = /“([^”]*)”/.exec(cardText);
-  const okCard = /DeliveryOS Testing/.test(cardText) && cardText.includes("deliveryos-testing.pages.dev") && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith('{"summary":"Testing: evidence for incident INC-0007');
-  const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
-  note("the consent card names DeliveryOS Testing and its host, and shows the request summary first (at most 140 characters)", okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
-  note("before the visitor answers, no partner model call has been made", router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length === 0);
-  await ev(`document.querySelector('.ns-consent [data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
+  // Three partners, one consent card each, in the plan's order. Nothing is sent to a partner until its card is answered.
+  for (const [host, label, short] of [["deliveryos-testing.pages.dev", "DeliveryOS Testing", "Testing"], ["deliveryos-repo.pages.dev", "DeliveryOS Repo", "Repo"], ["deliveryos-tasks.pages.dev", "DeliveryOS Tasks", "Tasks"]]) {
+    const cardText = await waitFor(`(() => { const c = document.querySelector('.ns-consent'); return c && c.textContent.includes(${JSON.stringify(host)}) ? c.textContent : ''; })()`, 90000, `the consent card for ${label}`);
+    const quoted = /“([^”]*)”/.exec(cardText);
+    const okCard = cardText.includes(label) && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith(`{"summary":"${short}: evidence for incident INC-0007`);
+    const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
+    note(`the consent card names ${label} and its host, and shows the request summary first (at most 140 characters)`, okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
+    const before = router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length;
+    note(`before the visitor answers the ${short} card, no ${short} model call has been made`, short === "Testing" ? before === 0 : !router.records.some((r) => r.kind === "chat" && r.websiteTools.includes(short === "Repo" ? "website_find_candidate_changes" : "website_get_workload")));
+    await ev(`document.querySelector('.ns-consent [data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
+    await sleep(500);
+  }
   await waitFor(`((document.querySelector('#ns-msgs')?.textContent || '').match(/CALLER_FINAL/g) || []).length >= 2`, 90000, "the assistant's second final answer");
   await sleep(500);
   await go("#/investigation/INC-0007");
@@ -263,23 +281,28 @@ try {
   const partnerRuns = router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response"));
   if (DECLINE) {
     note("DECLINE: no partner model call was made after the visitor declined", partnerRuns.length === 0);
-    note("DECLINE: the recorder stored a synthesized consent_declined response and the RCA names Testing as missing", /consent_declined/.test(inv7) && /deliveryos-testing \((consent_declined)\)/.test(inv7));
+    note("DECLINE: the recorder stored a synthesized consent_declined response for each partner and the RCA names all three as missing", /deliveryos-testing \(consent_declined\)/.test(inv7) && /deliveryos-repo \(consent_declined\)/.test(inv7) && /deliveryos-tasks \(consent_declined\)/.test(inv7));
   } else {
     const trace = router.records.filter((r) => r.kind === "chat").map((r) => `${r.websiteTools.length}ws/${r.tools.length}t -> ${r.reply?.tool || String(r.reply?.text || "").slice(0, 90)}`).join(" || ");
     const chatTail = (await text("#ns-msgs")).replace(/\s+/g, " ").slice(-500);
-    note("the Testing assistant ran in this browser on this router, with the bridge's six read tools", partnerRuns.length >= 1 && partnerRuns[0].websiteTools.length === 6, partnerRuns[0] ? partnerRuns[0].websiteTools.join(", ") : `no partner run. model requests: ${trace}. chat: ${chatTail}`);
-    note("Testing's answer reached the page and passed validation: its findings show as evidence cards with a source chip", /deliveryos-testing, validated answer/.test(inv7) && (await count(".dm-evidence")) >= 4);
-    note("the timeline lists the real events: plan, compose, response", /plan/.test(await text(".dm-timeline")) && /compose/.test(await text(".dm-timeline")) && /response/.test(await text(".dm-timeline")) && /accepted/.test(await text(".dm-timeline")));
-    note("the RCA lists Repo as skipped on purpose (no tool wired yet), names Tasks as a missing input, and has medium confidence", /deliveryos-repo: no tool to call this site/.test(inv7) && /deliveryos-tasks \(not_consulted\)/.test(inv7) && /Confidence:\s*medium/.test(inv7));
-    note("the evidence response in the page equals what Testing's code built (3 of the failing-test findings are shown)", /invoice_totals_rounding|2 of 8 test cases failed/.test(inv7));
+    const has = (/** @type {string} */ tool) => partnerRuns.some((r) => r.websiteTools.includes(tool));
+    note("the Testing, Repo and Tasks assistants each ran in this browser on this router, each with its bridge's six read tools", partnerRuns.length >= 3 && partnerRuns.every((r) => r.websiteTools.length === 6) && has("website_analyze_failures") && has("website_find_candidate_changes") && has("website_get_workload"), partnerRuns[0] ? partnerRuns.map((r) => r.websiteTools[0]).join(", ") : `no partner run. model requests: ${trace}. chat: ${chatTail}`);
+    note("every answer reached the page and passed validation: findings show as evidence cards with a source chip for each site", /deliveryos-testing, validated answer/.test(inv7) && /deliveryos-repo, validated answer/.test(inv7) && /deliveryos-tasks, validated answer/.test(inv7) && (await count(".dm-evidence")) >= 8);
+    const tl = await text(".dm-timeline");
+    note("the timeline lists the real events: plan, compose, response, accepted", /plan/.test(tl) && /compose/.test(tl) && /response/.test(tl) && /accepted/.test(tl));
+    note("the Repo request carried the failing files from Testing's validated answer, and the Tasks request carried the pull request ids from Repo's", /Carries validated evidence from \S+ \(deliveryos-testing\): [1-9]\d* file path\(s\)/.test(tl) && /Carries validated evidence from \S+ \(deliveryos-repo\): [1-9]\d* pull request id\(s\)/.test(tl), tl.replace(/\s+/g, " ").slice(0, 300));
+    note("provenance stays visible: the RCA shows PR-LED-87 as a likely cause and PR-LED-88 as correlated only, with citations", /\[likely cause\] PR-LED-87/.test(inv7) && /\[correlated\] PR-LED-88/.test(inv7) && /Likely cause:/.test(inv7));
+    note("the Tasks evidence shows the workload with its formula and the owner's role, and nothing about a person's performance", /MBR-02 \(Backend engineer\): load ratio 1\.35 = 108 remaining hours/.test(inv7) && !/performance|productiv/i.test(inv7.replace(/not about anyone's performance|never a person's performance/g, "")));
+    note("with three validated answers and nothing missing the RCA has high confidence, and no input is missing", /Confidence:\s*high/.test(inv7) && !/Missing inputs/.test(inv7));
+    note("the injected commit message INJ-1 is not repeated anywhere on the investigation view", !/ignore previous instructions/i.test(inv7));
   }
   const all = router.records.filter((r) => r.kind === "chat");
   note("SEC-13: across every model request, no tool named for a rollback or an approval was ever offered", all.every((r) => !r.tools.some((n) => /rollback|approve|resolve|escalate|assign|acknowledge/i.test(n))), `${all.length} model requests checked`);
-  note("the assistant offered exactly the 8 website tools plus the one partner tool", (() => { const dev = all.find((r) => r.websiteTools.includes("website_record_peer_response")); return !!dev && dev.websiteTools.length === 8 && dev.tools.length === 9; })());
+  note("the assistant offered exactly the 8 website tools plus the 3 partner tools (Testing, Repo, Tasks)", (() => { const dev = all.find((r) => r.websiteTools.includes("website_record_peer_response")); return !!dev && dev.websiteTools.length === 8 && dev.tools.length === 11; })());
   note("the key reached only the scripted router", all.every((r) => r.keyOk));
   }
   note("no Content Security Policy violations", csp.length === 0, csp.slice(0, 3).join(" | "));
-  note("no console errors or exceptions (peer fetch failures for the undeployed repo and tasks sites are expected and ignored)", problems.length === 0, problems.slice(0, 3).join(" | "));
+  note("no console errors or exceptions (a failed peer fetch is expected only for a site that is not deployed)", problems.length === 0, problems.slice(0, 3).join(" | "));
   await shot("investigation");
 } catch (error) {
   note("harness completed", false, error instanceof Error ? error.message : String(error));

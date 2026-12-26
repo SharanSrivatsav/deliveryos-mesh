@@ -12,6 +12,7 @@ import { transition, assign, openFromRun } from "./incidents/incident-manager.js
 import { checkPeer, PEERS, peerBySiteId } from "./mesh/peer-registry.js";
 import { suggestPlan, validatePlan } from "./mesh/plan.js";
 import { composeRequest } from "./mesh/composer.js";
+import { handoffFor } from "./mesh/handoff.js";
 import { recordResponse, expire } from "./mesh/recorder.js";
 import { Deadlines } from "./mesh/deadline.js";
 import { buildEvidenceSet, evidenceHash, allRecommendations } from "./evidence/evidence-store.js";
@@ -190,16 +191,18 @@ export function createPage(opts = {}) {
       const mine = [...state.pending.values()].filter((p) => p.correlationId === inv.correlationId && !p.testControl);
       if (mine.some((p) => p.peerSiteId === peerSiteId)) return refuse("This peer was already asked in this investigation. Each peer is asked at most once.", "peerSiteId");
       if (mine.length >= MAX_PEER_CALLS) return refuse(`At most ${MAX_PEER_CALLS} partner calls are made per investigation.`, "peerSiteId");
-      const composed = composeRequest({ incident: inc, run: runOf(inc), capability, correlationId: inv.correlationId, nowIso: iso() });
+      const handoff = handoffFor(capability, state.comms.filter((c) => c.correlationId === inv.correlationId));
+      const composed = composeRequest({ incident: inc, run: runOf(inc), capability, correlationId: inv.correlationId, nowIso: iso(), handoff });
       if (!composed.ok) return composed;
       const seconds = state.settings.peerDeadlineSeconds;
       const t = nowMs();
       state.pending.set(composed.requestId, { requestId: composed.requestId, correlationId: inv.correlationId, request: composed.request, peerSiteId, capability, startedAtMs: t, deadlineAtMs: t + seconds * 1000, state: "open" });
       deadlines.start(composed.requestId, seconds * 1000, () => expirePending(composed.requestId));
-      addHistory("compose", { incidentId, correlationId: inv.correlationId, requestId: composed.requestId, peerSiteId, detail: `Request composed for ${capability}. Deadline ${seconds} s.` });
+      const carried = handoff.from.length ? ` Carries validated evidence from ${handoff.from.join(", ")}: ${[handoff.files.length ? `${handoff.files.length} file path(s)` : "", handoff.pullRequestIds.length ? `${handoff.pullRequestIds.length} pull request id(s)` : ""].filter(Boolean).join(" and ")}.` : "";
+      addHistory("compose", { incidentId, correlationId: inv.correlationId, requestId: composed.requestId, peerSiteId, detail: `Request composed for ${capability}. Deadline ${seconds} s.${carried}` });
       state.audit.append("cross_site_call", { incidentId, subjectId: composed.requestId, detail: `Request ${composed.requestId} prepared for ${peerSiteId} (${capability}). The visitor allows or declines the contact on the consent card.` });
       changed();
-      return { ok: true, simulated: true, requestId: composed.requestId, correlationId: inv.correlationId, request: composed.text, deadlineSeconds: seconds, instruction: "Pass the request text, unchanged, as the request of the peer tool. Then call record_peer_response with this requestId and the peer's complete reply text." };
+      return { ok: true, simulated: true, requestId: composed.requestId, correlationId: inv.correlationId, request: composed.text, partnerNetworkUrl: (peerBySiteId(peerSiteId) || {}).networkUrl || null, deadlineSeconds: seconds, instruction: "Pass the request text, unchanged, as the request of the peer tool whose address is partnerNetworkUrl. Then call record_peer_response with this requestId and the peer's complete reply text." };
     },
 
     recordPeerResponse(/** @type {{requestId: string, answerText: string}} */ { requestId, answerText }) {

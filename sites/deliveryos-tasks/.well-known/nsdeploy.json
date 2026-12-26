@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "deliveryos_tasks",
+      "front_man": "task_analyst",
+      "aliases": [
+        "deliveryos_tasks",
+        "task_analyst"
+      ],
+      "url": "deliveryos_tasks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

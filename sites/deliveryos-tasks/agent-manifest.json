@@ -1,0 +1,86 @@
+{
+  "brand": "DeliveryOS Tasks Assistant",
+  "networks": [
+    {
+      "name": "deliveryos_tasks",
+      "front_man": "task_analyst",
+      "hocon": "./deliveryos_tasks.network.json",
+      "description": "Ask about the simulated tasks, milestones and team workload of three fictional projects: which tasks are blocked or overdue, how loaded each person is, and which milestones are at risk.",
+      "tags": [
+        "agentified-website",
+        "deliveryos",
+        "simulated-data",
+        "capability:tasks.task_for_change",
+        "capability:tasks.workload",
+        "capability:tasks.milestone_risk"
+      ],
+      "sample_queries": [
+        "Which task is linked to pull request PR-LED-87, and who owns it?",
+        "What is the workload of MBR-01, and how is it calculated?",
+        "Which tasks block milestone MS-ATL-M2, and who is the bottleneck?",
+        "List the tasks of project PRJ-BEACON with their status.",
+        "Please reassign TSK-ATL-199 to MBR-04."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no other site (star topology, decision D-9)."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "deliveryos_tasks",
+    "front_man": "task_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#a2530f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "deliveryos_tasks",
+        "front_man": "task_analyst",
+        "aliases": [
+          "deliveryos_tasks",
+          "task_analyst"
+        ],
+        "url": "deliveryos_tasks"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_tasks",
+      "get_task",
+      "find_tasks_for_changes",
+      "get_workload",
+      "assess_milestone",
+      "build_evidence_response"
+    ]
+  }
+}

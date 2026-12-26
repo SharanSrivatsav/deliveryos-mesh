@@ -77,9 +77,19 @@ MUTATIONS.push(
   { name: "Repo's bridge shares its reads with the DevOps origin only (SEC-20)", file: "sites/deliveryos-repo/bridge/bridge-actions.js", from: 'static CALLERS = ["https://deliveryos-devops.pages.dev"];', to: 'static CALLERS = ["https://deliveryos-devops.pages.dev", "*"];', tests: REPO_TESTS, expectFailing: "AC-repo-site-4.2" },
   { name: "Repo accepts only plain repository paths from the request question", file: "sites/deliveryos-repo/js/evidence.js", from: '!s.includes("..")', to: "true", tests: REPO_TESTS, expectFailing: "AC-repo-site-4.x" },
 );
-for (const m of MUTATIONS) m.site = m.file.startsWith("shared/") ? "shared" : m.file.includes("deliveryos-devops") ? "devops" : m.file.includes("deliveryos-repo") ? "repo" : "testing";
+const TASKS_TESTS = ["sites/deliveryos-tasks/tests/site.test.mjs"];
+MUTATIONS.push(
+  { name: "Tasks withholds a flagged task description from the assistant's read tools (INJ-2)", file: "sites/deliveryos-tasks/js/core.js", from: "const forModel = (text) => (checkContent(text).length === 0 ?", to: "const forModel = (text) => (true ?", tests: TASKS_TESTS, expectFailing: "AC-tasks-site-5.5 INJ-2" },
+  { name: "Tasks' bridge shares its reads with the DevOps origin only (SEC-20)", file: "sites/deliveryos-tasks/bridge/bridge-actions.js", from: 'static CALLERS = ["https://deliveryos-devops.pages.dev"];', to: 'static CALLERS = ["https://deliveryos-devops.pages.dev", "*"];', tests: TASKS_TESTS, expectFailing: "AC-tasks-site-4.2" },
+  { name: "Tasks keeps the overallocated threshold at 1.10 (AC-tasks-site-3.2)", file: "sites/deliveryos-tasks/js/analysis.js", from: "export const OVER = 1.1;", to: "export const OVER = 9;", tests: TASKS_TESTS, expectFailing: "AC-tasks-site-3.2" },
+  { name: "Tasks counts an overdue task in the workload window", file: "sites/deliveryos-tasks/js/analysis.js", from: "isOpen(t) && dayMs(t.dueDate) <= dayMs(w.to)", to: "isOpen(t) && dayMs(t.dueDate) >= dayMs(today) && dayMs(t.dueDate) <= dayMs(w.to)", tests: TASKS_TESTS, expectFailing: "AC-tasks-site-2.5 3.1" },
+  { name: "Tasks gives a prediction its basis, so the response stays valid (fails closed otherwise)", file: "sites/deliveryos-tasks/js/evidence.js", from: "{ basis: `Counted from task records:", to: "{ basisX: `Counted from task records:", tests: TASKS_TESTS, expectFailing: "AC-tasks-site-5.2 5.3 5.4" },
+  { name: "DevOps carries evidence into a later request only from an ACCEPTED answer (SEC-04)", file: "sites/deliveryos-devops/js/mesh/handoff.js", from: 'c.outcome === "accepted" && c.response', to: 'c.response', tests: ["sites/deliveryos-devops/tests/handoff.test.mjs"], expectFailing: "AC-xs nothing is carried" },
+  { name: "DevOps takes only plain repository paths from an accepted answer", file: "sites/deliveryos-devops/js/mesh/handoff.js", from: '&& !f.includes("..")', to: "", tests: ["sites/deliveryos-devops/tests/handoff.test.mjs"], expectFailing: "AC-xs only plain repository paths" },
+);
+for (const m of MUTATIONS) m.site = m.file.startsWith("shared/") ? "shared" : m.file.includes("deliveryos-devops") ? "devops" : m.file.includes("deliveryos-repo") ? "repo" : m.file.includes("deliveryos-tasks") ? "tasks" : "testing";
 const only = process.argv[2];
-if (only && !["testing", "devops", "repo"].includes(only)) { console.log("usage: node tools/mutation-check.mjs [testing|devops|repo]"); process.exit(2); }
+if (only && !["testing", "devops", "repo", "tasks"].includes(only)) { console.log("usage: node tools/mutation-check.mjs [testing|devops|repo|tasks]"); process.exit(2); }
 const SELECTED = MUTATIONS.filter((m) => !only || m.site === only || m.site === "shared");
 
 let survived = 0;

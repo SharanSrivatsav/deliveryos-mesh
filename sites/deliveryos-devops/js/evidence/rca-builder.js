@@ -32,9 +32,10 @@ export function buildRca(set, incident, deployment) {
 
   /** @type {{kind: string, text: string, label: string, citations: string[]}[]} */
   const statements = [];
-  const cite = (/** @type {any} */ f) => statements.push({ kind: "evidence", text: f.statement, label: f.label, citations: [f.key] });
-  findings.filter((f) => f.label === "VERIFIED_FACT").slice(0, 6).forEach(cite);
-  agent.slice(0, 6).forEach(cite);
+  // A causal claim from a peer is shown in front of the statement, so a correlation is never read as a cause.
+  const cite = (/** @type {any} */ f) => statements.push({ kind: "evidence", text: f.causalClaim && f.causalClaim !== "none" ? `[${f.causalClaim.replace("_", " ")}] ${f.statement}` : f.statement, label: f.label, citations: [f.key] });
+  findings.filter((f) => f.label === "VERIFIED_FACT").slice(0, 10).forEach(cite);
+  agent.slice(0, 10).forEach(cite);
   const likelyText = likely.length
     ? { kind: "cause", text: `Likely cause: ${likely[0].statement}`, label: weakest(likely.slice(0, 1).map((f) => f.label)), citations: likely.slice(0, 3).map((f) => f.key) }
     : { kind: "gap", text: "No likely cause is established from the evidence collected so far. A likely cause needs a finding from a peer that links a code change or a task to the failure.", label: "ASSUMPTION", citations: [] };
