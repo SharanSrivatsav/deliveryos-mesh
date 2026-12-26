@@ -187,6 +187,23 @@ Every row is about the Repo site, https://deliveryos-repo.pages.dev, or the Test
 
 Rows left unchanged: P1, P2, U2, U3, U6, J3, DEC-3 and DEC-4 keep their earlier text. RP-EV-1 to RP-EV-10 are the evidence to cite for the Repo parts when they are updated.
 
+## O. Phase 5 evidence (Tasks site, peer wiring, runtime update)
+
+All four sites run the unmodified runtime of upstream commit `3655714f0182f834c561b78ba012a9c604b569c1` (RT-D1). Tasks, Testing and Repo are deployed from `41584c1`, DevOps from `4a55266`; no file of the first three changed in between. Checks ran at `4a55266` on a clean tree. Browser runs use a SCRIPTED router: no live AI ran. Files are `docs/validation/2026-12-26-<name>.txt`.
+
+| ID | Claim | Evidence | Result | Status |
+| --- | --- | --- | --- | --- |
+| P5-EV-1 | Offline suites for the four sites: runtime bytes, shared copies, schema, repo checks, official build check, unit tests, mutation checks | `<site>-site-checks` | all steps exit 0; 150 distinct tests (33 shared, 52 DevOps, 24 Testing, 20 Repo, 21 Tasks); every mutation caught | VERIFIED |
+| P5-EV-2 | Deployment of the four sites from committed files | `<site>-deploy-phase5` | deployed | VERIFIED |
+| P5-EV-3 | Headers, CORS, bridge and both `check_partner.mjs` forms, four sites | `<site>-deployed-ht` | 25 passed, 0 failed each. Warning: the host redirects `action-bridge.html` to `action-bridge`, which the runtime follows. | VERIFIED |
+| P5-EV-4 | Non-public files are not served, four sites, including Testing `/.gitkeep` (closes RP-EV-5b) | `<site>-deployed-absent` | 12 paths, 0 failed each | VERIFIED |
+| P5-EV-5 | A caller calls Testing, Repo and Tasks in real Chrome through consent and the bridge | `<site>-linking-local`, `-stage` | 15 passed, 0 failed each, on staged test copies | VERIFIED, scripted router |
+| P5-EV-6 | DevOps consults Testing, Repo and Tasks, one consent card each, carries validated evidence forward, and reports all three as missing when declined | `devops-e2e-local`, `-decline`, `-deployed` | 47, 41 and 29 passed. The deployed-page run has no router and does not run the assistant. | VERIFIED, scripted router |
+| P5-EV-7 | Official Stage One check at the pinned commit, four sites, no key | `<site>-stage1-official` | PASS, 26 criteria PASS each, no FAIL or WARN. INFO: P2 SKIPPED (no key, no real model request) and P4 (no agent can call an irreversible action). | VERIFIED for what it covers. Live model NOT TESTED. |
+| P5-EV-8 | Secrets: four upload folders and the whole history | `<site>-secret-scan-upload`, `secret-scan-history`, `secret-scan-review` | uploads 0 matches. History: 9 matching lines, 10 tokens, every one the exact fake test key. | VERIFIED for key shapes only |
+| P5-EV-9 | Runtime update from `be495ff` to the pin | `runtime-update`, P5-EV-1 | 8 runtime files changed upstream | VERIFIED |
+| P5-EV-10 | Any live-model behavior | none | never run | NOT VERIFIED (BYOK-1 OPEN) |
+
 ## Gray areas requiring organizer clarification
 
 Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Posted 2026-12-15. The wording in the table below is the **posted wording**, quoted from the entrant's paste. The log, with the full verbatim post and reply tracking, is `docs/organizer-qa.md`. Q1, Q3 and Q4 are UNANSWERED. Q5 is PARTLY answered and Q6 is ANSWERED, both by organizer comments in other entrants' threads (`docs/validation/2026-12-15-devpost-discussions.txt`, an entrant-copied file). Q2 was withdrawn (the rules answer it).

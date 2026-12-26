@@ -1,0 +1,25 @@
+Phase 5 summary (Tasks site, DevOps peer wiring, runtime update)
+Checks run 2026-12-26 UTC (machine clock) at commit 4a55266, clean tree. Per-check files: docs/validation/2026-12-26-*.txt. Matrix section O.
+
+Runtime: upstream 3655714f0182f834c561b78ba012a9c604b569c1, unmodified, on all four sites.
+
+Results
+- Site suites: all steps exit 0 (7 of 7 DevOps, Repo, Tasks; 8 of 8 Testing). 150 distinct unit tests, 0 failed, 0 skipped.
+- Deployed headers and partner checks: 25 of 25 per site.
+- Non-public paths: 12 of 12 per site.
+- Linking (real Chrome): 15 of 15 for each peer.
+- DevOps browser checks: local 47, decline 41, deployed 29, 0 failed.
+- Official Stage One: PASS for all four. P2 skipped (no key).
+- Secret scans: uploads 0 matches; history matches are all the fake test key.
+
+Warnings seen and accepted
+- Build: no "cruse" block (all sites).
+- Build: DevOps "instructions do not say when to call" for each of the three partner tools. The instructions give the rule through partnerNetworkUrl, not by tool name. The scripted router picks tools itself, so whether a live model picks the right one is untested.
+- Partner check: the host redirects bridge/action-bridge.html to the extensionless path; the runtime follows it.
+- Linking: partner_rules warning is about the generated test caller network, not a site.
+
+Not covered
+- No live AI. Every browser run used a scripted router, which proves the page, runtime path, validator and recorder, not model quality. BYOK-1 is OPEN.
+- The header line in devops-e2e-local/decline names only the deployed Testing site as peer; the run used the deployed Testing, Repo and Tasks sites.
+- Keyboard and screen-reader checks: not run.
+- No full Phase 6 test campaign.

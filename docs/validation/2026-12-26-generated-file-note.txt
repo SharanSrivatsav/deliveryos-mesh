@@ -1,0 +1,11 @@
+Stale generated file in 51223ca, and the correction
+commands: git show <commit>:sites/deliveryos-devops/deliveryos_devops.network.json | Select-String max_steps ; git diff --stat 51223ca 4a55266
+41584c1 : "max_steps": 12,
+51223ca : "max_steps": 12,
+4a55266 : "max_steps": 20,
+HEAD : "max_steps": 20,
+HEAD: 4a55266
+ sites/deliveryos-devops/deliveryos_devops.network.json | 2 +-
+ tests/e2e/devops-e2e.mjs                               | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+build_network --check at 4a55266 ran in 2026-12-26-devops-site-checks.txt (all steps exit 0).

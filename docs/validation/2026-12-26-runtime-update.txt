@@ -1,0 +1,36 @@
+Runtime update: be495ff to the pinned upstream commit
+time (UTC): 2026-12-26T21:48:49.6104388Z
+pinned: 3655714f0182f834c561b78ba012a9c604b569c1  2026-12-25T16:33:41-08:00 Merge pull request #411 from carerouteproject-cmyk/add-careroute
+previous: be495ff20bb06af2034dd466513d21cba6d7f4e5
+command: git -C reference/agentic-web diff --stat be495ff HEAD -- skills/agentify-website/runtime
+
+ skills/agentify-website/runtime/README.md        |  36 ++++++-
+ skills/agentify-website/runtime/engine.js        |  71 ++++++++++----
+ skills/agentify-website/runtime/llm.js           |   6 +-
+ skills/agentify-website/runtime/mcp.js           |   4 +-
+ skills/agentify-website/runtime/otari-connect.js |  95 +++++++++++++-----
+ skills/agentify-website/runtime/remote.js        |   4 +-
+ skills/agentify-website/runtime/runner.js        | 118 ++++++++++++++++++++++-
+ skills/agentify-website/runtime/ui.js            |  14 ++-
+ 8 files changed, 287 insertions(+), 61 deletions(-)
+
+commits that touched the runtime (git log --format='%h %cI %s' be495ff..HEAD -- skills/agentify-website/runtime):
+742441b 2026-12-21T17:02:25-08:00 Merge branch 'main' into consent-fail-closed
+05c076a 2026-12-21T16:32:43-08:00 Merge pull request #256 from shvuuuu/budget-asks-clock
+b760bd0 2026-12-21T16:26:26-08:00 Merge pull request #175 from KomalSrinivasan/fix/63-link-peer-policy
+b11e0fc 2026-12-21T00:14:24+07:00 Document fail-closed consent answers in the runtime README.
+02f289a 2026-12-20T19:51:29+07:00 Let visitors sign in to Otari's EU region
+d99f010 2026-12-20T19:33:27+07:00 Sign in to Otari on api.otari.ai
+440597e 2026-12-20T12:26:06+07:00 Treat unknown consent answers as a decline.
+b737f01 2026-12-18T18:10:21+05:30 fix(runtime): remove a saved link the peer policy refuses
+d9c21cc 2026-12-17T01:58:14+05:30 Ask the message's clock before skipping a call as late
+f4d6edb 2026-12-16T11:17:12-08:00 Merge pull request #200 from shvuuuu/message-deadline
+6040617 2026-12-16T10:50:02-08:00 Merge pull request #188 from KomalSrinivasan/fix/63-mcp-redirect
+a8c02d4 2026-12-16T10:27:46-08:00 Merge pull request #187 from KomalSrinivasan/fix/63-public-fetch-credentials
+387082a 2026-12-15T00:43:28+05:30 Trace a model call stopped at the deadline as failed, not steered
+d2721c5 2026-12-12T18:12:38+05:30 Stop model calls at the message's 90-second deadline
+cca50ae 2026-12-12T17:08:48+05:30 Merge remote-tracking branch 'up/main' into fix/63-mcp-redirect
+ce22ebd 2026-12-11T11:35:25+05:30 Merge remote-tracking branch 'origin/main' into fix/63-link-peer-policy
+b5e71b4 2026-12-10T23:59:38+05:30 Fetch public agent files without cookies
+480c2b1 2026-12-10T23:58:49+05:30 Don't follow a redirect from an MCP server
+17c21e2 2026-12-09T14:26:06+05:30 Check a typed or saved link against the asking network's peer policy
