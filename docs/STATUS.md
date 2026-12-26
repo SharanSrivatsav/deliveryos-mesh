@@ -31,9 +31,9 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 | ID | Item | State |
 | --- | --- | --- |
 | **SPIKE-1** | Pages versus Workers | DONE 2026-12-15; Pages chosen (H-7) |
-| **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | OPEN. Zero providers shown. Waiting for the entrant. |
+| **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | OPEN. OpenRouter (`openrouter/free`) answered correctly with tool data on the Testing page. Partner call and second provider still to show. |
 | **RULES-1** | Live rules re-capture. The fetch returned HTTP 403 on 2026-12-15. | PENDING: entrant to paste the page text |
-| **Otari credits** | **ENTRANT TO CONFIRM: were any received? yes/no.** If no, the independence declaration wording needs a fix (not edited here). | PENDING |
+| **Otari credits** | Entrant confirmed none received. The independence declaration wording needs a check and fix (not edited yet). Stage One P2 cannot run without credit while the default router is Otari. | ANSWERED: none |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |
 | H-7 | Cloudflare product | DECIDED by the entrant: Pages (2026-12-15) |
 | DV-O1 | `compose_peer_request` effect | DECIDED 2026-12-18: `write` (DV-D4) |
