@@ -218,6 +218,18 @@ Only DevOps changed (instructions, XS-D2) and it was redeployed from `58eb179`; 
 | P6-EV-6 | Secrets: DevOps upload folder and history | `devops-secret-scan-upload`, `secret-scan-history` | upload 0; history 9 matching lines, the same count reviewed in P5-EV-8 as the fake test key | VERIFIED for key shapes only |
 | P6-EV-7 | BYOK-1, Stage One P2, live tool use and live partner calls | `byok-options` | no live model was called | NOT VERIFIED (BYOK-1 OPEN) |
 
+## Q. Fixes after the first live-model runs (XS-D3)
+
+All four sites redeployed from `6785998`. Files are `docs/validation/2026-12-26-p6b-<name>.txt`. The five fault paths were not rerun: their recorder code did not change (P6-EV-4).
+
+| ID | Claim | Evidence | Result | Status |
+| --- | --- | --- | --- | --- |
+| P6B-EV-1 | Offline suites, deployed headers and partner checks, non-public files, four sites | `<site>-site-checks`, `-deployed-ht`, `-deployed-absent` | all exit 0 | VERIFIED |
+| P6B-EV-2 | DevOps browser checks: allow, decline, deployed page | `devops-e2e-local`, `-decline`, `-deployed` | all exit 0 | VERIFIED, scripted router |
+| P6B-EV-3 | Official Stage One, four sites, no key | `<site>-stage1-official` | exit 0, P2 SKIPPED | VERIFIED for what it covers |
+| P6B-EV-4 | Secrets: four upload folders and history | `<site>-secret-scan-upload`, `secret-scan-history` | uploads 0 matches; history holds the known fake test key | VERIFIED for key shapes only |
+| P6B-EV-5 | Live model: one standalone reply with tool data (Testing, OpenRouter) | `2026-12-26-p6-byok-options` | correct against the seed | OBSERVED; BYOK-1 still OPEN (no completed partner call, one provider) |
+
 ## Gray areas requiring organizer clarification
 
 Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Posted 2026-12-15. The wording in the table below is the **posted wording**, quoted from the entrant's paste. The log, with the full verbatim post and reply tracking, is `docs/organizer-qa.md`. Q1, Q3 and Q4 are UNANSWERED. Q5 is PARTLY answered and Q6 is ANSWERED, both by organizer comments in other entrants' threads (`docs/validation/2026-12-15-devpost-discussions.txt`, an entrant-copied file). Q2 was withdrawn (the rules answer it).

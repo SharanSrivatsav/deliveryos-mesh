@@ -7,8 +7,9 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 - **Phases 1 to 5 are DONE and PUSHED** (origin/main `d5f7ade`, `docs/validation/2026-12-26-phase5-push.txt`).
 - **Phase 6 (cross-site integration) is BUILT, DEPLOYED and CHECKED with a scripted router. It is NOT pushed.** Matrix section P; decisions section 13.
 - **Do NOT push without the entrant. Do NOT start Phase 7 without approval.**
-- **BYOK-1 is OPEN and is the top priority.** No live model has run. Waiting for the entrant (see below).
-- Live: https://deliveryos-devops.pages.dev (the URL to submit, deployed from `58eb179`), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
+- **BYOK-1 is OPEN and is the top priority.** One live standalone reply with tool data (Testing, OpenRouter). No completed partner call. Waiting for the entrant.
+- Live: https://deliveryos-devops.pages.dev (the URL to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
+- All four sites are deployed from `6785998` (XS-D3: Google AI Studio in the CSP, restart button, planning guidance, contrast). Matrix section Q.
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified, all four sites.
 ## Done, with commits
 
@@ -23,9 +24,9 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 
 ## Next step: the entrant runs BYOK-1. Options and limits: `docs/validation/2026-12-26-p6-byok-options.txt`.
 
-1. OpenRouter first (no CSP change): on the Testing page, then DevOps, model `z-ai/glm-5.3:free`.
-2. Second provider: Otari if a voucher is held (also runs Stage One P2), else the entrant approves a CSP change for Google AI Studio.
-3. Earlier attempt (2026-12-18): OpenRouter connected, then HTTP 429 on free models. Keys never go into files or chat.
+1. OpenRouter free models answered on the Testing page but did not finish a DevOps partner call inside the runtime's 90 seconds.
+2. Next: Google AI Studio (CSP approved and deployed), model `models/gemini-3.5-flash-lite`: Testing page, then one partner call from DevOps.
+3. No Otari credit, so Stage One P2 stays skipped while Otari is the default router. Keys never go into files or chat.
 ## Open items
 
 | ID | Item | State |
