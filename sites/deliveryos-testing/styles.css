@@ -115,3 +115,7 @@ body > dialog button { margin-right: 8px; }
 #agent-app .ns-consent-actions button.ghost { color: var(--dm-warn); }
 #agent-app .ns-consent-done { color: var(--dm-ok); }
 #agent-app .ns-mact { background: var(--dm-bg-raised); }
+/* The settings panel's hints and links are below 4.5:1 on the dark surface in the runtime's own colours. */
+#agent-app .ns-hint { color: var(--dm-text-secondary); }
+#agent-app a { color: #3fd0ac; }
+#agent-app a span { color: inherit; }

@@ -74,16 +74,13 @@ function describeRun(d, run) {
   const ref = [{ entityType: "test_run", entityId: run.id }];
   const refs = failedCases(run).slice(0, 9).map((c) => ({ entityType: "test_case_result", entityId: c.id }));
   const ids = [];
-  ids.push(d.finding(`${s.failed} of ${s.total} test cases failed in test run ${run.id} (${run.suite}, commit ${run.commitId}).`, "VERIFIED_FACT", "high", s.failed ? [...ref, ...refs].slice(0, 10) : ref));
+  ids.push(d.finding(`${s.failed} of ${s.total} test cases failed in test run ${run.id} (${run.suite}, commit ${run.commitId})${s.failed ? `: ${failuresByCategory(run).map((g) => `${g.count} ${g.category.replace("_", " ")}`).join(", ")}` : ""}.`, "VERIFIED_FACT", "high", s.failed ? [...ref, ...refs].slice(0, 10) : ref));
   return ids;
 }
 
 /** @param {Draft} d @param {any} run */
 function describeFailures(d, run) {
   /** @type {string[]} */ const ids = [];
-  for (const g of failuresByCategory(run)) {
-    ids.push(d.finding(`In ${run.id}, ${g.count} failed case(s) are in the ${g.category.replace("_", " ")} category.`, "VERIFIED_FACT", "high", g.caseIds.map((id) => ({ entityType: "test_case_result", entityId: id }))));
-  }
   const files = filesUnderTest(run);
   if (files.length) {
     ids.push(d.finding(`The failed cases in ${run.id} exercise ${files.length} source file(s): ${files.map((f) => f.filePath).join(", ")}.`, "VERIFIED_FACT", "high", files.flatMap((f) => f.caseIds).slice(0, 10).map((id) => ({ entityType: "test_case_result", entityId: id }))));
@@ -142,7 +139,7 @@ function base(req) {
   const now = Math.max(Clock.now().getTime(), Date.parse(req.timestamp));
   return {
     contractVersion: "1.0.0", messageType: "response", requestId: req.requestId, correlationId: req.correlationId, incidentId: req.incidentId,
-    responder: { siteId: SITE_ID, agent: AGENT }, authoredBy: "peer_agent", durationMs: 0, errors: [], timestamp: new Date(now).toISOString(), simulated: true,
+    authoredBy: "peer_agent", responder: { siteId: SITE_ID, agent: AGENT }, durationMs: 0, errors: [], timestamp: new Date(now).toISOString(), simulated: true,
   };
 }
 

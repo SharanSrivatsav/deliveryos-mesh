@@ -410,3 +410,17 @@ test("AC-devops-site-4.2 after a run that already asked a partner, only the pers
   assert.equal(page.composePeerRequest({ incidentId: "INC-0007", peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" }).ok, true);
   assert.equal(page.startInvestigation("INC-0007").ok, false);
 });
+
+test("AC-devops-site-5.1 one partner per message: a second plan is refused, naming the next partner, and earlier evidence and records are kept", async () => {
+  const { page } = makePage();
+  await investigateWithTesting(page);
+  const entries = [
+    { peerSiteId: "deliveryos-testing", decision: "consult", capability: "testing.analyze_failures", reason: "post-deploy tests failed" },
+    { peerSiteId: "deliveryos-repo", decision: "skip", reason: "not asked in this check" },
+    { peerSiteId: "deliveryos-tasks", decision: "skip", reason: "not asked in this check" },
+  ];
+  const again = page.recordInvestigationPlan({ incidentId: "INC-0007", entries });
+  assert.equal(again.ok, false);
+  assert.match(again.reason, /Every planned partner has been asked/);
+  assert.equal(page.composePeerRequest({ incidentId: "INC-0007", peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" }).ok, false);
+});

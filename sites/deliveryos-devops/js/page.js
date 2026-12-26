@@ -47,6 +47,11 @@ export function createPage(opts = {}) {
   const investigationsOf = (incidentId) => state.investigations.filter((i) => i.incidentId === incidentId);
   /** @param {string} incidentId */
   const latestInvestigation = (incidentId) => { const l = investigationsOf(incidentId); return l.length ? l[l.length - 1] : null; };
+  /** Planned partners not yet asked, in plan order. @param {any} inv */
+  const remainingPartners = (inv) => {
+    const asked = new Set([...state.pending.values(), ...state.comms].filter((x) => x.correlationId === inv.correlationId && !x.testControl).map((x) => x.peerSiteId));
+    return inv.plan.filter((/** @type {any} */ e) => e.decision === "consult" && !asked.has(e.peerSiteId));
+  };
   /** @param {any} inc @param {any} next */
   const replaceIncident = (inc, next) => { state.incidents = state.incidents.map((i) => (i.id === inc.id ? next : i)); state.save("incidents"); };
 
@@ -171,7 +176,10 @@ export function createPage(opts = {}) {
       if (!checked.ok) return checked;
       let inv = latestInvestigation(incidentId);
       if (inv && (inv.communicationIds.length > 0 || [...state.pending.values()].some((p) => p.correlationId === inv.correlationId))) {
-        return refuse("The plan must be recorded before the first partner request. Requests were already made for this investigation. The visitor can press Start a new investigation on the Live Investigation screen.", "entries");
+        // One partner per visitor message: the recorded plan stays, and the refusal says who is next.
+        const next = remainingPartners(inv)[0];
+        const then = next ? `Keep the recorded plan and continue it: call compose_peer_request for ${next.peerSiteId} with capability ${next.capability}.` : "Every planned partner has been asked. The visitor can press Start a new investigation on the Live Investigation screen.";
+        return refuse(`The plan must be recorded before the first partner request. Requests were already made for this investigation. ${then}`, "entries");
       }
       if (!inv) inv = page.createInvestigation(inc, "assistant");
       inv.plan = checked.plan;
@@ -189,7 +197,8 @@ export function createPage(opts = {}) {
       const entry = inv.plan.find((e) => e.decision === "consult" && e.peerSiteId === peerSiteId && e.capability === capability);
       if (!entry) return refuse("That peer and capability are not marked consult in the recorded plan. Revise the plan first.", "peerSiteId");
       const mine = [...state.pending.values()].filter((p) => p.correlationId === inv.correlationId && !p.testControl);
-      if (mine.some((p) => p.peerSiteId === peerSiteId)) return refuse("This peer was already asked in this investigation. Each peer is asked at most once.", "peerSiteId");
+      // Pending requests live in memory, so the stored records are checked too: a reload must not allow a second ask.
+      if (!remainingPartners(inv).some((e) => e.peerSiteId === peerSiteId)) return refuse("This peer was already asked in this investigation. Each peer is asked at most once.", "peerSiteId");
       if (mine.length >= MAX_PEER_CALLS) return refuse(`At most ${MAX_PEER_CALLS} partner calls are made per investigation.`, "peerSiteId");
       const handoff = handoffFor(capability, state.comms.filter((c) => c.correlationId === inv.correlationId));
       const composed = composeRequest({ incident: inc, run: runOf(inc), capability, correlationId: inv.correlationId, nowIso: iso(), handoff });
@@ -222,7 +231,7 @@ export function createPage(opts = {}) {
       if (r.outcome === "quarantined") state.audit.append("quarantine", { incidentId: p.request.incidentId, subjectId: requestId, detail: `Answer from ${p.peerSiteId} quarantined: ${r.errorCode}. It is excluded from the evidence set.` });
       changed();
       const count = r.response && r.outcome === "accepted" ? r.response.findings.length : 0;
-      return { ok: true, simulated: true, outcome: r.outcome, errorCode: r.errorCode || null, findingCount: count, note: r.outcome === "accepted" ? "The answer passed validation and is in the evidence set." : "The answer is not in the evidence set. Tell the visitor what is missing; do not guess it." };
+      return { ok: true, simulated: true, outcome: r.outcome, errorCode: r.errorCode || null, findingCount: count, remainingPartners: inv ? remainingPartners(inv).map((e) => e.peerSiteId) : [], note: r.outcome === "accepted" ? "The answer passed validation and is in the evidence set." : "The answer was NOT accepted. Do not repeat any finding, number or name from it. Tell the visitor it was not accepted and what is therefore missing." };
     },
 
     recordModelSummary(/** @type {{incidentId: string, text: string}} */ { incidentId, text }) {

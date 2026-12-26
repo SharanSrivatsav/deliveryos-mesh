@@ -296,7 +296,9 @@ Official Rules line 262 (`docs/hackathon-rules.md`) says the Official Rules prev
 
 **Status: entrant's declaration. Not verified.** The assistant cannot check who owns or pays for any account or device, and has no evidence either way. It is recorded as given.
 
-> All accounts and equipment used for this project are personally owned and paid for by the entrant: the GitHub account, Kiro, the laptop, hosting and model-provider accounts. Nothing was provided or paid for by the entrant's employer. The only credits used are Otari credits provided to all entrants on registration.
+> All accounts and equipment used for this project are personally owned and paid for by the entrant: the GitHub account, Kiro, the laptop, hosting and model-provider accounts. Nothing was provided or paid for by the entrant's employer. I received no Otari credits, so none are used.
+
+**Corrected 2026-12-27** on the entrant's statement: the 2026-12-15 wording said Otari credits were used. The entrant received none.
 
 **Why it is recorded.** It bears on question Q3 and on the Employee Entrant rows E1 and E2 in `docs/compliance-matrix.md`. Rules section 4: "Employee Entrants may not submit a Project developed as part of their job duties or using Sponsor or Partner resources that are not available to all Entrants."
 

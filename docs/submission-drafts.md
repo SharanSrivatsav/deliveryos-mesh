@@ -1,0 +1,88 @@
+# Submission drafts (entrant to review and edit; nothing here has been submitted)
+
+Every claim below is meant to match the deployed sites. If a live test changes a fact, change the text.
+
+Submitted URL: https://deliveryos-devops.pages.dev
+
+## Project description
+
+**DeliveryOS Mesh** is four independent open agentic websites that investigate a failed software deployment together.
+
+When a deployment fails, an engineer opens the pipeline, the test reports, the repository and the task tracker one after another and joins the facts by hand. In DeliveryOS Mesh each of those sources is its own website with its own agent and its own records:
+
+- **DevOps** (the submitted site) is the incident commander: pipelines, deployments, incidents, approvals and an audit log.
+- **Testing** reports failed and recurring tests.
+- **Repo** lists candidate commits and pull requests, and keeps "correlated" apart from "likely cause".
+- **Tasks** shows the linked task, its owner role, blockers and workload, with the calculation.
+
+DevOps asks a partner only after you allow that contact. Each answer must pass a strict shared schema before it counts as evidence; an answer that fails is quarantined and the result says what is missing. The assistant advises and records. It has no tool that approves or rolls back anything: a person does that, and the rollback is simulated.
+
+All data is synthetic and labelled simulated. You bring your own AI key; none is included.
+
+Significantly updated during the Submission Period: the whole repository was created in that period; the git history shows it.
+
+## Architecture and what is new
+
+- Static sites on four origins. Agents run in the visitor's browser on the official runtime, unmodified (Apache-2.0).
+- Sites talk only through the runtime's partner mechanism and hidden bridge frame: a star, DevOps to three peers, which call nobody.
+- A versioned **evidence contract** with facts, findings, assumptions and predictions as distinct labels, each citing records, validated in the browser with duplicate-key, size and prompt-injection checks.
+- Evidence moves forward between partners only from accepted answers: failing files go to Repo, pull request ids go to Tasks.
+- Human approval is bound to a hash of the evidence the person reviewed; if evidence changes, the approval no longer works.
+
+## Judge testing instructions
+
+**Without a key (about 2 minutes).**
+1. Open the DevOps URL. Look at Command Center, Deployments (a failed run with a flagged log line) and Incidents.
+2. Live Investigation, INC-0007: press **Run local investigation (rule-based, no AI)**. It contacts no partner.
+3. Press **Request approval** on the rollback, then **Approve** and confirm. The result is marked SIMULATED. See Audit Log.
+4. Mesh Network: **Check peers now** reads the three partners' published manifests after you allow it.
+
+**With your own key.** Recommended: a Google AI Studio key (free tier) and `gemini-3.5-flash-lite`, which the settings panel selects when you paste a Google key.
+1. Assistant, **AI model settings**: paste the key, **Save and start**.
+2. Mesh Network: **Check peers now**.
+3. Send: `For incident INC-0007, plan the partners that would help, ask only Testing now, then tell me who is next.`
+4. Allow the contact card. Then open Live Investigation: that screen, not the chat, shows what was accepted.
+5. Send `continue` to ask the next partner, with a new card each time.
+
+If an answer is quarantined, the model changed the text while copying it. Press **Start a new investigation** and ask again.
+
+## Known limitations
+
+- A live model relays each partner answer as text and can change it. The page then rejects it. In the entrant's first runs one of two such answers was rejected.
+- The runtime allows 90 seconds per message. Larger or busy free models did not finish. Asking all three partners in one message has not been shown with a live model.
+- The chat reply is written by the model and can describe findings the page rejected.
+- Keys are recognised by their prefix. A key of an unrecognised shape goes to the Provider URL in settings, which is Google by default. Set the URL first.
+- State lives in the visitor's browser. Nothing runs after the tab closes.
+- No screen-reader testing by a person has been done unless the accessibility record says so.
+- Data, pipelines and the rollback are simulated.
+
+## AI-assisted development disclosure
+
+This project was built with an AI coding assistant (Kiro) and prompts prepared with an AI orchestrator, under my direction. I made the decisions, reviewed the work and own the result.
+
+## Screenshot checklist
+
+- [ ] Command Center with the SIMULATED DATA badge.
+- [ ] Live Investigation with a "validated answer" from deliveryos-testing and its evidence cards.
+- [ ] The consent card naming the partner and origin.
+- [ ] Approval card and the SIMULATED rollback result.
+- [ ] Mesh Network with published capabilities.
+No key field, key ending or personal browser content in any image.
+
+## Video script (about 105 seconds; record it yourself, your own voice, no music)
+
+| Time | On screen | Say |
+| --- | --- | --- |
+| 0:00 | Command Center | "A production deployment failed. Normally I would open four tools and join the facts myself. All data here is simulated." |
+| 0:12 | Mesh Network, Check peers now | "Four separate websites. This one asks three others, and only after I allow it. Each publishes what it can do." |
+| 0:25 | Assistant, send the Testing prompt, Allow | "I use my own AI key. It asks Testing for evidence. I see who is contacted and what is sent." |
+| 0:45 | Live Investigation, evidence cards | "The answer must pass a strict schema before it counts. Facts and findings are labelled and cite records. A bad answer is quarantined and listed as missing." |
+| 1:05 | Run local investigation on another tab or a saved quarantine view | "Without any AI the site still works and says what it does not know." |
+| 1:18 | Request approval, Approve, confirm | "The system recommends; I decide. The agent has no tool for this. The rollback is simulated." |
+| 1:35 | Audit Log, then Command Center | "Every contact and decision is logged. Four sites, one investigation, a person in charge." |
+
+Record the partner step live. If it is quarantined, either show that honestly or record again. Do not splice a result from another run.
+
+## Licence for our own code (your decision, still open)
+
+Recommendation: **Apache-2.0** for the whole repository. It matches the runtime we build on, includes a patent grant and lets others reuse the evidence contract, which helps the Potential Impact criterion. Keep `runtime/LICENSE.txt` and the NOTICE files either way.

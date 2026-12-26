@@ -290,3 +290,12 @@ export class AssistantMount {
 if (typeof window !== "undefined") {
   await AssistantMount.start();
 }
+
+// The settings panel fills a slower Google model when a Google key is pasted. This site recommends the faster one, which
+// is the only Google model that finished a partner call inside the runtime's 90 seconds. Only the panel's own preset is
+// replaced, never a model the visitor typed. The runtime is not modified.
+document.addEventListener("input", (event) => {
+  if (!(event.target instanceof HTMLInputElement) || event.target.id !== "ns-key") return;
+  const model = document.getElementById("ns-model");
+  if (model instanceof HTMLInputElement && model.value === "models/gemini-3.8-flash") model.value = "models/gemini-3.5-flash-lite";
+});

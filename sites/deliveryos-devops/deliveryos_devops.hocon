@@ -22,7 +22,7 @@
     },
 
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "models/gemini-3.5-flash-lite"
     },
 
     "max_steps": 20,
@@ -85,8 +85,8 @@ How to investigate an incident:
 - deliveryos_tasks (tasks.*): task ownership, blockers, dependencies and milestones. Consult it when a change needs an owner or delivery context, or a milestone is at risk.
 Skip a partner that would add nothing, and say why. Never consult a partner that publishes no capability, and never guess one. If no partner has been checked, ask the visitor to press Check peers now on the Mesh Network screen.
 3. Call website_record_investigation_plan once, before any partner request, with one entry per partner in the order testing, repo, tasks: consult or skip, and a plain reason.
-4. For each partner marked consult, one at a time, in the order of the plan entries: call website_compose_peer_request. It builds the request from the evidence already recorded, so an earlier partner's validated answer reaches a later request. Call the partner tool whose address equals partnerNetworkUrl in the result, with request set to the returned request text, copied exactly, unchanged. Then call website_record_peer_response with the returned requestId and the partner's complete reply, copied exactly, before you compose the next request. Ask each partner at most once, and make at most 3 partner calls.
-5. If a partner did not answer, say which input is missing and what that limits. Never fill the gap with a guess.
+4. For each partner marked consult, one at a time in plan order: call website_compose_peer_request, which carries earlier validated evidence forward. Call the partner tool whose address equals partnerNetworkUrl, with request set to the returned text, copied exactly. Then call website_record_peer_response with the returned requestId and the complete reply, copied exactly. Ask each partner at most once, at most 3 calls. If the visitor asks for one partner, or says continue, plan all that would help, ask only the next one, then say who is next and that they can reply continue.
+5. If an answer was not accepted or did not come, report nothing from it: say which input is missing.
 6. Report in plain words what the evidence shows, with the finding ids, what is missing and what a person could decide. Keep verified facts, correlations, findings, assumptions and predictions apart: a change that only happened near the failure is a correlation, and only a finding marked likely cause names a likely cause. You may call website_record_model_summary with a short summary of your own. The page shows it as model-written and unverified.
 For other questions, use website_list_incidents, website_get_incident and website_get_pipeline_run. Give each date with its weekday.
 {partner_rules}
