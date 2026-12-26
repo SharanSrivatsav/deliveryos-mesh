@@ -58,3 +58,6 @@ OBSERVED, entrant's browser, after Phase 6 (message and screenshot pasted by the
     Testing allowed, the Testing agent shown as active, then the 90 second limit. NOT PASSED.
   UI defect seen in the same screenshot: on the dark page, the agent names in "Agents working for you" (pale text on
     white cards) and the request preview on the consent card are close to unreadable.
+  Later: the entrant approved the CSP change for Google AI Studio; all four sites were redeployed from 6785998 (XS-D3).
+  Google AI Studio has NOT been tried. Known risk from Google's forum: some new "AQ." keys are refused with HTTP 401
+  (https://discuss.ai.google.dev/t/401-access-token-type-unsupported-for-newly-created-aq-authorization-key-free-tier/214307).
