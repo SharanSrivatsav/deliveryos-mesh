@@ -485,3 +485,8 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Planning.** The live model skipped Testing although post-deploy tests had failed. The instructions now say to consult Testing when `post_deploy_verification` failed.
 - **Contrast.** The runtime's light agent cards and consent preview were unreadable on the dark pages. Site CSS overrides them.
 - **Not solved.** A full three-partner investigation may still exceed 90 seconds with a slow model.
+
+### XS-D4. Default partner deadline is 90 seconds (2026-12-26)
+
+- The page deadline starts when the request is composed, so it includes the visitor's answer on the consent card. A live answer was stored as late at the old default of 20 seconds. The default is now 90, the runtime's own limit per message. The setting still accepts 5 to 90.
+- Live models retype the partner's JSON and can break it. The validator quarantines that, and no repair is attempted.

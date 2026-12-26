@@ -11,7 +11,7 @@ import { validApprovals } from "./approvals/approval-gate.js";
 import { emptyRegistry, restoreRegistry } from "./mesh/peer-registry.js";
 
 export const SITE_ID = "deliveryos-devops";
-export const DEFAULT_SETTINGS = Object.freeze({ peerDeadlineSeconds: 20, reducedMotion: false });
+export const DEFAULT_SETTINGS = Object.freeze({ peerDeadlineSeconds: 90, reducedMotion: false });
 const OUTCOMES = ["accepted", "quarantined", "synthesized", "late"];
 
 /** @param {unknown} v */ const isList = (v) => Array.isArray(v) && v.length < 2000 && v.every((o) => o && typeof o === "object" && typeof o.id === "string");

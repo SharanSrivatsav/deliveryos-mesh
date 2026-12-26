@@ -230,6 +230,12 @@ All four sites redeployed from `6785998`. Files are `docs/validation/2026-12-26-
 | P6B-EV-4 | Secrets: four upload folders and history | `<site>-secret-scan-upload`, `secret-scan-history` | uploads 0 matches; history holds the known fake test key | VERIFIED for key shapes only |
 | P6B-EV-5 | Live model: one standalone reply with tool data (Testing, OpenRouter) | `2026-12-26-p6-byok-options` | correct against the seed | OBSERVED; BYOK-1 still OPEN (no completed partner call, one provider) |
 
+## R. BYOK-1 result (live models, entrant's browser)
+
+| ID | Claim | Evidence | Result | Status |
+| --- | --- | --- | --- | --- |
+| R-EV-1 | BYOK-1: two providers answer with tool data, and one live partner answer passes validation | `2026-12-26-p6-byok-options` (entrant's screenshots and pastes) | OpenRouter and Google AI Studio standalone; Google partner call DevOps to Testing accepted | PASSED, OBSERVED. A three-partner live investigation is NOT TESTED; one of two validated-stage live answers was quarantined. |
+
 ## Gray areas requiring organizer clarification
 
 Posted on the Devpost discussion board as one forum topic with four questions ([forum topic 46206](https://cognizant-agenticweb.devpost.com/forum_topics/46206-questions-on-eligibility-multi-site-submissions-ai-tools-and-default-inference)). Posted 2026-12-15. The wording in the table below is the **posted wording**, quoted from the entrant's paste. The log, with the full verbatim post and reply tracking, is `docs/organizer-qa.md`. Q1, Q3 and Q4 are UNANSWERED. Q5 is PARTLY answered and Q6 is ANSWERED, both by organizer comments in other entrants' threads (`docs/validation/2026-12-15-devpost-discussions.txt`, an entrant-copied file). Q2 was withdrawn (the rules answer it).

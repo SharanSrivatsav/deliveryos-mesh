@@ -61,3 +61,40 @@ OBSERVED, entrant's browser, after Phase 6 (message and screenshot pasted by the
   Later: the entrant approved the CSP change for Google AI Studio; all four sites were redeployed from 6785998 (XS-D3).
   Google AI Studio has NOT been tried. Known risk from Google's forum: some new "AQ." keys are refused with HTTP 401
   (https://discuss.ai.google.dev/t/401-access-token-type-unsupported-for-newly-created-aq-authorization-key-free-tier/214307).
+  Google AI Studio, step 1, Testing page (entrant's paste, after being given models/gemini-3.5-flash-lite; the "In use"
+    line was not shown, so provider and model are as reported by the entrant, not observed here). Question: failed tests in
+    TR-LED-0412. Reply named both failed cases (TR-LED-0412.001 and .002), their files (src/invoice/rounding.js,
+    src/invoice/totals.js) and messages. All match sites/deliveryos-testing/data/seed.js. Standalone reply with tool data: PASS.
+  Google AI Studio, step 2, DevOps page (entrant's paste). Testing-only message for INC-0007: consent card for DeliveryOS
+    Testing, allowed; the run FINISHED inside the 90 s limit. The reply says the plan was recorded, Testing was asked and
+    its response recorded, and lists findings fnd_t01 to fnd_t05. Checked against the Testing seed: 2 of 8 failed, the
+    case ids and categories, the two source files, and invoice_totals_rounding failing in 3 of the last 4 runs all match.
+    First live cross-site partner call. NOT YET SEEN: whether the page accepted or quarantined the response, and the
+    "In use" line (provider and model are as reported).
+  Screenshots (entrant): In use "Google AI Studio - models/gemini-3.5-flash-lite", badge "real LLM"; the agent cards are
+    readable. Mesh Network shows testing as LATE: the answer arrived after the page's own deadline (default 20 s, counted
+    from composing the request, so it includes the wait on the consent card). The page therefore did NOT use it as
+    evidence. The model nevertheless listed its findings in chat, although record_peer_response told it they were not in
+    the evidence set. BYOK-1 kept OPEN until the page accepts a live partner answer.
+  Live run with the deadline at 90 s (screenshots): the Testing answer arrived in 19,254 ms and the page QUARANTINED it,
+    schema_invalid, "the text is not valid JSON" (request req_S8TbRTSDuB). No peer finding entered the evidence; the RCA
+    is partial, low confidence, and names Testing as missing. The containment worked as designed. The chat reply still
+    listed the findings. BYOK-1 stays OPEN. Cause of the invalid JSON: not yet known (raw text not yet seen).
+  Raw text of the quarantined answer (entrant's paste, clipped by the page at 2,000 characters). It starts as clean JSON
+    with no wrapper, but it is not a verbatim copy: "authoredBy":"peer_agent" sits INSIDE the "responder" object, while
+    sites/deliveryos-testing/js/evidence.js builds it as a sibling of "responder". So a model retyped the JSON and changed
+    its structure. The syntax error itself lies beyond the clip. Which model did it (the Testing relay or the DevOps copy)
+    is UNKNOWN.
+  models/gemini-3.8-flash, DevOps page, same Testing-only message (entrant's paste): the 90 second limit, no result.
+    gemini-3.5-flash-lite is the only model so far that completed a partner call inside the budget.
+
+RESULT (entrant's screenshots of Live Investigation, DevOps page, models/gemini-3.5-flash-lite as instructed, deadline 90 s):
+  "deliveryos-testing, validated answer", request req_antFfJYZSQ, findings fnd_t01 to fnd_t05 as evidence cards, RCA with
+  6 verified facts and 1 peer finding from 2 sources, 0 inputs missing, confidence medium, Repo and Tasks skipped on purpose.
+BYOK-1: PASSED, OBSERVED by the entrant (not by a saved command; the screenshots are in the chat, not in the repository).
+  Two providers gave a correct reply using a site tool: OpenRouter (openrouter/free, Testing page) and Google AI Studio
+  (gemini-3.5-flash-lite, Testing page). A live partner call was accepted by the validator (Google, DevOps to Testing).
+  Differences from docs/inference-plan.md 4.1: the real sites were used instead of a test page, not a fresh browser
+  profile, and the saved keys have not yet been deleted or revoked (step 5).
+  Reliability: of the two live partner answers that reached the validator, one was quarantined (retyped JSON) and one
+  accepted. A full three-partner investigation has NOT completed on a live model.

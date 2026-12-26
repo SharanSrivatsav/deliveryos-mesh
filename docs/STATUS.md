@@ -7,7 +7,7 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 - **Phases 1 to 5 are DONE and PUSHED** (origin/main `d5f7ade`, `docs/validation/2026-12-26-phase5-push.txt`).
 - **Phase 6 (cross-site integration) is BUILT, DEPLOYED and CHECKED with a scripted router. It is NOT pushed.** Matrix section P; decisions section 13.
 - **Do NOT push without the entrant. Do NOT start Phase 7 without approval.**
-- **BYOK-1 is OPEN and is the top priority.** One live standalone reply with tool data (Testing, OpenRouter). No completed partner call. Waiting for the entrant.
+- **BYOK-1 PASSED, observed by the entrant** (OpenRouter and Google AI Studio; one live partner answer accepted). A live three-partner run has not completed. Matrix section R.
 - Live: https://deliveryos-devops.pages.dev (the URL to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - All four sites are deployed from `6785998` (XS-D3: Google AI Studio in the CSP, restart button, planning guidance, contrast). Matrix section Q.
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified, all four sites.
@@ -22,17 +22,19 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 | `1ab5072` | Organizer replies logged; D-5 revised; BYOK-1 gate; runtime-head evidence |
 | Pass 3 commit | Step 0 alignment, 7 Kiro specs (21 files), hooks proposal, full decision log, gate report, five stale texts aligned with D-5 |
 
-## Next step: the entrant runs BYOK-1. Options and limits: `docs/validation/2026-12-26-p6-byok-options.txt`.
+## Next step: the entrant reviews Phase 6 and decides on the push.
 
-1. OpenRouter free models answered on the Testing page but did not finish a DevOps partner call inside the runtime's 90 seconds.
-2. Next: Google AI Studio (CSP approved and deployed), model `models/gemini-3.5-flash-lite`: Testing page, then one partner call from DevOps.
-3. No Otari credit, so Stage One P2 stays skipped while Otari is the default router. Keys never go into files or chat.
+1. Live: `gemini-3.5-flash-lite` works for one partner call; larger or free OpenRouter models exceeded 90 seconds.
+2. Open: a model can retype the partner's JSON and get it quarantined; a three-partner run may not fit 90 seconds.
+3. Offered, needs approval: make Google the default router so Stage One P2 can run with a free key.
+4. Entrant: delete the saved OpenRouter setups and revoke those keys when testing is over.
+
 ## Open items
 
 | ID | Item | State |
 | --- | --- | --- |
 | **SPIKE-1** | Pages versus Workers | DONE 2026-12-15; Pages chosen (H-7) |
-| **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | OPEN. OpenRouter (`openrouter/free`) answered correctly with tool data on the Testing page. Partner call and second provider still to show. |
+| **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | PASSED (observed 2026-12-26) |
 | **RULES-1** | Live rules re-capture. The fetch returned HTTP 403 on 2026-12-15. | PENDING: entrant to paste the page text |
 | **Otari credits** | Entrant confirmed none received. The independence declaration wording needs a check and fix (not edited yet). Stage One P2 cannot run without credit while the default router is Otari. | ANSWERED: none |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |
