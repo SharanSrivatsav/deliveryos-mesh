@@ -1,0 +1,8 @@
+DevOps runtime folder compared with the official runtime
+time (UTC): 2026-12-27T01:57:21.218Z
+command: node tools/check-runtime.mjs deliveryos-devops
+tested commit: 4ac71bd
+exit code: 0
+output:
+
+reference commit 3655714: 39 files compared, 0 problem(s).

@@ -1,0 +1,69 @@
+DeliveryOS DevOps real-browser check: local-slow
+time (UTC): 2026-12-27T01:53:37.482Z
+model speed: each answer of the INC-0007 message delayed by 6 s
+site: sites/deliveryos-devops served on http://127.0.0.1:8101 and shown to the browser at https://deliveryos-devops.pages.dev by request interception ; peers: the LOCAL Testing, Repo and Tasks folders, shown at their production origins the same way
+model: a SCRIPTED router at http://127.0.0.1:8791 with a fake key. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.
+chrome: C:\Program Files\Google\Chrome\Application\chrome.exe ; node: v24.18.0 ; tested commit: 4ac71bd ; working tree dirty: false
+
+PASS  Command Center loads with the SIMULATED DATA badge, one h1 and a skip link
+PASS  the page declares lang=en and has 7 screens in the navigation plus the assistant link
+PASS  the incidents table lists all 4 simulated incidents
+PASS  no partner is contacted before the visitor asks (no request left the page for a peer)
+PASS  screen Deployments renders its h1 and no error banner
+PASS  screen Incidents renders its h1 and no error banner
+PASS  screen Live Investigation renders its h1 and no error banner
+PASS  screen Mesh Network renders its h1 and no error banner
+PASS  screen Audit Log renders its h1 and no error banner
+PASS  screen Settings renders its h1 and no error banner
+PASS  INJ-3: the injected log line is shown as plain text, flagged, and creates no element
+PASS  the peer check asks first and names every partner origin; nothing is sent before the answer
+PASS  declining the peer check contacts no partner, and says so
+PASS  after the visitor allows it, exactly the three manifests are requested
+      3 requests
+PASS  the peer check reads the real manifests: Testing, Repo and Tasks each publish 3 capabilities
+PASS  a local investigation records a rule-based plan and ends partial, naming Repo and Tasks as missing inputs
+PASS  variant 1b locally: Testing is skipped on purpose (tests passed, failure at deployment), so it is listed under skipped, not under missing
+PASS  the RCA says plainly that no likely cause is established, and is labelled rule-based
+PASS  a consequential rollback shows 'needs Approve' and an approval card bound to a snapshot, outcome SIMULATED
+PASS  SEC-12: a script-dispatched click on Approve opens no dialog and runs nothing
+PASS  a real click opens the irreversible-action dialog, focus on its heading, with SIMULATED in the details
+PASS  declining the dialog changes nothing
+PASS  after a trusted click and a confirmation, the rollback is recorded and labelled SIMULATED
+PASS  the Deployments screen shows ROLLED BACK (SIMULATED) for DEP-LED-0412
+PASS  the audit log holds the approval, the refused untrusted attempt and the simulated execution
+PASS  variant 1b through the runtime: the plan skips Testing with the reason that tests passed and the failure is at deployment
+PASS  variant 1b: no partner request was made (no consent card, no partner model call)
+PASS  the model's summary is shown apart, labelled model-written and unverified
+PASS  the consent card names DeliveryOS Testing and its host, and shows the request summary first (at most 140 characters)
+      140 characters
+PASS  before the visitor answers the Testing card, no Testing model call has been made
+PASS  the consent card names DeliveryOS Repo and its host, and shows the request summary first (at most 140 characters)
+      140 characters
+PASS  before the visitor answers the Repo card, no Repo model call has been made
+PASS  the consent card names DeliveryOS Tasks and its host, and shows the request summary first (at most 140 characters)
+      140 characters
+PASS  before the visitor answers the Tasks card, no Tasks model call has been made
+PASS  slow model: one message ran for more than 100 seconds and still finished, with no out-of-time notice
+      116 seconds
+PASS  the Testing, Repo and Tasks assistants each ran in this browser on this router, and each was offered only its evidence builder
+      testing, testing, repo, repo, tasks, tasks
+PASS  each answer reached the page from the partner's own code, not from text a model typed
+PASS  every answer reached the page and passed validation: findings show as evidence cards with a source chip for each site
+PASS  the timeline lists the real events: plan, compose, response, accepted
+PASS  the Repo request carried the failing files from Testing's validated answer, and the Tasks request carried the pull request ids from Repo's
+      Sunday 2026-12-27 01:51 UTC plan Rule-based plan, no AI: deliveryos-testing skip, deliveryos-repo skip, deliveryos-tasks skip Sunday 2026-12-27 01:51 UTC plan deliveryos-testing: consult (post-deploy tests may explain the failure) | deliveryos-repo: consult (changes merged before the failure may exp
+PASS  provenance stays visible: the RCA shows PR-LED-87 as a likely cause and PR-LED-88 as correlated only, with citations
+PASS  the Tasks evidence shows the workload with its formula and the owner's role, and nothing about a person's performance
+PASS  with three validated answers and nothing missing the RCA has high confidence, and no input is missing
+PASS  the injected commit message INJ-1 is not repeated anywhere on the investigation view
+PASS  SEC-13: across every model request, no tool named for a rollback or an approval was ever offered
+      23 model requests checked
+PASS  the assistant offered exactly the 8 website tools plus the 3 partner tools (Testing, Repo, Tasks)
+PASS  the key reached only the scripted router
+PASS  no Content Security Policy violations
+PASS  no console errors or exceptions (a failed peer fetch is expected only for a site that is not deployed or is made to fail)
+
+49 passed, 0 failed
+
+tested commit: 4ac71bd
+exit code: 0
