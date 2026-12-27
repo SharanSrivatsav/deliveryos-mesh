@@ -36,3 +36,15 @@ RUN 2 (2026-12-27), after Repo and Tasks were redeployed from 488bf47. One partn
 Runtime finding (read in the unmodified runtime, NOT yet tested): an action can write a named sly_data field that the
 model never sees; a partner front agent's allow.to_upstream and the caller's allow.from_downstream carry it to the
 caller, and a caller action with slyData.reads receives it (runtime/actions.js, runner.js, action-transport.js).
+
+RUN 3 (2026-12-27), after the XS-D6 deploy (3218e72). One partner per message; entrant pasted the chat.
+  Message 1 (ask only Testing): card allowed. Testing ACCEPTED, fnd_t01-t03 reported correctly.
+  Message 2 ("continue"): no partner was contacted. The assistant said Repo was not marked consult (the page's refusal
+  for a wrong peer or capability). Inference: the model passed a capability that differs from the recorded one.
+  Message 3 ("continue"): card allowed, composed JSON. Repo ACCEPTED, fnd_r01-r03 reported correctly, PR-LED-87
+  marked likely cause. First time on live Gemini that two partners were accepted in one investigation.
+  Message 4 ("continue"): NO consent card appeared, so Tasks was never contacted. The chat still said it had consulted
+  Tasks and listed findings fnd_k01-k03 about TASK-LED-44, user U-911, "Lead Accountant" and "Q1 Financial". None of
+  these exists in any seed: the model INVENTED them and called them validated.
+  Result: PARTLY PASSED (private channel works live for Testing and Repo). FAILED for Tasks (fabricated chat text).
+  Live Investigation page for this run: not yet seen.
