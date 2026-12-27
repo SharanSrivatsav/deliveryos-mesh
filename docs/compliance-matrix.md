@@ -71,7 +71,7 @@ Rows start NOT STARTED. A row is VERIFIED only when evidence is saved under `doc
 
 | ID | Rule text (abbrev.) | Deliverable | Verification | Phase gate | Status |
 | --- | --- | --- | --- | --- | --- |
-| J1 | "Stage One … pass/fail whether the Project is a conforming open agentic website" | Full spec conformance (see research-report §6) | All interoperability checks pass on deployed URL | Phase 7 | VERIFIED on the current deployment: official Stage One PASS at the pinned upstream including P2, a real Gemini request, after the XS-D6 redeploy (`2026-12-27-p2-gemini-ea6c754`). Rerun if DevOps is redeployed. |
+| J1 | "Stage One … pass/fail whether the Project is a conforming open agentic website" | Full spec conformance (see research-report §6) | All interoperability checks pass on deployed URL | Phase 7 | VERIFIED on the current deployment: official Stage One PASS at the pinned upstream including P2, a real Gemini request, after the XS-D7 DevOps redeploy (`2026-12-27-p2-gemini-bf0e0f4`). Rerun if DevOps is redeployed. |
 | J2 | "Stage Two … equally weighted: Technological Implementation; Design; Potential Impact; Quality of the Idea" | See `docs/judging-map.md` | Judging-map features present + demonstrated | Phase 6, 7 | IN PROGRESS. Features built; description, video and screenshots remain. |
 | J3 | "Judging may … utilize … automated AI-driven analysis" | Manifests, JSON, and descriptions clear and machine-readable | Lint/validate JSON; plain-language descriptions | Phase 2, 7 | IN PROGRESS. Generated JSON is current (`build_network.mjs --check` in the p7 site checks). |
 
