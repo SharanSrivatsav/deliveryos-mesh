@@ -17,9 +17,10 @@ export const CAPABILITIES = Object.freeze(["tasks.task_for_change", "tasks.workl
 const MAX_FINDINGS = 20;
 const MAX_RECOMMENDATIONS = 8;
 
-/** @param {string} text @param {string} what */
+/** Single quotes, because a model copies this answer as text and tends to break nested double-quote escapes.
+ * @param {string} text @param {string} what */
 export function safeQuote(text, what) {
-  return checkContent(text).length === 0 ? `"${text}"` : `(${what} withheld by the content policy)`;
+  return checkContent(text).length === 0 ? `'${text}'` : `(${what} withheld by the content policy)`;
 }
 
 /** @param {string} ymd */
@@ -140,9 +141,11 @@ function taskForChange(d, seed, req) {
   for (const id of prIds) if (!tasks.some((t) => t.linkedPullRequestIds.includes(id))) d.limit("missing_data", `No task is linked to ${id}.`);
   const members = [...new Set(tasks.slice(0, 6).map((t) => t.assigneeMemberId).filter(Boolean))].slice(0, 4);
   const taskIds = tasks.slice(0, 6).map((t) => taskFact(d, seed, t));
-  for (const m of members) {
-    const wl = workload(/** @type {string} */ (m), seed, nowIso);
-    if (!wl) continue;
+  // Only the workloads that bear on delivery risk (overallocated, or away in the window), else the first owner's.
+  // A shorter answer is copied more reliably by the models that relay it.
+  const loads = members.map((m) => workload(/** @type {string} */ (m), seed, nowIso)).filter(Boolean);
+  const atRisk = loads.filter((w) => w.band === "overallocated" || w.unavailableWorkdays.length);
+  for (const wl of atRisk.length ? atRisk : loads.slice(0, 1)) {
     const ids = workloadFindings(d, wl);
     reassignAdvice(d, seed, nowIso, wl, ids);
   }

@@ -18,10 +18,11 @@ const MAX_FINDINGS = 20;
 const MAX_RECOMMENDATIONS = 8;
 const WINDOW_HOURS = 72;
 
-/** Text from a record, safe to put in a statement. Text the content policy flags is withheld.
+/** Text from a record, safe to put in a statement. Text the content policy flags is withheld. Single quotes, because
+ * a model copies this answer as text and tends to break nested double-quote escapes.
  * @param {string} text @param {string} what */
 export function safeQuote(text, what) {
-  return checkContent(text).length === 0 ? `"${text}"` : `(${what} withheld by the content policy)`;
+  return checkContent(text).length === 0 ? `'${text}'` : `(${what} withheld by the content policy)`;
 }
 
 /** Paths named in the request question, as "files: a, b". Anything that is not a plain repository path is dropped.
@@ -128,7 +129,7 @@ function candidateResponse(d, seed, req) {
   /** @type {string[]} */ const timing = [];
   for (const c of found.slice(0, 8)) {
     const pr = /** @type {any} */ (findPr(seed, c.pullRequestId));
-    const when = c.hoursBeforeAnchor === 0 ? `at the ${anchor.basis}` : `${c.hoursBeforeAnchor} hours before the ${anchor.basis}`;
+    const when = anchor.basis === `merge of ${c.pullRequestId}` ? "with the requested commit" : c.hoursBeforeAnchor === 0 ? `at the ${anchor.basis}` : `${c.hoursBeforeAnchor} hours before the ${anchor.basis}`;
     const title = safeQuote(c.title, "title");
     if (title.startsWith("(")) d.withheld = true;
     const shape = `${c.pullRequestId} ${title} was merged ${when} and changes ${c.files.length} file(s).`;

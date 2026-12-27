@@ -1,0 +1,21 @@
+Live runs after the Phase 7 deployment (9e3132a), entrant's browser, Google AI Studio gemini-3.5-flash-lite as instructed.
+Source: the entrant's pastes and screenshots. No key material.
+
+RUN 1 (2026-12-27), "Investigate incident INC-0007 and tell me the likely cause." (all three partners, one message)
+  Consent cards for Testing, Repo and Tasks appeared in that order and were each allowed. The run then ended with the
+  runtime's message that the agents did not finish within the 90 seconds each message gets.
+  Result: NOT COMPLETED. Which answers the page accepted: not yet seen.
+
+RUN 1, Live Investigation page afterwards (entrant's paste of the page text; taken to be RUN 1's state):
+  Testing: ACCEPTED. 3 verified/agent findings fnd_t01-t03, request req_nsuuY6Qxd4.
+  Repo:    QUARANTINED schema_invalid "the text is not valid JSON", request req_sKZNgG9RpR, 22417 ms.
+  Tasks:   QUARANTINED schema_invalid "duplicate key \"incidentId\"", request req_R7dNoWbCPS, 19523 ms.
+  The page showed a partial result (confidence medium), named both missing inputs, stated that no likely cause is
+  established, offered the rollback only behind "Request approval", and left out 1 flagged log line.
+  Raw text of the two quarantined replies: not seen, so the exact way the model altered them is UNKNOWN.
+
+FIX AFTER RUN 1 (Repo and Tasks sites only; DevOps unchanged; validator unchanged)
+  Likely contributors, not proven: nested double-quote escapes in Repo and Tasks statements, and Tasks answer length.
+  Record titles are now in single quotes. Tasks lists the workload of overallocated or absent owners only.
+  Measured answer sizes for INC-0007 after the change: Testing 2262 chars, Repo 2522, Tasks 2846 (was 3873 with both
+  pull requests handed over). Effect on a live model: NOT YET MEASURED.

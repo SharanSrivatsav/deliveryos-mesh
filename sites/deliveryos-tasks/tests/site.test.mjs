@@ -159,7 +159,8 @@ test("AC-tasks-site-5.1 task_for_change: the tasks behind PR-LED-87 and PR-LED-8
   assert.equal(res.ok, true, res.reason);
   assert.equal(validateResponse(res.text, ctxFor(req)).ok, true);
   const t = texts(res);
-  assert.match(t, /TSK-LED-114 "EU invoice rounding rule" is done, assigned to MBR-02 \(Backend engineer\), due Friday 2026-12-11/);
+  assert.match(t, /TSK-LED-114 'EU invoice rounding rule' is done, assigned to MBR-02 \(Backend engineer\), due Friday 2026-12-11/);
+  assert.equal(res.text.includes('\\"'), false, "no nested double-quote escapes for a model to copy");
   assert.match(t, /depends on TSK-LED-112 \(done\), linked to PR-LED-87/);
   assert.match(t, /MBR-02 \(Backend engineer\): load ratio 1\.35/);
   assert.ok(res.response.findings.some((f) => f.evidenceRefs.some((r) => r.siteId === "deliveryos-repo" && r.entityType === "pull_request" && r.entityId === "PR-LED-87")), "pull requests are cited as records of the Repo site");

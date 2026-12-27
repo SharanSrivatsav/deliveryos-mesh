@@ -70,7 +70,7 @@ export function workload(memberId, seed, nowIso) {
     id: `WL-${memberId}-${today.replaceAll("-", "")}`, memberId, role: member.role, window: { from: w.from, to: w.to },
     remainingHoursInWindow: remaining, availableHours: avail.hours, capacityHoursPerWeek: member.capacityHoursPerWeek,
     unavailableWorkdays: avail.unavailableWorkdays, loadRatio, loadRatioRounded: Math.round(loadRatio * 100) / 100, band,
-    thresholds: `overallocated means above ${OVER}, underused means below ${UNDER} (a judgment shared with the delivery health model)`,
+    thresholds: `overallocated means above ${OVER}, underused means below ${UNDER} (a judgment)`,
     formula: "loadRatio = remainingHoursInWindow / availableHours; availableHours = capacityHoursPerWeek x 2 - 8 x unavailable working days in the window",
     inputs: mine.map((/** @type {any} */ t) => ({ taskId: t.id, remainingHours: t.remainingHours, dueDate: t.dueDate, overdue: dayMs(t.dueDate) < dayMs(today) })),
   };
