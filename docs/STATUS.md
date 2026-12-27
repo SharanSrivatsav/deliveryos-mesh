@@ -10,7 +10,7 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 - **XS-D7 DEPLOYED (DevOps only), approved by the entrant:** each visitor message gets 180 s instead of the runtime's 90 s (`site.js`; runtime files unmodified). On the live DevOps site: deployed checks 25/25, official Stage One PASS without a key; with a scripted model, the local copy of the same files against the deployed partners ran one message for 127 s and passed 49/49 (`docs/validation/2026-12-27-p11-*`). **Never tried with a live model.**
 - **P2 PASSED on this deployment** with a real Gemini request (`2026-12-27-p2-gemini-bf0e0f4.txt`). Still waiting: the entrant's one-message live test.
 - **BYOK-1 PASSED (observed).** Default: Google AI Studio, `gemini-3.5-flash-lite`.
-- **No live three-partner investigation has succeeded** (`2026-12-27-p7-live-runs.txt`). Run 1 hit 90 s; run 2 failed; run 3 (one partner per message) accepted Testing and Repo, and the model then invented Tasks findings.
+- **Live run 4 succeeded in chat: one message, all three partners** (`2026-12-27-p7-live-runs.txt`). Findings match the seed data; PR-LED-87 named as likely cause. One success only. The Live Investigation page for this run is not yet seen. Runs 1 to 3 failed or partly failed.
 - Live URLs: https://deliveryos-devops.pages.dev (to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified.
 ## Done, with commits
@@ -26,7 +26,7 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 
 ## Next step
 
-1. Entrant sends one live message asking all three partners.
+1. Entrant pastes or screenshots the Live Investigation page of run 4.
 2. Record the results, then the release report.
 
 Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, licence, eligibility, weekly uptime checks.
