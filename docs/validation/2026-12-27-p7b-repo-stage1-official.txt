@@ -1,0 +1,99 @@
+Official Stage One check of the deployed repo site, no key, upstream 3655714f0182f834c561b78ba012a9c604b569c1
+time (UTC): 2026-12-27T00:34:58.4441789Z
+command: node conformance\check_site.mjs https://deliveryos-repo.pages.dev/ --chrome <Chrome>
+tested commit: 488bf47
+exit code: 0
+output:
+
+Key: CONFORMANCE_GEMINI_API_KEY is not set, so the check skips the real model request to Gemini.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, typing a stand-in Gemini key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from repository_analyst (6 tools); the check's script answered: call website_find_candidate_changes {"projectId":"PRJ-LEDGER"}.
+Page check:   model request 2 from repository_analyst (6 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from repository_analyst (6 tools); the check's script answered: call website_find_candidate_changes {"projectId":"PRJ-LEDGER"}.
+Page check:   model request 4 from repository_analyst (6 tools); the check's script answered: call website_find_changes_for_commits {"commitIds":["7f3a1c2"]}.
+Page check:   model request 5 from repository_analyst (6 tools); the check's script answered: call website_get_pull_request {"pullRequestId":"PR-LED-85"}.
+Page check:   model request 6 from repository_analyst (6 tools); the check's script answered: call website_list_pull_requests {}.
+Page check:   model request 7 from repository_analyst (6 tools); the check's script answered: call website_assess_pull_request {"pullRequestId":"PR-LED-85"}.
+Page check:   model request 8 from repository_analyst (6 tools); the check's script answered: call website_build_evidence_response {"request":"Stage 1 check"}.
+Page check:   model request 9 from repository_analyst (6 tools); the check's script answered: its final text.
+Page check: turn B ended: the page showed the answer.
+Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_GEMINI_API_KEY is not set, so a request to Gemini will be skipped.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from repository_analyst (6 tools); the check's script answered: its final text.
+Page check: the real request's turn ended: the page showed the answer.
+Page check:   the page sent its request to generativelanguage.googleapis.com, model models/gemini-3.5-flash-lite; the check skipped it, since CONFORMANCE_GEMINI_API_KEY is not set.
+Conformance check, published files: https://deliveryos-repo.pages.dev/
+Read: https://deliveryos-repo.pages.dev/agent-manifest.json (200)
+Read: https://deliveryos-repo.pages.dev/links.json (200)
+Read: https://deliveryos-repo.pages.dev/deliveryos_repo.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (┬º3.2, ┬º3.3)
+          Found https://deliveryos-repo.pages.dev/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (┬º3.2, ┬º3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (┬º3.3)
+          https://deliveryos-repo.pages.dev/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (┬º3.2, ┬º3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (┬º3.3)
+          Lists deliveryos_repo (front_man repository_analyst, hocon ./deliveryos_repo.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (┬º3.3, ┬º4)
+          Default router: https://generativelanguage.googleapis.com/v1beta/openai.
+          INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (┬º3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (┬º3.3)
+          https://deliveryos-repo.pages.dev/links.json is public JSON.
+PASS    N1 network.read: The network file is public (┬º3.3)
+          https://deliveryos-repo.pages.dev/deliveryos_repo.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (┬º3.2, ┬º3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (┬º2, ┬º3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (┬º2, ┬º2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (┬º2.1, ┬º6)
+          1 agent: repository_analyst. 6 tools: website_list_pull_requests, website_get_pull_request, website_find_candidate_changes, website_assess_pull_request, website_find_changes_for_commits, website_build_evidence_response.
+          INFO: One agent. ┬º6 asks for a two-agent network; Stage 1 accepts one.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (┬º1.2, ┬º3.1, ┬º3.3)
+          front_man "repository_analyst" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (┬º2.1, ┬º6)
+          Agents with instructions: repository_analyst.
+PASS    N8 network.references: Every tool an agent lists can be found (┬º2.1, ┬º3.1)
+          Every tool is found: 0 agent calls, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 6 site actions by name.
+          INFO: Lists site actions by name: website_list_pull_requests, website_get_pull_request, website_find_candidate_changes, website_assess_pull_request, website_find_changes_for_commits, website_build_evidence_response. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (┬º3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (┬º6)
+          site actions named by agents: website_list_pull_requests, website_get_pull_request, website_find_candidate_changes, website_assess_pull_request, website_find_changes_for_commits, website_build_evidence_response; site actions in the manifest's actions.agentTools: list_pull_requests, get_pull_request, find_candidate_changes, assess_pull_request, find_changes_for_commits, build_evidence_response.
+PASS    N11 network.private_context: Private-context allow rules name their fields (┬º2.1, ┬º3.2, ┬º5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (┬º2.2, ┬º5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (┬º4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://deliveryos-repo.pages.dev/ (Chrome/159.0.8154.113, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (┬º3, ┬º6)
+          The page made 9 model requests for generativelanguage.googleapis.com with the instructions of repository_analyst, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+INFO    P2 page.model: A real model accepts the page's request (┬º3, ┬º6)
+          The check skipped the real model request, since CONFORMANCE_GEMINI_API_KEY is not set, so it didn't confirm that Gemini accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (┬º6)
+          website_find_candidate_changes was offered to repository_analyst, called, and its result came back.
+INFO    P4 page.asks: The page asks before an action marked irreversible (┬º3.1)
+          No action an agent can call is marked irreversible, so none needed a question.
+PASS    P5 page.partner: The page asks before it contacts a partner (┬º3.2, ┬º4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (┬º4)
+          The check's key went only to the model router (generativelanguage.googleapis.com), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.

@@ -5,11 +5,11 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 ## Phase and pass
 
 - **Phases 1 to 6 are DONE and PUSHED** (origin/main `fe8e87a`).
-- **Phase 7 (release readiness) is IN PROGRESS. NOT pushed.** All four sites are deployed from `9e3132a` and verified (matrix section S, `docs/validation/2026-12-27-p7-*`).
+- **Phase 7 (release readiness) is IN PROGRESS. NOT pushed.** All four sites were deployed from `9e3132a` and verified (matrix section S, `docs/validation/2026-12-27-p7-*`).
 - **Do NOT push or submit without the entrant.**
 - **Official Stage One PASS including P2** (real `gemini-3.5-flash-lite` request, 2026-12-27). **Waiting on the entrant:** one live three-partner run (else one partner per message), the Devpost rules text.
 - **BYOK-1 PASSED (observed).** Default provider Google AI Studio, `gemini-3.5-flash-lite`. No live three-partner run has succeeded.
-- **Live RUN 1:** Testing accepted; Repo and Tasks quarantined; 90 s limit hit (`docs/validation/2026-12-27-p7-live-runs.txt`). Fix `930b1bc` (shorter Repo/Tasks answers) passed local checks (`2026-12-27-p7b-*`) and is **NOT deployed**: needs the entrant's approval. Effect on a live model not measured. DevOps unchanged, so P2 stands.
+- **Live RUN 1:** Testing accepted; Repo and Tasks quarantined; 90 s limit hit (`docs/validation/2026-12-27-p7-live-runs.txt`). Fix `930b1bc` (shorter Repo/Tasks answers) is **DEPLOYED** to Repo and Tasks from `488bf47`, approved by the entrant (`2026-12-27-p7b-*`); DevOps and Testing stay at `9e3132a`. **Waiting on the entrant's one-partner-per-message run.** Effect on a live model not measured. DevOps unchanged, so P2 stands.
 - Live: https://deliveryos-devops.pages.dev (to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified.
 ## Done, with commits
