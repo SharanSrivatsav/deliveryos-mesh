@@ -40,16 +40,15 @@ Significantly updated during the Submission Period: the whole repository was cre
 **With your own key.** Recommended: a Google AI Studio key (free tier) and `gemini-3.5-flash-lite`, which the settings panel selects when you paste a Google key.
 1. Assistant, **AI model settings**: paste the key, **Save and start**.
 2. Mesh Network: **Check peers now**.
-3. Send: `For incident INC-0007, plan the partners that would help, ask only Testing now, then tell me who is next.`
-4. Allow the contact card. Then open Live Investigation: that screen, not the chat, shows what was accepted.
-5. Send `continue` to ask the next partner, with a new card each time.
+3. Send: `Investigate incident INC-0007 and tell me the likely cause.`
+4. Allow each contact card (Testing, Repo, Tasks). Then open Live Investigation: that screen, not the chat, shows what was accepted.
 
-If a partner is missing, the model skipped a step or the partner did not answer. Press **Start a new investigation** and ask again.
+If a partner is missing, the model skipped a step or the partner did not answer. Press **Start a new investigation** and ask one partner at a time: `For incident INC-0007, plan the partners that would help, ask only Testing now, then tell me who is next.`, then `continue`.
 
 ## Known limitations
 
 - A live model runs the steps of an investigation. It can skip one, and then that partner's evidence does not arrive and the page says it is missing.
-- The DevOps page gives each message 180 seconds (the runtime's own value is 90, and its out-of-time message still says 90). Larger or busy free models may still not finish. Asking all three partners in one message has not yet been shown with a live model.
+- The DevOps page gives each message 180 seconds (the runtime's own value is 90, and its out-of-time message still says 90). Larger or busy free models may still not finish. One message has asked all three partners successfully in our own live test (Google AI Studio, `gemini-3.5-flash-lite`); earlier live attempts failed or were partial, so it may not work every time.
 - The chat reply is written by the model and can be wrong or invented. In one live run it listed findings for a partner it had not contacted. Trust the evidence view, which shows only answers that passed validation.
 - Keys are recognised by their prefix. A key of an unrecognised shape goes to the Provider URL in settings, which is Google by default. Set the URL first.
 - State lives in the visitor's browser. Nothing runs after the tab closes.
@@ -75,7 +74,7 @@ No key field, key ending or personal browser content in any image.
 | --- | --- | --- |
 | 0:00 | Command Center | "A production deployment failed. Normally I would open four tools and join the facts myself. All data here is simulated." |
 | 0:12 | Mesh Network, Check peers now | "Four separate websites. This one asks three others, and only after I allow it. Each publishes what it can do." |
-| 0:25 | Assistant, send the Testing prompt, Allow | "I use my own AI key. It asks Testing for evidence. I see who is contacted and what is sent." |
+| 0:25 | Assistant, send the one message, Allow three cards (cut the waiting) | "I use my own AI key. One question, and it asks three sites for evidence. I see who is contacted and what is sent, and I allow each one." |
 | 0:45 | Live Investigation, evidence cards | "The answer must pass a strict schema before it counts. Facts and findings are labelled and cite records. A bad answer is quarantined and listed as missing." |
 | 1:05 | Run local investigation on another tab or a saved quarantine view | "Without any AI the site still works and says what it does not know." |
 | 1:18 | Request approval, Approve, confirm | "The system recommends; I decide. The agent has no tool for this. The rollback is simulated." |

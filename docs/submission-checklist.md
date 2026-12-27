@@ -21,7 +21,7 @@ Derived from `docs/hackathon-rules.md` §4, §6 and §8. Updated 2026-12-27 (IST
 - [ ] Shows the project running in a web browser.
 - [ ] The entrant explains it. An organizer reply says "not AI generated" applies to the images; record your own voice.
 - [ ] No third-party trademarks or copyrighted music. No key field or personal browser content on screen.
-- [ ] Shows only what works: one partner per message with a live model. Do not script a three-partner live run unless one has succeeded.
+- [ ] Shows only what works. A one-message, three-partner live run has succeeded once; record it live and do not splice another run.
 - [ ] Public on YouTube, checked signed out. In English.
 
 ## 3. Hosting and uptime (through Monday, January 18, 2027, 5:00 pm PT)
@@ -39,7 +39,7 @@ Derived from `docs/hackathon-rules.md` §4, §6 and §8. Updated 2026-12-27 (IST
 - [ ] Upstream licences: `runtime/LICENSE.txt` and NOTICE files kept (checked by the site suites).
 - [ ] Our own code's licence: entrant's decision, open.
 - [ ] Provider terms: the entrant accepts Google's and any other provider's terms for their own key.
-- [ ] RULES-1: live rules re-capture (Devpost answers HTTP 403 to the assistant).
+- [x] RULES-1: the entrant's saved rules page matches our copy (`docs/validation/2026-12-27-rules-live.txt`).
 - [ ] Winner verification forms only if selected.
 
 ## 5. Language
@@ -49,7 +49,7 @@ Derived from `docs/hackathon-rules.md` §4, §6 and §8. Updated 2026-12-27 (IST
 ## 6. Dry run by January 4
 
 - [ ] Private window, no keys: keyless path from the testing instructions.
-- [ ] Private window, own key: one partner per message; screen shows a validated answer.
+- [ ] Private window, own key: one message, three cards; screen shows the validated answers.
 - [x] Failure paths (unreachable, denial, invalid, injection, late) through the real runtime with a scripted model, Repo partner.
 - [x] Rollback cannot run without the approval click (unit tests, mutation checks, browser).
 - [x] Official check output saved in `docs/validation/`.

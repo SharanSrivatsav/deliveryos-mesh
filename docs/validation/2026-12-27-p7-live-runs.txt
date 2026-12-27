@@ -98,3 +98,17 @@ RUN 4 chat, as pasted by the entrant:
   Based on the repository analysis (fnd_r02), `PR-LED-87` ("Switch invoice rounding mode") is identified as the likely cause. It modifies the exact two source files (src/invoice/rounding.js and src/invoice/totals.js) that failed during the post_deploy_verification test run (TR-LED-0412).
 
   (Note: As an assistant, I advise and record findings, but I cannot approve, reject, acknowledge, assign, escalate, resolve, or roll back incidents. Please perform those actions directly on the page.)
+
+RUN 4, Live Investigation page (transcribed from the entrant's screenshots of the same run):
+  INC-0007, investigation inv_KdMikoqyKc, correlation cor_A7eqjmExf6, status: complete.
+  Plan: consult testing.analyze_failures, repo.candidate_changes, tasks.task_for_change.
+  Timeline (Sunday 2026-12-27, 07:18 to 07:19 UTC, shown to the minute):
+    testing: request composed; "accepted, received from the partner's code (22870 ms)"   req_7CXRwDyvg7
+    repo:    composed with 2 file paths from Testing; accepted (16745 ms)                req_kPN4K5ZFAC
+    tasks:   composed with 2 pull request ids from Repo; accepted (18393 ms)             req_pRTBnFEaJ7
+  Evidence: DevOps fnd_d01-d02, then "validated answer" sections with fnd_t01-t03, fnd_r01-r03, fnd_k01-k04.
+  RCA (rule-based): 8 verified facts and 4 peer findings from 4 sources; 0 inputs missing; a likely cause is stated
+  (PR-LED-87); confidence high. Delivery risk high, labelled as an estimate.
+  Result: PASSED. All three partner answers accepted from one message.
+  Not established by this run: whether it needed more than 90 seconds (the timeline shows no seconds), and how often a
+  one-message run succeeds (this is one success after the earlier failures above).
