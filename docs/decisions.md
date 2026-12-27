@@ -510,3 +510,12 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Unchanged.** The validator, the content policy, the consent card, the runtime.
 - **Not solved.** A model can still skip a step or misdescribe a result in the chat. The page's evidence view takes only validated answers.
 - **Alternatives rejected.** Repairing broken JSON (weakens validation). A slower, stronger model (exceeded 90 s earlier). Shorter answers alone (tried, did not hold).
+
+### XS-D7. DevOps gives each visitor message 180 seconds (2026-12-27)
+
+- **Status:** ACCEPTED on the entrant's instruction: one message, three consent cards, a longer limit.
+- **Problem (observed).** The pinned runtime gives a message 90 seconds. A live three-partner request did not finish in that time (live run 1). One partner per `continue` message is awkward, and in live run 3 the model skipped a step and then invented findings for Tasks.
+- **Decision.** `sites/deliveryos-devops/site.js` adds 90 seconds to the deadline of each message's top context (`AssistantMount.extendMessageTime`). The runtime files stay byte for byte official. The limit stays finite, as spec section 3.1 ("Bound execution") requires; the spec gives no number.
+- **Costs, stated plainly.** It wraps a private engine method (`_makeCtx`) of commit `3655714`, so the runtime's behavior is changed even though its files are not; check it after any runtime update. The runtime's out-of-time message still says 90 seconds. Partner networks run on DevOps's runtime, so only DevOps needs it. The page's own per-partner deadline is unchanged.
+- **Not solved.** A longer limit does not stop a model from skipping a step or inventing text.
+- **Alternatives rejected.** Editing the runtime files (breaks the unmodified copy). Keeping 90 seconds (one message did not finish). Removing the limit (against the spec).

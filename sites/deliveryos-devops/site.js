@@ -32,6 +32,41 @@ export class AssistantMount {
     },
   };
 
+  /** The agent time the runtime gives each visitor message (runtime/engine.js, runTurn). */
+  static RUNTIME_SECONDS = 90;
+
+  /** The agent time each visitor message gets on this site: enough to ask three partners in one message. */
+  static MESSAGE_SECONDS = 180;
+
+  /**
+   * Give each visitor message MESSAGE_SECONDS of agent time instead of the runtime's fixed
+   * RUNTIME_SECONDS (decision XS-D7). The limit stays finite, as spec section 3.1 requires.
+   * The runtime files are not edited. This wraps a private method of the engine at the pinned
+   * commit 3655714, which builds the context of the message's top agent; check it again after
+   * any runtime update. The runtime's own out-of-time message still says 90 seconds.
+   *
+   * :param engine: The runtime's engine.
+   * :return: True when the longer limit is in place.
+   */
+  static extendMessageTime(engine) {
+    const makeContext = engine._makeCtx;
+    if (typeof makeContext !== "function") {
+      console.warn("The longer message time limit could not be set, so the runtime's own limit applies.");
+      return false;
+    }
+    const extraMs = (AssistantMount.MESSAGE_SECONDS - AssistantMount.RUNTIME_SECONDS) * 1000;
+    const extended = new WeakSet();
+    engine._makeCtx = function makeContextWithMoreTime(options) {
+      const { composition, isTop } = options;
+      if (isTop && composition && Number.isFinite(composition.deadline) && !extended.has(composition)) {
+        composition.deadline += extraMs;
+        extended.add(composition);
+      }
+      return makeContext.call(this, options);
+    };
+    return true;
+  }
+
   /**
    * Boot the runtime and report the result in the status line.
    *
@@ -48,6 +83,7 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      AssistantMount.extendMessageTime(booted.engine);
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
@@ -300,13 +336,13 @@ export class AssistantMount {
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
   await AssistantMount.start();
-}
 
-// The settings panel fills a slower Google model when a Google key is pasted. This site recommends the faster one, which
-// is the only Google model that finished a partner call inside the runtime's 90 seconds. Only the panel's own preset is
-// replaced, never a model the visitor typed. The runtime is not modified.
-document.addEventListener("input", (event) => {
-  if (!(event.target instanceof HTMLInputElement) || event.target.id !== "ns-key") return;
-  const model = document.getElementById("ns-model");
-  if (model instanceof HTMLInputElement && model.value === "models/gemini-3.8-flash") model.value = "models/gemini-3.5-flash-lite";
-});
+  // The settings panel fills a slower Google model when a Google key is pasted. This site recommends the faster one,
+  // which is the only Google model that finished a partner call inside the runtime's 90 seconds. Only the panel's own
+  // preset is replaced, never a model the visitor typed. The runtime files are not modified.
+  document.addEventListener("input", (event) => {
+    if (!(event.target instanceof HTMLInputElement) || event.target.id !== "ns-key") return;
+    const model = document.getElementById("ns-model");
+    if (model instanceof HTMLInputElement && model.value === "models/gemini-3.8-flash") model.value = "models/gemini-3.5-flash-lite";
+  });
+}

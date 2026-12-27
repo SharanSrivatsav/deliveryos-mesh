@@ -2,15 +2,16 @@
 
 The submitted site of DeliveryOS Mesh, an entry to the Open Agentic Web Challenge. It owns pipelines, deployments, incidents, investigations, approvals and the audit log. All data is simulated. People, companies and repositories are fictional.
 
-It works alone: with every partner site down it still loads, shows its own data and ends an investigation as partial, naming each missing input. With your own AI key, the assistant can ask the Testing site for evidence, after you allow the contact on the runtime's consent card.
+It works alone: with every partner site down it still loads, shows its own data and ends an investigation as partial, naming each missing input. With your own AI key, the assistant can ask the Testing, Repo and Tasks sites for evidence, after you allow each contact on the runtime's consent card.
 
 ## What it does, and what it does not
 
 - **Rule-based, not AI:** the incident state machine, the plan suggested for the local investigation, the evidence set, the root cause analysis, the delivery-risk estimate and the approval gate are plain code. The RCA is built only from validated findings and every statement cites finding keys.
-- **AI, only when you add a key:** the assistant reads incidents, proposes a plan, composes requests, calls a partner and records the answer. Its prose is shown apart from the evidence, labelled "model-written, unverified". Live AI inference through a provider has NOT been verified on this site yet (gate BYOK-1 is open).
+- **AI, only when you add a key:** the assistant reads incidents, proposes a plan, composes requests, calls a partner and records the answer. Its prose is shown apart from the evidence, labelled "model-written, unverified", and can be wrong or invented.
+- **Time limit.** Each message gets 180 seconds. The runtime's own value is 90; `site.js` extends it without editing the runtime files (decision XS-D7). The runtime's out-of-time message still says 90.
 - **The assistant cannot decide.** It has no tool that acknowledges, assigns, escalates, resolves, approves or rolls back. Those are buttons on the page. The simulated rollback is registered as an `irreversible` action but is in no agent's tools and not in `actions.agentTools`. It runs only from a trusted Approve click, after a confirmation dialog, through `approveAndRollback`, which also needs an approved, unexpired, unused record bound to the incident, the recommendation and the SHA-256 of the evidence you reviewed.
-- **Peer answers are untrusted.** Each is validated (contract schema, rules S-1 to S-11, content policy). A failure is quarantined: excluded from the evidence set, kept as clipped escaped text, and replaced by a caller-synthesized response. A peer's answer reaches the assistant's model before our code can validate it (SEC-10). The defence is containment, not detection.
-- **Not built:** the delivery health screen and score, and the scripted no-key inference mode (both are optional scope cuts). The Repo and Tasks sites do not exist yet, so those two peers appear as unreachable.
+- **Peer answers are untrusted.** Each is validated (contract schema, rules S-1 to S-11, content policy). A failure is quarantined: excluded from the evidence set, kept as clipped escaped text, and replaced by a caller-synthesized response. A partner's evidence travels as private data from its code to this page, so no model copies it (XS-D6). The partner's short reply still reaches the assistant's model unchecked (SEC-10). The defence is containment, not detection.
+- **Not built:** the delivery health screen and score, and the scripted no-key inference mode (both are optional scope cuts).
 
 ## Files
 

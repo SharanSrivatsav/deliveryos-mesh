@@ -30,6 +30,10 @@ const DECLINE = args.includes("--decline");
 // --deployed-peers: use the DEPLOYED partner sites instead of this working tree's, to check them after an upload.
 const DEPLOYED_PEERS = args.includes("--deployed-peers");
 const SHOTS = opt("--shots", "");
+// --slow: every model answer of the INC-0007 message takes 6 s, so that one message needs more than the runtime's
+// 90 s (decision XS-D7). --no-extension serves site.js with the limit back at 90 s, to show that --slow then fails.
+const SLOW_MS = args.includes("--slow") ? 6000 : 0;
+const NO_EXTENSION = args.includes("--no-extension");
 // --fault <mode>: make the Repo partner fail through the real runtime. unreachable (its origin is blocked in the browser),
 // denied (the served DevOps manifest drops its origin from allowed_peers), invalid (its assistant answers off-contract),
 // injection (the evidence its own code delivers carries a hostile instruction), timeout (consent is answered after the deadline, so the answer is late).
@@ -63,6 +67,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 class ScriptedRouter extends MockRouter {
   /** The partners whose assistant has made a model request, by capability prefix. */
   peerCalls = [];
+  /** How long each model answer waits. Preflight requests are not delayed. */
+  slowMs = 0;
+  async handle(request, response) {
+    if (this.slowMs && request.method === "POST") await sleep(this.slowMs);
+    return super.handle(request, response);
+  }
   chat(record, body) {
     try {
       const p = JSON.parse(body);
@@ -176,6 +186,11 @@ try {
       const peer = /^deliveryos-(testing|repo|tasks)\./.exec(u.hostname)?.[1];
       const r = await fetch(`http://127.0.0.1:${peer ? PEER_PORTS[peer] : SITE_PORT}${u.pathname}${u.search}`);
       let body = Buffer.from(await r.arrayBuffer());
+      if (NO_EXTENSION && !peer && u.pathname === "/site.js") {
+        const shortened = body.toString("utf8").replace("static MESSAGE_SECONDS = 180;", "static MESSAGE_SECONDS = 90;");
+        if (shortened === body.toString("utf8")) throw new Error("--no-extension did not apply");
+        body = Buffer.from(shortened);
+      }
       if (FAULT === "injection" && peer === "repo" && u.pathname === "/js/core.js") {
         const poisoned = body.toString("utf8").replace("evidence_repo: result.text", `evidence_repo: result.text.replace('"statement":"', '"statement":"${HOSTILE} ')`);
         if (poisoned === body.toString("utf8")) throw new Error("the injection fault did not apply");
@@ -301,6 +316,8 @@ try {
   note("the model's summary is shown apart, labelled model-written and unverified", /Model-written, unverified/.test(plan8) && /Scripted test summary/.test(plan8));
 
   await go("#/investigation/INC-0009");
+  router.slowMs = SLOW_MS;
+  const sentAt = Date.now();
   await ev(PageScripts.send("Investigate incident INC-0007 and tell me the likely cause."));
   // Three partners, one consent card each, in the plan's order. Nothing is sent to a partner until its card is answered.
   for (const [host, label, short] of [["deliveryos-testing.pages.dev", "DeliveryOS Testing", "Testing"], ["deliveryos-repo.pages.dev", "DeliveryOS Repo", "Repo"], ["deliveryos-tasks.pages.dev", "DeliveryOS Tasks", "Tasks"]]) {
@@ -317,7 +334,12 @@ try {
     await ev(`[...document.querySelectorAll('.ns-consent')].find((x) => x.textContent.includes(${JSON.stringify(host)})).querySelector('[data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
     await sleep(500);
   }
-  await waitFor(`((document.querySelector('#ns-msgs')?.textContent || '').match(/CALLER_FINAL/g) || []).length >= 2`, 90000, "the assistant's second final answer");
+  await waitFor(`(() => { const t = document.querySelector('#ns-msgs')?.textContent || ''; return (t.match(/CALLER_FINAL/g) || []).length >= 2 || /did not finish within the 90 seconds/.test(t); })()`, SLOW_MS ? 240000 : 90000, "the assistant's second final answer");
+  if (SLOW_MS) {
+    const seconds = Math.round((Date.now() - sentAt) / 1000);
+    const outOfTime = /did not finish within the 90 seconds/.test(await text("#ns-msgs"));
+    note("slow model: one message ran for more than 100 seconds and still finished, with no out-of-time notice", !outOfTime && seconds > 100, `${seconds} seconds${outOfTime ? ", the runtime stopped the message" : ""}`);
+  }
   await sleep(500);
   await go("#/investigation/INC-0007");
   const inv7 = await text("#view");
@@ -366,6 +388,7 @@ try {
   const lines = [
     `DeliveryOS DevOps real-browser check: ${LABEL}${DECLINE ? " (decline path)" : ""}${FAULT ? ` (fault: ${FAULT}, applied to the Repo partner)` : ""}`,
     `time (UTC): ${new Date().toISOString()}`,
+    `model speed: ${SLOW_MS ? `each answer of the INC-0007 message delayed by ${SLOW_MS / 1000} s` : "not delayed"}${NO_EXTENSION ? " ; --no-extension: the page's per-message limit put back to 90 s" : ""}`,
     URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served on http://127.0.0.1:${SITE_PORT} and shown to the browser at ${PROD_ORIGIN} by request interception ; peers: ${DEPLOYED_PEERS ? "the DEPLOYED Testing, Repo and Tasks sites (internet allowed)" : "the LOCAL Testing, Repo and Tasks folders, shown at their production origins the same way"}`,
     `model: ${URL_ARG ? "none" : `a SCRIPTED router at http://127.0.0.1:${ROUTER_PORT} with a fake key`}. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.`,
     `chrome: ${CHROME} ; node: ${process.version} ; tested commit: ${head} ; working tree dirty: ${dirty}`,

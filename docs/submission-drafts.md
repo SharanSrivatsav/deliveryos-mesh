@@ -23,7 +23,7 @@ Significantly updated during the Submission Period: the whole repository was cre
 
 ## Architecture and what is new
 
-- Static sites on four origins. Agents run in the visitor's browser on the official runtime, unmodified (Apache-2.0).
+- Static sites on four origins. Agents run in the visitor's browser on the official runtime (Apache-2.0), with its files unmodified. The DevOps page raises the per-message time limit from 90 to 180 seconds.
 - Sites talk only through the runtime's partner mechanism and hidden bridge frame: a star, DevOps to three peers, which call nobody.
 - A versioned **evidence contract** with facts, findings, assumptions and predictions as distinct labels, each citing records, validated in the browser with duplicate-key, size and prompt-injection checks.
 - Evidence moves forward between partners only from accepted answers: failing files go to Repo, pull request ids go to Tasks.
@@ -44,12 +44,12 @@ Significantly updated during the Submission Period: the whole repository was cre
 4. Allow the contact card. Then open Live Investigation: that screen, not the chat, shows what was accepted.
 5. Send `continue` to ask the next partner, with a new card each time.
 
-If an answer is quarantined, the model changed the text while copying it. Press **Start a new investigation** and ask again.
+If a partner is missing, the model skipped a step or the partner did not answer. Press **Start a new investigation** and ask again.
 
 ## Known limitations
 
 - A live model runs the steps of an investigation. It can skip one, and then that partner's evidence does not arrive and the page says it is missing.
-- The runtime allows 90 seconds per message. Larger or busy free models did not finish. Asking all three partners in one message has not been shown with a live model.
+- The DevOps page gives each message 180 seconds (the runtime's own value is 90, and its out-of-time message still says 90). Larger or busy free models may still not finish. Asking all three partners in one message has not yet been shown with a live model.
 - The chat reply is written by the model and can be wrong or invented. In one live run it listed findings for a partner it had not contacted. Trust the evidence view, which shows only answers that passed validation.
 - Keys are recognised by their prefix. A key of an unrecognised shape goes to the Provider URL in settings, which is Google by default. Set the URL first.
 - State lives in the visitor's browser. Nothing runs after the tab closes.
