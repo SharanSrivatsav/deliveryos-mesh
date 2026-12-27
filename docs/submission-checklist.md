@@ -1,63 +1,60 @@
 # DeliveryOS Mesh — Submission Checklist (non-code deliverables)
 
-Derived from `docs/hackathon-rules.md` §4 (Submission Requirements), §6 (Judging), §4 (Testing). Internal deadline: **January 4, 2027**, which leaves a week for deployment, video and submission. Hard deadline per rules §1: the Submission Period ends **Monday, January 11, 2027, 8:00 am PT (9:30 pm IST)**. The Submission cannot be changed after that (rules §5). See compliance-matrix row D1.
+Derived from `docs/hackathon-rules.md` §4, §6 and §8. Updated 2026-12-27 (IST). Internal deadline: **Monday, January 4, 2027**. Hard deadline: **Monday, January 11, 2027, 8:00 am PT (9:30 pm IST)**; nothing can be changed afterwards (rules §5). Drafts: `docs/submission-drafts.md`. The entrant submits; the assistant does not.
 
-Each item: owner action, acceptance test, status.
+## 1. Devpost form (all entrant actions)
 
-## 1. Devpost submission form
+- [ ] Registered on Devpost (Join Hackathon). UNKNOWN to the repository.
+- [ ] Public URL: https://deliveryos-devops.pages.dev. Check it in a private window.
+- [ ] Text description. DRAFTED, entrant to review.
+- [ ] "Created or significantly updated during the Submission Period" paragraph. DRAFTED.
+- [ ] YouTube link, visibility Public.
+- [ ] At least one screenshot (checklist in the drafts).
+- [ ] Testing instructions. DRAFTED. Judges use their own AI key (recommended: Google AI Studio, `gemini-3.5-flash-lite`). The keyless parts are the local rule-based investigation, approval, simulated rollback and peer check.
+- [ ] AI-assisted development disclosure. DRAFTED.
+- [ ] Optional: link to the evidence contract (needs the licence decision and a public repository).
+- [ ] Representative: solo entry, unless the entrant says otherwise.
 
-- [ ] **Register on Devpost** at cognizant-agenticweb.devpost.com (Join Hackathon). Rules §4. — *Status: NOT STARTED*
-- [ ] **Public site URL** entered (DeliveryOS DevOps). Must be HTTPS, publicly reachable, no login. Acceptance: open in a clean browser/incognito with no saved keys; it loads and works. — *NOT STARTED*
-- [ ] **Text description** of features and functionality. Acceptance: explains the problem, the four-site mesh, the autonomous investigation, evidence/inference separation, human approval; names that all data is simulated; readable without watching the video. — *NOT STARTED*
-- [ ] **"Significantly updated during Submission Period" explanation** (rules §4 New & Existing). Acceptance: one short paragraph; git history supports it. — *NOT STARTED*
-- [ ] **YouTube video link** (public, unlisted is not "publicly visible" — use Public). — *NOT STARTED*
-- [ ] **Screenshot(s)** of the website attached (≥1). — *NOT STARTED*
-- [ ] **Testing instructions** for judges (how to run the signature scenario with no key). — *NOT STARTED*
-- [ ] **Optional: link to shared tool/service** (e.g., the evidence-contract schema) for Potential Impact. — *NOT STARTED*
-- [ ] **Representative** named if this is a team/org submission (else solo). — *NOT STARTED*
+## 2. Video (rules §4)
 
-## 2. Demonstration video (rules §4)
+- [ ] Under 2:00. Script drafted at about 105 s.
+- [ ] Shows the project running in a web browser.
+- [ ] The entrant explains it. An organizer reply says "not AI generated" applies to the images; record your own voice.
+- [ ] No third-party trademarks or copyrighted music. No key field or personal browser content on screen.
+- [ ] Shows only what works: one partner per message with a live model. Do not script a three-partner live run unless one has succeeded.
+- [ ] Public on YouTube, checked signed out. In English.
 
-- [ ] Length **< 2:00** (judges may stop at 2 min). Acceptance: file/stream duration < 120 s. — *NOT STARTED*
-- [ ] Shows the **project running in a web browser**. — *NOT STARTED*
-- [ ] **Entrant explains** the project (voice or on-screen narration). — *NOT STARTED*
-- [ ] **No third-party trademarks, copyrighted music, or other material without permission.** Acceptance: music is original/royalty-free with license on file; no competitor logos; UI shows only own branding + clearly-licensed assets. — *NOT STARTED*
-- [ ] Uploaded to **YouTube, set Public**; link tested in incognito. — *NOT STARTED*
-- [ ] **English** (or English translation provided). — *NOT STARTED*
+## 3. Hosting and uptime (through Monday, January 18, 2027, 5:00 pm PT)
 
-### Video script outline (target ≤ 110 s to leave margin)
-1. **0:00–0:12 — Hook / problem.** A production deployment failed; an engineer normally opens CI, tests, repo, and tasks by hand. (State on-screen: all data simulated.)
-2. **0:12–0:25 — What it is.** DeliveryOS Mesh: four independent open agentic websites; DevOps is the incident commander; Testing, Repo, Tasks are peers it can call.
-3. **0:25–0:40 — Discovery + peer selection.** DevOps reads peers' published capabilities and chooses whom to consult, showing the reasoning (does not call everyone).
-4. **0:40–1:05 — Live investigation.** Real cross-site requests to Testing/Repo/Tasks; findings stream into the timeline with timestamps; evidence vs. inference labels (VERIFIED_FACT / AGENT_FINDING / ASSUMPTION / PREDICTION).
-5. **1:05–1:20 — Consolidated RCA + delivery health.** Root cause, confidence, delivery risk; show one failure path (a peer unreachable → partial result, states what's missing).
-6. **1:20–1:35 — Human approval.** Approve the simulated rollback; audit log entry appears. Emphasize nothing consequential runs without the click.
-7. **1:35–1:50 — Close.** Conformance to the open agentic web spec; mesh network view; where to try it (no key needed).
+- [x] Four Cloudflare Pages projects, public, no login; deployed from committed files.
+- [ ] Entrant confirms the account is personal and the plan does not expire in the window.
+- [ ] Weekly reachability check until January 18, each saved.
+- [x] CORS on the public agent files, checked from another origin (deployed checks).
+- Inference: no default key, no proxy, no funded route. Visitors bring their own key.
 
-## 3. Hosting ownership and uptime (rules §4 Testing; compliance rows D2, T1)
+## 4. Legal and eligibility (rules §3, §4, §8)
 
-- [ ] **Record for each of the four sites:** host provider, account owner, plan/tier, whether the tier can sleep/expire, custom domain or provider subdomain. — *NOT STARTED*
-- [ ] **Uptime plan** guaranteeing reachability through **Jan 18, 2027, 5:00 pm PT** (no cold-start login, no trial expiry inside the window). — *NOT STARTED*
-- [ ] **Default inference route** so judges need no key: provider, proxy location, account owner, spending cap, per-visitor rate limit, model allow-list. Keys never in client code. — *NOT STARTED*
-- [ ] **BYOK** available as the optional extra (rules U5). — *NOT STARTED*
-- [ ] **CORS** verified from a different origin on all public agent files. — *NOT STARTED*
+- [ ] Employee Entrant: Employee Prize only. Entrant confirms eligible jurisdiction.
+- [ ] Originality and sole ownership; no employer code, data or resources. Declaration in `docs/organizer-qa.md` (corrected: no Otari credits received).
+- [ ] Upstream licences: `runtime/LICENSE.txt` and NOTICE files kept (checked by the site suites).
+- [ ] Our own code's licence: entrant's decision, open.
+- [ ] Provider terms: the entrant accepts Google's and any other provider's terms for their own key.
+- [ ] RULES-1: live rules re-capture (Devpost answers HTTP 403 to the assistant).
+- [ ] Winner verification forms only if selected.
 
-## 4. Legal / eligibility paperwork (rules §3, §4, §8)
+## 5. Language
 
-- [ ] **Employee Entrant status** confirmed; targeting **Employee Prize only** (compliance E1). — *NOT STARTED*
-- [ ] **Originality & sole ownership** declaration; no employer IP/resources (E2, O1, O3). — *NOT STARTED*
-- [ ] **Open-source license compliance**: Apache-2.0 notices retained for the runtime/skill; NOTICE/attribution preserved; changed files marked (research-report §j). — *NOT STARTED*
-- [ ] **Third-party provider ToS**: confirm authorized use of any LLM provider/API/data (P4). — *NOT STARTED*
-- [ ] Be ready for **winner verification forms** (W-9/W-8BEN etc., rules §8) if selected. — *NOT STARTED (post-judging)*
+- [ ] Description, narration, instructions, captions and product copy in English.
 
-## 5. English-language check (rules §4 Language)
+## 6. Dry run by January 4
 
-- [ ] Description, video narration, testing instructions, screenshots' captions, and all in-product copy are in English. — *NOT STARTED*
+- [ ] Private window, no keys: keyless path from the testing instructions.
+- [ ] Private window, own key: one partner per message; screen shows a validated answer.
+- [x] Failure paths (unreachable, denial, invalid, injection, late) through the real runtime with a scripted model, Repo partner.
+- [x] Rollback cannot run without the approval click (unit tests, mutation checks, browser).
+- [x] Official check output saved in `docs/validation/`.
+- [ ] Every compliance-matrix row verified or explicitly left open with a reason.
 
-## 6. Pre-submission dry run (by Jan 4, 2027)
+## Removed as stale
 
-- [ ] Open the submitted URL in a **fresh incognito profile, no keys**; run the signature scenario end to end. — *NOT STARTED*
-- [ ] Trigger and show **each failure path** (peer unreachable, timeout, schema-invalid response, policy denial, prompt-injection attempt). — *NOT STARTED*
-- [ ] Confirm **rollback cannot execute without the approval click** (automated test + manual). — *NOT STARTED*
-- [ ] Save all official check-script output to `docs/validation/`. — *NOT STARTED*
-- [ ] Verify every **compliance-matrix** row is VERIFIED with evidence, or explicitly waived. — *NOT STARTED*
+No-key AI inference and a funded or scripted default (not built). Delivery health score (cut). Scripted visitor mode (cut). A full three-partner live run (never shown).

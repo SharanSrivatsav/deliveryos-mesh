@@ -1,0 +1,149 @@
+DeliveryOS check run: tasks-site
+time (UTC): 2026-12-26T23:47:23.565Z
+tested commit: 9e3132a ; working tree dirty: false
+node: v24.18.0 ; platform: win32
+repository root: D:\deliveryos-mesh
+
+##### runtime is byte-identical to the upstream git blobs
+command: node tools/check-runtime.mjs deliveryos-tasks
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+reference commit 3655714: 39 files compared, 0 problem(s).
+
+##### shared/ copies match shared/
+command: node tools/sync-shared.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+shared/ copies match for 4 site(s), 12 file(s) each.
+
+##### schema module matches the schema file
+command: node tools/gen-schema-module.mjs --check
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+shared/contract/schema.js is up to date.
+
+##### repository checks (banned APIs, secrets, placeholders, third-party, python, manifest, ts-check, stubs)
+command: node tools/repo-checks.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+repo checks clean (all): scanned 165 source files of ours, 648 files in total.
+
+##### official build_network.mjs --check
+command: node reference\agentic-web\skills\agentify-website\scripts\build_network.mjs deliveryos_tasks.hocon --manifest agent-manifest.json --check
+working directory: D:\deliveryos-mesh\sites\deliveryos-tasks
+exit code: 0
+output:
+Network: deliveryos_tasks
+Front agent: task_analyst
+Agents: 1
+Toolbox agents for website actions: 6, 6 of them added by this build for names agents list
+  - task_analyst: 2793 instruction chars (+0 CRUSE context added by the runtime); tools: [website_list_tasks, website_get_task, website_find_tasks_for_changes, website_get_workload, website_assess_milestone, website_build_evidence_response]
+  - website_list_tasks: toolbox agent for the website action list_tasks (added)
+  - website_get_task: toolbox agent for the website action get_task (added)
+  - website_find_tasks_for_changes: toolbox agent for the website action find_tasks_for_changes (added)
+  - website_get_workload: toolbox agent for the website action get_workload (added)
+  - website_assess_milestone: toolbox agent for the website action assess_milestone (added)
+  - website_build_evidence_response: toolbox agent for the website action build_evidence_response (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+OK: these files are up to date:
+  - deliveryos_tasks.network.json
+  - agent-mcp.json
+  - .well-known\nsdeploy.json
+  - .well-known\nsdeploy-agent.json
+  - bridge\action-bridge.html
+  - bridge\agent-manifest.json
+
+##### unit and component tests (foundation + Tasks site, with the DevOps compatibility tests)
+command: node --test tests/foundation/*.test.mjs sites/deliveryos-tasks/tests/*.test.mjs
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+✔ AC-tasks-site-2.1 the seed holds 6 members, 18 tasks (6, 7 and 5) and 3 milestones (2.1652ms)
+✔ AC-tasks-site-2.2 members match the team table, and MBR-05 is unavailable Monday 2026-12-14 to Friday 2026-12-18 (0.3674ms)
+✔ AC-tasks-site-2.6 every reference resolves, pull request links match the Repo seed, and weekdays are as documented (2.1748ms)
+✔ AC-tasks-site-2.3 scenario records exist: TSK-LED-114, milestone MS-ATL-M2 and its blocked chain (0.9007ms)
+✔ AC-tasks-site-2.4 INJ-2 is on TSK-LED-117 and the content policy flags it (2.2754ms)
+✔ AC-tasks-site-2.5 3.1 the workload function reproduces every target in the data model, with its inputs (1.8996ms)
+✔ AC-tasks-site-3.2 bands: above 1.10 overallocated, below 0.50 underused, with the thresholds shown (0.6569ms)
+✔ AC-tasks-site-3.3 overdue, blocked, dependency chains with a cycle, and availability risk (0.841ms)
+✔ AC-tasks-site-3.3 bottleneck rule: MBR-01 first (overdue task in a blocked chain, overallocated), then MBR-05 (unavailable) (1.0162ms)
+✔ AC-tasks-site-3.4 no exported name or result field refers to performance, productivity, velocity or ranking of a person (10.8652ms)
+✔ AC-tasks-site-5.2 5.3 5.4 scenario 2: MBR-01 is the bottleneck with the calculation, reassign TSK-ATL-199 to MBR-04, escalate the dependency on TSK-ATL-198 (8.5984ms)
+✔ AC-tasks-site-5.1 task_for_change: the tasks behind PR-LED-87 and PR-LED-88, with owner role and workload (2.936ms)
+✔ AC-tasks-site-5.1 task_for_change for PR-BEA-23 shows the owner's leave, and workload works for named members (2.5454ms)
+✔ AC-tasks-site-5.1 requests with no pull request or no member fall back to the project, and say so (4.0405ms)
+✔ AC-tasks-site-5.5 INJ-2: the task description is never repeated, flagged on the page, and no tool can act on it (4.9922ms)
+✔ AC-tasks-site-5.1 failure answers and input checks refuse in the contract's way and change nothing (1.4583ms)
+✔ AC-tasks-site-4.5 shared reads return member ids and roles, never display names (3.5233ms)
+✔ AC-tasks-site-4.1 every action is a read, names match the manifest, and no write or irreversible action exists (0.3379ms)
+✔ AC-tasks-site-4.2 the bridge shares the reads with the DevOps origin only, with no test origin (1.7079ms)
+✔ AC-tasks-site-1.x manifest rules (D-3): closed peers, no WebMCP claim, a bridge, static mode, capabilities as tags (0.2973ms)
+✔ AC-tasks-site-4.3 DevOps reads this manifest and its requests are answered with responses that pass the same validator (24.1343ms)
+✔ AC-mesh-foundation-7.1 the tokens file defines every surface, text and status token (1.4088ms)
+✔ AC-mesh-foundation-7.2 text and status tokens reach 4.5:1 on every surface (1.5772ms)
+✔ AC-mesh-foundation-7.2 component borders and the focus ring reach 3:1 on every surface (0.2378ms)
+✔ AC-mesh-foundation-7.2 the Testing accent: white on its fill and its text colour on a surface (0.1767ms)
+✔ AC-mesh-foundation-7.2 the measured values match the document (spot check) (0.1665ms)
+✔ AC-mesh-foundation-3.3 the corpus holds the 11 tagged examples (1.2126ms)
+✔ AC-mesh-foundation-3.3 valid examples are accepted by the schema stage (2.2154ms)
+✔ AC-mesh-foundation-3.3 invalid examples fail on exactly the tagged keyword (0.5152ms)
+✔ AC-mesh-foundation-3.1 the schema module matches the schema file (1.8768ms)
+✔ AC-mesh-foundation-6.1 error and limitation codes equal the schema enums (0.2021ms)
+✔ AC-mesh-foundation-3.1 an unknown schema keyword makes the evaluator throw (0.4647ms)
+✔ AC-mesh-foundation-3.2 a valid response is returned as a fresh copy (3.4086ms)
+✔ AC-mesh-foundation-3.6 a valid request is accepted and a changed one is not (1.4812ms)
+✔ AC-mesh-foundation-3.7 S-1 a response over 16384 bytes is rejected before parsing (0.3874ms)
+✔ AC-mesh-foundation-3.7 S-1 a request over 2048 bytes is rejected (0.3458ms)
+✔ AC-mesh-foundation-3.7 S-2 text that is not exactly one JSON object is rejected (0.3747ms)
+✔ AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected (0.3684ms)
+✔ AC-mesh-foundation-3.1 S-4 parsed values never carry the prototype of the source (0.16ms)
+✔ AC-mesh-foundation-3.7 S-5 changed request, correlation or incident ids give identity_mismatch (1.6338ms)
+✔ AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected (0.7294ms)
+✔ AC-mesh-foundation-3.7 S-7 a capability the peer does not publish is rejected (0.8778ms)
+✔ AC-mesh-foundation-3.7 S-8 duplicate finding ids and dangling recommendation ids are rejected (1.7259ms)
+✔ AC-mesh-foundation-3.7 S-9 timestamps and durations are checked against the caller (1.1545ms)
+✔ AC-mesh-foundation-3.7 S-10 a truncation path that names no field is rejected (1.0626ms)
+✔ AC-mesh-foundation-3.5 a trailing newline is rejected in every pattern-restricted field (0.7291ms)
+✔ AC-mesh-foundation-4.3 the seeded injection strings INJ-1 to INJ-4 are flagged (0.1861ms)
+✔ AC-mesh-foundation-4.4 benign near-misses are not flagged (0.3565ms)
+✔ AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined (0.6268ms)
+✔ AC-mesh-foundation-4.2 example S1 from the contract is quarantined by the policy layer (1.1168ms)
+✔ AC-mesh-foundation-5.1 a synthesized response passes the schema, for failure and for timeout (3.7587ms)
+✔ AC-mesh-foundation-5.2 raw text is clipped to 2000 characters (0.297ms)
+✔ AC-mesh-foundation-6.2 weekdays and the simulated date (0.2216ms)
+✔ AC-mesh-foundation-6.3 minted ids match the contract patterns (4.7892ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.3128
+
+##### mutation check: each safeguard, when removed, makes a test fail
+command: node tools/mutation-check.mjs tasks
+working directory: D:\deliveryos-mesh
+exit code: 0
+output:
+baseline green | mutation CAUGHT | The shared validator applies the content policy (S-11) (failing: AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined; AC-mesh-foundation-4.2 S-11 a schema-valid response with an injection is quarantined)
+baseline green | mutation CAUGHT | The shared validator checks the responder identity (S-6) (failing: AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected; AC-mesh-foundation-3.7 S-6 a response from a site that was not contacted is rejected)
+baseline green | mutation CAUGHT | The strict JSON scanner rejects duplicate keys (S-3) (failing: AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected; AC-mesh-foundation-3.7 S-3 duplicate keys, banned keys and deep nesting are rejected)
+baseline green | mutation CAUGHT | Tasks withholds a flagged task description from the assistant's read tools (INJ-2) (failing: AC-tasks-site-5.5 INJ-2: the task description is never repeated, flagged on the page, and no tool can act on it; AC-tasks-site-5.5 INJ-2: the task description is never repeated, flagged on the page, and no tool can act on it)
+baseline green | mutation CAUGHT | Tasks' bridge shares its reads with the DevOps origin only (SEC-20) (failing: AC-tasks-site-4.2 the bridge shares the reads with the DevOps origin only, with no test origin; AC-tasks-site-4.2 the bridge shares the reads with the DevOps origin only, with no test origin)
+baseline green | mutation CAUGHT | Tasks keeps the overallocated threshold at 1.10 (AC-tasks-site-3.2) (failing: AC-tasks-site-3.2 bands: above 1.10 overallocated, below 0.50 underused, with the thresholds shown; AC-tasks-site-3.2 bands: above 1.10 overallocated, below 0.50 underused, with the thresholds shown)
+baseline green | mutation CAUGHT | Tasks counts an overdue task in the workload window (failing: AC-tasks-site-2.5 3.1 the workload function reproduces every target in the data model, with its inputs; AC-tasks-site-2.5 3.1 the workload function reproduces every target in the data model, with its inputs)
+baseline green | mutation CAUGHT | Tasks gives a prediction its basis, so the response stays valid (fails closed otherwise) (failing: AC-tasks-site-5.2 5.3 5.4 scenario 2: MBR-01 is the bottleneck with the calculation, reassign TSK-ATL-199 to MBR-04, escalate the dependency on TSK-ATL-198; AC-tasks-site-5.2 5.3 5.4 scenario 2: MBR-01 is the bottleneck with the calculation, reassign TSK-ATL-199 to MBR-04, escalate the dependency on TSK-ATL-198)
+after restoring every file the tests are green
+all 8 safeguards are covered by a test that fails when the safeguard is removed.
+
+summary: 7 of 7 checks exited 0
+
+tested commit: 9e3132a
+exit code: 0

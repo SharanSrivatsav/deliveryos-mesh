@@ -1,0 +1,105 @@
+DeliveryOS deliveryos-testing deploy to Cloudflare Pages (Direct Upload, decision H-2a)
+time (UTC): 2026-12-26T23:46:15.0193003Z ; node v24.18.0
+commit: 9e3132a4a9e29ffbe5d0507429ff21413c8beb5b ; working tree dirty: false
+step 1 (working directory d:\deliveryos-mesh): node tools/stage-deploy.mjs --site deliveryos-testing --out C:\Users\VICTUS\AppData\Local\Temp\stage-deliveryos-testing
+step 2 (working directory C:\Users\VICTUS\AppData\Local\Temp\stage-deliveryos-testing): npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-testing --branch release --commit-hash 9e3132a4a9e29ffbe5d0507429ff21413c8beb5b --commit-dirty=false
+
+site: deliveryos-testing
+commit: 9e3132a4a9e29ffbe5d0507429ff21413c8beb5b
+site folder has uncommitted changes: false
+stage folder: C:\Users\VICTUS\AppData\Local\Temp\stage-deliveryos-testing
+excluded from the upload: tests, .gitkeep, .wrangler, node_modules
+files staged: 77
+  .well-known/nsdeploy-agent.json
+  .well-known/nsdeploy.json
+  404.html
+  NOTICE.txt
+  README.md
+  _headers
+  agent-manifest.json
+  agent-mcp.json
+  bridge/action-bridge.html
+  bridge/agent-manifest.json
+  bridge/bridge-actions.js
+  data/seed.js
+  deliveryos_testing.hocon
+  deliveryos_testing.network.json
+  favicon.svg
+  index.html
+  js/actions-table.js
+  js/analysis.js
+  js/core.js
+  js/evidence.js
+  js/page.js
+  js/ui.js
+  links.json
+  runtime/LICENSE.txt
+  runtime/README.md
+  runtime/action-bridge.js
+  runtime/action-transport.js
+  runtime/actions.js
+  runtime/byok.js
+  runtime/cruse-render.js
+  runtime/cruse.js
+  runtime/discovered-actions.js
+  runtime/engine.js
+  runtime/enter-key.js
+  runtime/execution-stream.js
+  runtime/form-actions.js
+  runtime/generated/agent-runner.bundle.js
+  runtime/generated/graph.gen.mjs
+  runtime/generated/sly_data.gen.mjs
+  runtime/generated/validation.gen.mjs
+  runtime/hocon.js
+  runtime/in-use-line.js
+  runtime/index.js
+  runtime/kernel.js
+  runtime/langchain-runner.mjs
+  runtime/llm.js
+  runtime/mcp.js
+  runtime/model.js
+  runtime/openrouter-connect.js
+  runtime/otari-connect.js
+  runtime/provider-error.js
+  runtime/provider-http-error.js
+  runtime/remote.js
+  runtime/runner.js
+  runtime/sandbox-worker.js
+  runtime/sandbox.js
+  runtime/trace.js
+  runtime/trusted-types.js
+  runtime/turn-control.js
+  runtime/turn-status.js
+  runtime/ui.js
+  runtime/web-crypto.js
+  shared/clock.js
+  shared/contract/content-policy.js
+  shared/contract/keywords.js
+  shared/contract/schema.js
+  shared/contract/synthesize.js
+  shared/contract/validator.js
+  shared/errors.js
+  shared/ids.js
+  shared/safe-json.js
+  shared/ui/dom.js
+  shared/ui/svg-chart.js
+  shared/ui/tokens.css
+  site-actions.js
+  site.js
+  styles.css
+stage exit code: 0
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-testing --branch release --commit-hash 9e3132a4a9e29ffbe5d0507429ff21413c8beb5b --commit-dirty=false
+
+ ⛅️ wrangler 4.173.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Uploading... (69/76)
+Uploading... (72/76)
+Uploading... (74/76)
+Uploading... (76/76)
+✨ Success! Uploaded 7 files (69 already uploaded) (1.76 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://148a787a.deliveryos-testing.pages.dev
+deploy exit code: 0

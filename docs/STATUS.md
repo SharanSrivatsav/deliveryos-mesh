@@ -1,16 +1,16 @@
 # DeliveryOS Mesh: project status
 
-Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins. Update it at the end of every pass.
+Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins.
 
 ## Phase and pass
 
-- **Phases 1 to 5 are DONE and PUSHED** (origin/main `d5f7ade`, `docs/validation/2026-12-26-phase5-push.txt`).
-- **Phase 6 (cross-site integration) is BUILT, DEPLOYED and CHECKED with a scripted router. It is NOT pushed.** Matrix section P; decisions section 13.
-- **Do NOT push without the entrant. Do NOT start Phase 7 without approval.**
-- **BYOK-1 PASSED, observed by the entrant** (OpenRouter and Google AI Studio; one live partner answer accepted). A live three-partner run has not completed. Matrix section R.
-- Live: https://deliveryos-devops.pages.dev (the URL to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
-- Testing, Repo and Tasks are deployed from `6785998` and DevOps from `5fdb93f` (XS-D3 and XS-D4: Google AI Studio in the CSP, restart button, planning guidance, contrast, 90 s partner deadline). Matrix sections Q and R.
-- Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified, all four sites.
+- **Phases 1 to 6 are DONE and PUSHED** (origin/main `fe8e87a`).
+- **Phase 7 (release readiness) is IN PROGRESS. NOT pushed.** All four sites are deployed from `9e3132a` and verified (matrix section S, `docs/validation/2026-12-27-p7-*`).
+- **Do NOT push or submit without the entrant.**
+- **Waiting on the entrant:** P2 (`tools/run-p2.ps1`), one live three-partner run (else one partner per message), the Devpost rules text.
+- **BYOK-1 PASSED (observed).** Default provider Google AI Studio, `gemini-3.5-flash-lite`. No live three-partner run has succeeded.
+- Live: https://deliveryos-devops.pages.dev (to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
+- Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified.
 ## Done, with commits
 
 | Commit | What |
@@ -22,12 +22,9 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 | `1ab5072` | Organizer replies logged; D-5 revised; BYOK-1 gate; runtime-head evidence |
 | Pass 3 commit | Step 0 alignment, 7 Kiro specs (21 files), hooks proposal, full decision log, gate report, five stale texts aligned with D-5 |
 
-## Next step: the entrant reviews Phase 6 and decides on the push.
+## Next step
 
-1. Live: `gemini-3.5-flash-lite` works for one partner call; larger or free OpenRouter models exceeded 90 seconds.
-2. Open: a model can retype the partner's JSON and get it quarantined; a three-partner run may not fit 90 seconds.
-3. Offered, needs approval: make Google the default router so Stage One P2 can run with a free key.
-4. Entrant: delete the saved OpenRouter setups and revoke those keys when testing is over.
+Record the entrant's P2 and live results, then the release report. Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, licence, eligibility, weekly uptime checks.
 
 ## Open items
 
@@ -36,7 +33,7 @@ Accurate as of the end of Phase 6 (2026-12-26 UTC by the machine clock). The has
 | **SPIKE-1** | Pages versus Workers | DONE 2026-12-15; Pages chosen (H-7) |
 | **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | PASSED (observed 2026-12-26) |
 | **RULES-1** | Live rules re-capture. The fetch returned HTTP 403 on 2026-12-15. | PENDING: entrant to paste the page text |
-| **Otari credits** | Entrant confirmed none received. The independence declaration wording needs a check and fix (not edited yet). Stage One P2 cannot run without credit while the default router is Otari. | ANSWERED: none |
+| **Otari credits** | None received. Declaration corrected 2026-12-27. | CLOSED |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |
 | H-7 | Cloudflare product | DECIDED by the entrant: Pages (2026-12-15) |
 | DV-O1 | `compose_peer_request` effect | DECIDED 2026-12-18: `write` (DV-D4) |

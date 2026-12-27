@@ -1,0 +1,6 @@
+Deployed bridge caller allowlists
+time (UTC): 2026-12-26T23:48:34.1564720Z ; commit 9e3132a
+deliveryos-devops bridge-actions.js (538 chars) origins named: 
+deliveryos-testing bridge-actions.js (1417 chars) origins named: https://deliveryos-devops.pages.dev
+deliveryos-repo bridge-actions.js (1272 chars) origins named: https://deliveryos-devops.pages.dev
+deliveryos-tasks bridge-actions.js (1274 chars) origins named: https://deliveryos-devops.pages.dev

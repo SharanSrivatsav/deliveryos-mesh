@@ -1,0 +1,7 @@
+Cross-site integration gate (spec .kiro/specs/cross-site-integration), 2026-12-27. Evidence: docs/validation/2026-12-27-p7-*.
+MET      XS-1 capability choice (decided in Phase 3); XS-3 seed consistency (tests/integration); XS-4 partner tools;
+         XS-6 failure paths through the real runtime with a scripted model (Repo partner) and consent declined;
+         XS-7 private-channel repo check; XS-8 deployed linking and partner checks for all peers.
+MET BY A SUBSTITUTE  XS-2 and XS-5: no Node runtime harness; real-browser tests cover scenario 1, variant 1b and the call budget.
+NOT MET  XS-9 live scenarios and measurements (only acceptance observations exist). Scenarios 2 and 3 not run through a model.
+Gate: PASSED for release on scripted evidence, with XS-9 open.

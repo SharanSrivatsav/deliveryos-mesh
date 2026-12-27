@@ -490,3 +490,10 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 
 - The page deadline starts when the request is composed, so it includes the visitor's answer on the consent card. A live answer was stored as late at the old default of 20 seconds. The default is now 90, the runtime's own limit per message. The setting still accepts 5 to 90.
 - Live models retype the partner's JSON and can break it. The validator quarantines that, and no repair is attempted.
+
+### XS-D5. Release choices (entrant's Phase 7 brief, 2026-12-27)
+
+- **Default provider.** Google AI Studio, model `models/gemini-3.5-flash-lite`, visitor's own key. The runtime's panel fills `gemini-3.8-flash` for a pasted Google key, so each `site.js` replaces only that preset. A key the panel does not recognize goes to the Provider URL, which is now Google.
+- **Shorter Testing answer.** Category counts join the run finding (5 findings to 3, 2,792 to 2,262 characters) and `authoredBy` no longer follows the nested `responder`. Contract and validator unchanged.
+- **One partner per message** is supported: a second plan is refused and names the next partner; stored records, not only memory, block a second ask.
+- **Dates.** The machine clock (2026-12-26 UTC, 2026-12-27 IST) matches the entrant's date. A session had reported December 18. Earlier evidence dates are kept.

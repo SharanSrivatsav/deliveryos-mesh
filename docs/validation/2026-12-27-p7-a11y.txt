@@ -1,0 +1,21 @@
+Automated accessibility check (headless Chrome, local serve). NOT a screen-reader test.
+time (UTC): 2026-12-26T23:52:52.592Z
+PASS  deliveryos-devops #/command
+PASS  deliveryos-devops #/deployments
+PASS  deliveryos-devops #/incidents
+PASS  deliveryos-devops #/investigation/INC-0007
+PASS  deliveryos-devops #/mesh
+PASS  deliveryos-devops #/audit
+PASS  deliveryos-devops #/settings
+PASS  deliveryos-devops provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+PASS  deliveryos-testing /
+PASS  deliveryos-testing provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+PASS  deliveryos-repo /
+PASS  deliveryos-repo provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+PASS  deliveryos-tasks /
+PASS  deliveryos-tasks provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+
+14 screens clean, 0 findings
+
+tested commit: 9e3132a
+exit code: 0
