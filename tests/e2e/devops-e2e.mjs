@@ -27,6 +27,8 @@ const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const LABEL = opt("--label", "run");
 const DECLINE = args.includes("--decline");
+// --deployed-peers: use the DEPLOYED partner sites instead of this working tree's, to check them after an upload.
+const DEPLOYED_PEERS = args.includes("--deployed-peers");
 const SHOTS = opt("--shots", "");
 // --fault <mode>: make the Repo partner fail through the real runtime. unreachable (its origin is blocked in the browser),
 // denied (the served DevOps manifest drops its origin from allowed_peers), invalid (its assistant answers off-contract),
@@ -47,7 +49,7 @@ const URL_ARG = opt("--url", "");
 const PROD_ORIGIN = "https://deliveryos-devops.pages.dev";
 const LOCAL_BASE = `http://127.0.0.1:${SITE_PORT}/`;
 const PEER_PORTS = { testing: 8102, repo: 8103, tasks: 8104 };
-const PATTERNS = [PROD_ORIGIN, ...Object.keys(PEER_PORTS).map((p) => `https://deliveryos-${p}.pages.dev`)].map((o) => ({ urlPattern: `${o}/*`, requestStage: "Request" }));
+const PATTERNS = [PROD_ORIGIN, ...(DEPLOYED_PEERS ? [] : Object.keys(PEER_PORTS).map((p) => `https://deliveryos-${p}.pages.dev`))].map((o) => ({ urlPattern: `${o}/*`, requestStage: "Request" }));
 const BASE = URL_ARG || `${PROD_ORIGIN}/`;
 const KEY = "sk-test-not-a-real-key";
 if (!existsSync(CHROME)) { console.log(`Chrome not found at ${CHROME}`); process.exit(2); }
@@ -130,7 +132,7 @@ class Launcher extends ChromeLauncher {
 }
 
 const serveSite = (name, port) => spawn(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "serve_site.mjs"), join(ROOT, "sites", name), "--port", String(port)], { stdio: "ignore" });
-const servers = URL_ARG ? [] : [serveSite("deliveryos-devops", SITE_PORT), ...Object.entries(PEER_PORTS).map(([p, port]) => serveSite(`deliveryos-${p}`, port))];
+const servers = URL_ARG ? [] : [serveSite("deliveryos-devops", SITE_PORT), ...(DEPLOYED_PEERS ? [] : Object.entries(PEER_PORTS).map(([p, port]) => serveSite(`deliveryos-${p}`, port)))];
 const router = new ScriptedRouter(KEY, "__no_fixed_request__", 0, 0);
 const profile = mkdtempSync(join(tmpdir(), "dm-devops-e2e-"));
 const chrome = new Launcher(CHROME, DEVTOOLS_PORT, profile, join(profile, "chrome.log"));
@@ -364,7 +366,7 @@ try {
   const lines = [
     `DeliveryOS DevOps real-browser check: ${LABEL}${DECLINE ? " (decline path)" : ""}${FAULT ? ` (fault: ${FAULT}, applied to the Repo partner)` : ""}`,
     `time (UTC): ${new Date().toISOString()}`,
-    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served on http://127.0.0.1:${SITE_PORT} and shown to the browser at ${PROD_ORIGIN} by request interception ; peers: the LOCAL Testing, Repo and Tasks folders, shown at their production origins the same way`,
+    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served on http://127.0.0.1:${SITE_PORT} and shown to the browser at ${PROD_ORIGIN} by request interception ; peers: ${DEPLOYED_PEERS ? "the DEPLOYED Testing, Repo and Tasks sites (internet allowed)" : "the LOCAL Testing, Repo and Tasks folders, shown at their production origins the same way"}`,
     `model: ${URL_ARG ? "none" : `a SCRIPTED router at http://127.0.0.1:${ROUTER_PORT} with a fake key`}. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.`,
     `chrome: ${CHROME} ; node: ${process.version} ; tested commit: ${head} ; working tree dirty: ${dirty}`,
     "",
