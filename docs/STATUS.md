@@ -9,7 +9,8 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 - **Do NOT push or submit without the entrant.**
 - **Official Stage One PASS including P2** (real `gemini-3.5-flash-lite` request, 2026-12-27). **Waiting on the entrant:** one live three-partner run (else one partner per message), the Devpost rules text.
 - **BYOK-1 PASSED (observed).** Default provider Google AI Studio, `gemini-3.5-flash-lite`. No live three-partner run has succeeded.
-- **Live RUN 1:** Testing accepted; Repo and Tasks quarantined; 90 s limit hit (`docs/validation/2026-12-27-p7-live-runs.txt`). Fix `930b1bc` (shorter Repo/Tasks answers) is **DEPLOYED** to Repo and Tasks from `488bf47`, approved by the entrant (`2026-12-27-p7b-*`); DevOps and Testing stay at `9e3132a`. **Waiting on the entrant's one-partner-per-message run.** Effect on a live model not measured. DevOps unchanged, so P2 stands.
+- **Live RUN 1:** Testing accepted; Repo and Tasks quarantined; 90 s limit hit (`docs/validation/2026-12-27-p7-live-runs.txt`). Live now: DevOps and Testing from `9e3132a`, Repo and Tasks from `488bf47`. **Live RUN 2 FAILED** (retyped answer rejected; model skipped composing requests).
+- **XS-D6, commit `d5b00ea`, NOT deployed:** partner requests and evidence travel as private data, so no model copies them. Local suite passed (`2026-12-27-p8-*`, scripted model). **Waiting on the entrant's approval to deploy all four**, then P2 again on DevOps (`tools/run-p2.ps1`), then a live run. Not yet tried with a live model. Effect on a live model not measured. DevOps unchanged, so P2 stands.
 - Live: https://deliveryos-devops.pages.dev (to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified.
 ## Done, with commits
