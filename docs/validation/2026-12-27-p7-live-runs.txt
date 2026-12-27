@@ -19,3 +19,20 @@ FIX AFTER RUN 1 (Repo and Tasks sites only; DevOps unchanged; validator unchange
   Record titles are now in single quotes. Tasks lists the workload of overallocated or absent owners only.
   Measured answer sizes for INC-0007 after the change: Testing 2262 chars, Repo 2522, Tasks 2846 (was 3873 with both
   pull requests handed over). Effect on a live model: NOT YET MEASURED.
+
+RUN 2 (2026-12-27), after Repo and Tasks were redeployed from 488bf47. One partner per message; entrant pasted the chat.
+  Message 1 (ask only Testing): consent card showed the composed JSON request; allowed. The assistant reported that
+  Testing's reply was QUARANTINED for schema validation issues. Raw text: not seen.
+  Message 2 ("continue"): the assistant asked Repo AND Tasks in one turn. Both consent cards showed a plain-language
+  sentence, not the composed JSON request, so no request was composed for either and their replies could not have been
+  validated or recorded. The chat then presented their contents (PR-LED-88, TSK-LED-116) as partner findings. It did
+  not find PR-LED-87, the change that shares files with the failing tests.
+  Result: FAILED. Live Investigation page for this run: not seen.
+  What this shows: the chat text can contain unvalidated partner statements when the model skips
+  website_compose_peer_request. The page's evidence set only takes recorded, validated replies.
+  The answer route depends on the model retyping about 2,500 characters of JSON twice; observed accepted on live Gemini
+  Flash-Lite in this session: Testing 1 of 2 tries, Repo 0 of 1, Tasks 0 of 1 (runs with composed requests only).
+
+Runtime finding (read in the unmodified runtime, NOT yet tested): an action can write a named sly_data field that the
+model never sees; a partner front agent's allow.to_upstream and the caller's allow.from_downstream carry it to the
+caller, and a caller action with slyData.reads receives it (runtime/actions.js, runner.js, action-transport.js).
