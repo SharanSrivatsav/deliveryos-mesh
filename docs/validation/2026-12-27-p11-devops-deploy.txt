@@ -1,0 +1,31 @@
+DeliveryOS devops deploy to Cloudflare Pages (Direct Upload, decision H-2a), approved by the entrant
+time of this check (UTC): 2026-12-27T07:01:52.785Z ; node v24.18.0
+commit: 594ede7c04989e621d13f649cb6935b1807d0204 ; working tree dirty at staging: False
+step 1 (working directory d:\deliveryos-mesh): node tools/stage-deploy.mjs --site deliveryos-devops --out <TEMP>\stage-p11-devops
+step 2 (that folder): npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-devops --branch release --commit-hash 594ede7c04989e621d13f649cb6935b1807d0204 --commit-dirty=false
+
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-devops --branch release --commit-hash 594ede7c04989e621d13f649cb6935b1807d0204 --commit-dirty=false
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+Uploading... (91/93)
+Uploading... (92/93)
+Uploading... (93/93)
+✨ Success! Uploaded 2 files (91 already uploaded) (0.98 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://0985d40a.deliveryos-devops.pages.dev
+DEPLOYEXIT done
+
+The staged files carry CRLF line endings (core.autocrlf), so the comparison ignores carriage returns.
+live https://deliveryos-devops.pages.dev/site.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/js/page.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/js/actions-table.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/site-actions.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/deliveryos_devops.network.json equals the committed file (carriage returns ignored): true
+
+Note on how the p11 checks ran: the first verification process stopped after the deployed-page check, with the slow run unfinished.
+The remaining three checks were run again. Extra copies of that rerun started at the same time by mistake; the copies that could
+not get the local test ports ended at once with exit 1. The saved slow-run file is from the copy that completed (exit 0, 07:07:10Z).

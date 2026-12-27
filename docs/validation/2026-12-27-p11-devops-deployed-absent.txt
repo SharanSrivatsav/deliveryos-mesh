@@ -1,0 +1,21 @@
+Deployed absence check against https://deliveryos-devops.pages.dev
+time (UTC): 2026-12-27T07:02:02.814Z ; node v24.18.0
+command: node tools/deployed-absent-check.mjs --base https://deliveryos-devops.pages.dev
+
+PASS  404  /tests/debug-flow.mjs            content-type=text/html; charset=utf-8
+PASS  404  /debug-flow.mjs                  content-type=text/html; charset=utf-8
+PASS  404  /tests/domain.test.mjs           content-type=text/html; charset=utf-8
+PASS  404  /tests/page.test.mjs             content-type=text/html; charset=utf-8
+PASS  404  /tests/helpers.mjs               content-type=text/html; charset=utf-8
+PASS  404  /tests/                          content-type=text/html; charset=utf-8
+PASS  404  /.wrangler/                      content-type=text/html; charset=utf-8
+PASS  404  /.wrangler/cache/pages.json      content-type=text/html; charset=utf-8
+PASS  404  /.gitkeep                        content-type=text/html; charset=utf-8
+PASS  404  /.git/config                     content-type=text/html; charset=utf-8
+PASS  404  /.env                            content-type=text/html; charset=utf-8
+PASS  404  /package.json                    content-type=text/html; charset=utf-8
+
+12 paths checked, 0 failed
+
+tested commit: 594ede7
+exit code: 0
