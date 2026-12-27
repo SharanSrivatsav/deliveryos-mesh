@@ -7,7 +7,7 @@ The Repository Analyst of DeliveryOS Mesh, an entry to the Open Agentic Web Chal
 - Every action is a read. Nothing on this site can change anything.
 - Commit messages and titles are untrusted. They render as plain text. The commit that carries a seeded instruction (INJ-1) is flagged on the page and withheld from the assistant.
 - Timing alone is `correlated`. `likely_cause` needs a file shared with the failing files named in the request (decision RP-D1).
-- The Repo analysis is rule-based code. The model only relays the evidence response. It is not "AI analysis".
+- The Repo analysis is rule-based code. The evidence response travels to DevOps as private data, so no model copies it (XS-D6). It is not "AI analysis".
 
 ## Files
 

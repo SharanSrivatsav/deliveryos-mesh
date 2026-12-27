@@ -1,6 +1,6 @@
 // @ts-check
 // Builds ONE contract response (specs/evidence-contract.md v1.0.0) from structured data.
-// Decision RP-D1 (as TS-D1 for Testing): the response is built by code and the model only relays it.
+// Decision RP-D1 (as TS-D1 for Testing): the response is built by code. No model copies it (XS-D6).
 // A model never writes evidence. Every finding cites record ids. Missing evidence goes in limitations.
 // causalClaim is set by rule: likely_cause only when a change shares a file with the files named in
 // the request. Timing alone gives correlated (AC-repo-site-5.2). Nothing here judges an author.
@@ -18,8 +18,8 @@ const MAX_FINDINGS = 20;
 const MAX_RECOMMENDATIONS = 8;
 const WINDOW_HOURS = 72;
 
-/** Text from a record, safe to put in a statement. Text the content policy flags is withheld. Single quotes, because
- * a model copies this answer as text and tends to break nested double-quote escapes.
+/** Text from a record, safe to put in a statement. Text the content policy flags is withheld. Single quotes keep the JSON
+ * free of nested double-quote escapes.
  * @param {string} text @param {string} what */
 export function safeQuote(text, what) {
   return checkContent(text).length === 0 ? `'${text}'` : `(${what} withheld by the content policy)`;

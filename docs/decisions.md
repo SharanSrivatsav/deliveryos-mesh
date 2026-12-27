@@ -497,3 +497,16 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Shorter Testing answer.** Category counts join the run finding (5 findings to 3, 2,792 to 2,262 characters) and `authoredBy` no longer follows the nested `responder`. Contract and validator unchanged.
 - **One partner per message** is supported: a second plan is refused and names the next partner; stored records, not only memory, block a second ask.
 - **Dates.** The machine clock (2026-12-26 UTC, 2026-12-27 IST) matches the entrant's date. A session had reported December 18. Earlier evidence dates are kept.
+
+### XS-D6. Evidence travels as private data, so no model copies it (2026-12-27)
+
+- **Status:** ACCEPTED. The entrant was given the proposal and answered "idk just do the right thing".
+- **Problem (observed, `docs/validation/2026-12-27-p7-live-runs.txt`).** A partner's answer reached DevOps only by a model retyping about 2,500 characters of JSON twice. Gemini Flash-Lite often broke it. In run 2 the model also skipped `compose_peer_request`, asked two partners in plain words, and its chat text showed their unvalidated replies.
+- **Decision.** Two named `sly_data` fields, using the unmodified runtime's `allow` rules:
+  - down, DevOps to partner: `evidence_request` (the request `compose_peer_request` built);
+  - up, partner to DevOps: `evidence_testing`, `evidence_repo`, `evidence_tasks` (the response the partner's own code built).
+- **Rules that follow.** `record_peer_response` accepts evidence only from the private field. A JSON object typed by the model is dropped. An accepted answer returns its validated findings to the model. A partner's bridge now shares `build_evidence_response` only, so a plain-language request gets no record.
+- **Changes SEC-15 and agent-development-guidelines section 6** ("v1 declares no allow block"). Those allow a later spec to name fields and record the change here. Private context stays deny-by-default for every other field.
+- **Unchanged.** The validator, the content policy, the consent card, the runtime.
+- **Not solved.** A model can still skip a step or misdescribe a result in the chat. The page's evidence view takes only validated answers.
+- **Alternatives rejected.** Repairing broken JSON (weakens validation). A slower, stronger model (exceeded 90 s earlier). Shorter answers alone (tried, did not hold).

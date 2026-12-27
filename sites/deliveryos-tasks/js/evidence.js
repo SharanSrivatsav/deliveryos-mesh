@@ -1,6 +1,6 @@
 // @ts-check
 // Builds ONE contract response (specs/evidence-contract.md v1.0.0) from structured data.
-// Decision TK-D2 (as TS-D1 and RP-D1): the response is built by code and the model only relays it. Every
+// Decision TK-D2 (as TS-D1 and RP-D1): the response is built by code. No model copies it (XS-D6). Every
 // workload figure is computed by code, shown with its formula and inputs, and cites the workload_calculation
 // id (AC-tasks-site-5.2). Advice about people is a recommendation, never a finding (design section 3).
 // Nothing here rates a person: there is no performance measure.
@@ -17,7 +17,7 @@ export const CAPABILITIES = Object.freeze(["tasks.task_for_change", "tasks.workl
 const MAX_FINDINGS = 20;
 const MAX_RECOMMENDATIONS = 8;
 
-/** Single quotes, because a model copies this answer as text and tends to break nested double-quote escapes.
+/** Single quotes keep the JSON free of nested double-quote escapes.
  * @param {string} text @param {string} what */
 export function safeQuote(text, what) {
   return checkContent(text).length === 0 ? `'${text}'` : `(${what} withheld by the content policy)`;
@@ -142,7 +142,6 @@ function taskForChange(d, seed, req) {
   const members = [...new Set(tasks.slice(0, 6).map((t) => t.assigneeMemberId).filter(Boolean))].slice(0, 4);
   const taskIds = tasks.slice(0, 6).map((t) => taskFact(d, seed, t));
   // Only the workloads that bear on delivery risk (overallocated, or away in the window), else the first owner's.
-  // A shorter answer is copied more reliably by the models that relay it.
   const loads = members.map((m) => workload(/** @type {string} */ (m), seed, nowIso)).filter(Boolean);
   const atRisk = loads.filter((w) => w.band === "overallocated" || w.unavailableWorkdays.length);
   for (const wl of atRisk.length ? atRisk : loads.slice(0, 1)) {

@@ -52,8 +52,13 @@ export async function investigateWithTesting(page, incidentId = "INC-0007") {
   if (!plan.ok) throw new Error(plan.reason);
   const composed = page.composePeerRequest({ incidentId, peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" });
   if (!composed.ok) throw new Error(composed.reason);
-  const recorded = page.recordPeerResponse({ requestId: composed.requestId, answerText: testingAnswer(composed.request) });
+  const recorded = record(page, composed.requestId, testingAnswer(composed.request));
   return { plan, composed, recorded };
+}
+
+/** Record an answer as the real flow does: the model passes a short reply and the peer's own code delivers the evidence privately. */
+export function record(page, requestId, text) {
+  return page.recordPeerResponse({ requestId, answerText: "Evidence sent to the calling site." }, { slyData: { evidence_testing: text } });
 }
 
 export const REC_ROLLBACK = "deliveryos-devops/rec_d01";

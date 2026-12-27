@@ -14,9 +14,11 @@ class BridgeActions {
 
   /** @param {{register: (definition: any) => void}} actions */
   static registerActions(actions) {
-    const wrap = (/** @type {string} */ method) => (/** @type {any} */ args) => /** @type {any} */ (TasksCore)[method](args);
+    const wrap = (/** @type {string} */ method) => (/** @type {any} */ args, /** @type {any} */ context) => /** @type {any} */ (TasksCore)[method](args, context);
+    // A caller gets the evidence builder only, so no record reaches a caller's model except through the
+    // contract response that the caller's page validates (decision XS-D6).
     for (const action of readActions(wrap, { availability: "bridge", callerOrigins: BridgeActions.CALLERS })) {
-      actions.register(action);
+      if (action.name === "build_evidence_response") actions.register(action);
     }
   }
 }

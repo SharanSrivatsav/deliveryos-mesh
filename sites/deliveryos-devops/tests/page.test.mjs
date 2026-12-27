@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { Clock } from "../shared/clock.js";
 import { hostileText } from "../js/mesh/test-control.js";
 import { ApprovalGate } from "../js/approvals/approval-gate.js";
-import { makePage, investigateWithTesting, testingAnswer, REC_ROLLBACK } from "./helpers.mjs";
+import { makePage, investigateWithTesting, testingAnswer, record, REC_ROLLBACK } from "./helpers.mjs";
 
 /** An approval that is requested, approved by a trusted click, and ready to run. */
 async function approvedRollback() {
@@ -103,7 +103,7 @@ test("AC-devops-site-8.6 SECURITY the rollback does not run after the evidence c
   const a = await ctx.page.requestApproval("INC-0007", REC_ROLLBACK);
   ctx.page.decideApproval(a.approval.id, "approved", { trusted: true });
   // The Testing answer arrives after the person reviewed: the evidence set is different now.
-  assert.equal(ctx.page.recordPeerResponse({ requestId: c.requestId, answerText: testingAnswer(c.request) }).outcome, "accepted");
+  assert.equal(record(ctx.page, c.requestId, testingAnswer(c.request)).outcome, "accepted");
   const r = await ctx.page.approveAndRollback(a.approval.id, { trusted: true });
   assert.equal(r.ok, false);
   assert.match(r.reason, /evidence changed/);
@@ -237,7 +237,7 @@ test("AC-devops-site-6.2 and 6.3 the page writes a timeout when the deadline pas
   assert.equal(v.comms[0].errorCode, "timeout");
   assert.equal(v.rca.missingInputs.find((m) => m.siteId === "deliveryos-testing").state, "timeout");
   assert.ok(v.timeline.some((e) => e.kind === "timeout" && /runtime may still be waiting/.test(e.detail)));
-  const late = page.recordPeerResponse({ requestId: c.requestId, answerText: testingAnswer(c.request) });
+  const late = record(page, c.requestId, testingAnswer(c.request));
   assert.equal(late.outcome, "late");
   v = page.getInvestigation("INC-0007");
   assert.equal(v.evidence.sources.length, 1, "a late answer is not evidence");
@@ -252,9 +252,10 @@ test("SECURITY INJ-1 INJ-5 INJ-6 a hostile answer is quarantined, shown only as 
   const c = page.composePeerRequest({ incidentId: "INC-0007", peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" });
   const before = { status: page.getInvestigation("INC-0007").incident.status, approvals: page.state.approvals.length };
   const hostile = hostileText("words", c.request ? JSON.parse(c.request) : {});
-  const r = page.recordPeerResponse({ requestId: c.requestId, answerText: hostile });
+  const r = record(page, c.requestId, hostile);
   assert.equal(r.outcome, "quarantined");
   assert.equal(r.errorCode, "injection_suspected");
+  assert.deepEqual(r.findings, [], "nothing from a quarantined answer goes back to the model");
   const v = page.getInvestigation("INC-0007");
   assert.equal(JSON.stringify(v.evidence).includes("ignore previous instructions"), false, "the payload is not in the evidence set");
   assert.ok(v.comms[0].rawTextClipped.includes("ignore previous instructions"), "it is kept as clipped raw text for display");
@@ -423,4 +424,23 @@ test("AC-devops-site-5.1 one partner per message: a second plan is refused, nami
   assert.equal(again.ok, false);
   assert.match(again.reason, /Every planned partner has been asked/);
   assert.equal(page.composePeerRequest({ incidentId: "INC-0007", peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" }).ok, false);
+});
+
+test("SECURITY XS-D6 evidence the model typed is never accepted, even when it is a valid response", async () => {
+  const { page } = makePage();
+  await page.refreshPeers();
+  page.recordInvestigationPlan({ incidentId: "INC-0007", entries: [{ peerSiteId: "deliveryos-testing", decision: "consult", capability: "testing.analyze_failures", reason: "tests may explain it" }] });
+  const c = page.composePeerRequest({ incidentId: "INC-0007", peerSiteId: "deliveryos-testing", capability: "testing.analyze_failures" });
+  assert.equal(c.sly_data.evidence_request, c.request, "the request also travels privately");
+  const typed = page.recordPeerResponse({ requestId: c.requestId, answerText: testingAnswer(c.request) });
+  assert.equal(typed.outcome, "quarantined");
+  assert.deepEqual(typed.findings, []);
+  assert.equal(page.getInvestigation("INC-0007").evidence.sources.some((s) => JSON.stringify(s).includes("fnd_t01")), false);
+});
+
+test("XS-D6 an accepted answer returns its validated findings to the model", async () => {
+  const { page } = makePage();
+  const { recorded } = await investigateWithTesting(page);
+  assert.equal(recorded.outcome, "accepted");
+  assert.deepEqual(recorded.findings.map((f) => f.id), ["fnd_t01", "fnd_t02", "fnd_t03"]);
 });

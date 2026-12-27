@@ -1,6 +1,6 @@
 // @ts-check
 // Builds ONE contract response (specs/evidence-contract.md v1.0.0) from structured data.
-// Decision TS-D1: the response is built by code, and the model only relays it. A model never
+// Decision TS-D1: the response is built by code. No model copies it: it travels as private data (XS-D6). A model never
 // writes evidence. Every finding cites record ids. Missing evidence goes in limitations.
 import { Clock } from "../shared/clock.js";
 import { checkContent } from "../shared/contract/content-policy.js";

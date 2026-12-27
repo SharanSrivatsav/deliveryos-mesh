@@ -7,7 +7,7 @@ The Task and Resource Analyst of DeliveryOS Mesh, an entry to the Open Agentic W
 - Every action is a read. Nothing on this site can change anything. Reads return member ids and roles, not names.
 - Workload is counted by code with its formula and inputs: `loadRatio = remaining hours of open tasks due in 14 days / available hours`. It describes planned work, never a person's performance. No performance measure exists in the code.
 - Task titles and descriptions are untrusted. They render as plain text. The task that carries a seeded instruction (INJ-2) is flagged on the page and withheld from the assistant and from responses.
-- The Tasks analysis is rule-based code. The model only relays the evidence response. It is not "AI analysis".
+- The Tasks analysis is rule-based code. The evidence response travels to DevOps as private data, so no model copies it (XS-D6). It is not "AI analysis".
 
 ## Files
 

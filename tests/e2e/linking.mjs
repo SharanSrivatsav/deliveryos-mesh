@@ -91,7 +91,7 @@ function buildCaller() {
   cpSync(join(ROOT, "sites", "deliveryos-testing", "runtime"), join(dir, "runtime"), { recursive: true });
   for (const f of ["caller_site.hocon", "agent-manifest.json"]) {
     const p = join(dir, f);
-    writeFileSync(p, readFileSync(p, "utf8").replaceAll("__PEER_URL__", PEER).replaceAll("__PEER_LABEL__", PRESET.label).replaceAll("__PEER_ORIGIN__", peerOrigin));
+    writeFileSync(p, readFileSync(p, "utf8").replaceAll("__PEER_URL__", PEER).replaceAll("__PEER_LABEL__", PRESET.label).replaceAll("__PEER_ORIGIN__", peerOrigin).replaceAll("__EVIDENCE_KEY__", `evidence_${SITE}`));
   }
   const out = execFileSync(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "build_network.mjs"), join(dir, "caller_site.hocon"), "--manifest", join(dir, "agent-manifest.json")], { encoding: "utf8" });
   return { dir, out };
@@ -173,11 +173,11 @@ try {
   const partner = router.records.filter((r) => r.kind === "chat" && r.role === "partner");
   note("partner network ran in the caller's browser, on the caller's router", partner.length >= 1, `${partner.length} partner model request(s)`);
   const tools = partner[0]?.websiteTools || [];
-  note("the bridge shared exactly the six read tools with this caller origin", tools.length === 6 && tools.includes("website_build_evidence_response"), tools.join(", "));
+  note("the bridge shared only the evidence builder with this caller origin", tools.length === 1 && tools[0] === "website_build_evidence_response", tools.join(", "));
   const last = partner.map((p) => p.lastToolResult).filter(Boolean).pop();
-  let responseText = null;
-  try { const find = (o) => (o && typeof o === "object" ? (typeof o.responseText === "string" ? o.responseText : Object.values(o).map(find).find(Boolean)) : null); responseText = find(JSON.parse(last)); } catch { /* reported below */ }
-  note("the partner's evidence tool returned a response through the bridge", typeof responseText === "string", responseText ? `${responseText.length} characters` : String(last).slice(0, 200));
+  const responseText = await evalIn(sid, `document.querySelector('.ns-private-note .ns-private-value')?.textContent || null`);
+  note("the partner's evidence reached the caller as private data", typeof responseText === "string", responseText ? `${responseText.length} characters` : String(last).slice(0, 200));
+  note("the partner's model never saw the evidence", !!last && !String(last).includes("contractVersion") && !String(last).includes("findings"), String(last).slice(0, 160));
   if (responseText) {
     const v = validateResponse(responseText, { request: { requestId: "req_E2eLink001", correlationId: "cor_E2eLink001", incidentId: "INC-0007", capability: PRESET.capability, timestamp: "2026-12-09T10:00:00.000Z" }, expectedSiteId: PRESET.siteId, nowMs: Date.now() + 60000 });
     note("that response passes the shared contract validator (S-1 to S-11)", v.ok, v.ok ? `${v.value.findings.length} findings, status ${v.value.status}` : `${v.code}: ${v.reason}`);

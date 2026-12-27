@@ -87,16 +87,22 @@ export class TestingCore {
     return { ok: true, simulated: true, runs: findRuns(SEED, args).map(runSummary) };
   }
 
-  /** Build the contract response for a request. The model relays the returned text unchanged.
-   * @param {{request: string}} args */
-  static buildEvidenceResponse(args) {
-    const result = answerRequest(SEED, args.request);
+  /**
+   * Build the contract response for a request. It goes to the calling site as private data (sly_data),
+   * so no model copies it (decision XS-D6). The request arrives the same way when the caller sends it.
+   * @param {{request: string}} args
+   * @param {{slyData?: Record<string, unknown>}} [context]
+   */
+  static buildEvidenceResponse(args, context) {
+    const sent = context?.slyData?.evidence_request;
+    const request = typeof sent === "string" && sent.includes('"capability":"testing.') ? sent : args.request;
+    const result = answerRequest(SEED, request);
     if (!result.ok) return { ok: false, reason: result.reason, field: "request" };
     return {
-      ok: true,
-      simulated: true,
-      instruction: "Reply with exactly the value of responseText and nothing else. Do not add, remove or change any character.",
-      responseText: result.text,
+      ok: true, simulated: true,
+      reply: "Evidence sent to the calling site.",
+      instruction: "Reply with exactly the value of reply and nothing else.",
+      sly_data: { evidence_testing: result.text },
     };
   }
 

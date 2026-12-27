@@ -201,11 +201,16 @@ test("AC-repo-site-4.1 every action is a read, the names match the manifest, and
   assert.ok(!actions.some((a) => /merge|approve|revert|rollback|comment|close/.test(a.name)));
 });
 
-test("AC-repo-site-4.2 the bridge shares the reads with the DevOps origin only, with no test origin", async () => {
+test("AC-repo-site-4.2 the bridge shares only the evidence builder, with the DevOps origin only and no test origin (XS-D6)", async () => {
   const { registerActions } = await import("../bridge/bridge-actions.js");
   const registered = [];
   registerActions({ register: (a) => registered.push(a) });
-  assert.equal(registered.length, 6);
+  assert.deepEqual(registered.map((a) => a.name), ["build_evidence_response"]);
+  assert.deepEqual(registered[0].slyData, { reads: ["evidence_request"], writes: ["evidence_repo"] });
+  const context = { slyData: { evidence_request: "{\"capability\":\"tasks.workload\"}" } };
+  const other = registered[0].execute({ request: "plain words" }, context);
+  assert.equal(other.ok, false, "a request meant for another partner is not used, and plain words get no record");
+  assert.equal(other.sly_data, undefined);
   for (const a of registered) {
     assert.equal(a.availability, "bridge");
     assert.deepEqual(a.callerOrigins, ["https://deliveryos-devops.pages.dev"]);

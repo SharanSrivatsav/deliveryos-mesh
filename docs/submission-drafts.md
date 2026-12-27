@@ -48,9 +48,9 @@ If an answer is quarantined, the model changed the text while copying it. Press 
 
 ## Known limitations
 
-- A live model relays each partner answer as text and can change it. The page then rejects it. In the entrant's first runs one of two such answers was rejected.
+- A live model runs the steps of an investigation. It can skip one, and then that partner's evidence does not arrive and the page says it is missing.
 - The runtime allows 90 seconds per message. Larger or busy free models did not finish. Asking all three partners in one message has not been shown with a live model.
-- The chat reply is written by the model and can describe findings the page rejected.
+- The chat reply is written by the model and can be wrong. The evidence view shows only answers that passed validation.
 - Keys are recognised by their prefix. A key of an unrecognised shape goes to the Provider URL in settings, which is Google by default. Set the URL first.
 - State lives in the visitor's browser. Nothing runs after the tab closes.
 - No screen-reader testing by a person has been done unless the accessibility record says so.

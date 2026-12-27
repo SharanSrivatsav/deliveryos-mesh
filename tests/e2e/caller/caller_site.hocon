@@ -42,7 +42,13 @@ How to work:
 - For test runs, failures and flaky tests, ask the partner tool deliveryos_testing.
 {partner_rules}
 """,
-            "tools": ["__PEER_URL__"]
+            "tools": ["__PEER_URL__"],
+            # The peer's evidence arrives as private data (decision XS-D6). The test caller also passes it up to the page,
+            # which shows it in its "Private to you" note, where the check reads it.
+            "allow": {
+                "from_downstream": { "sly_data": ["__EVIDENCE_KEY__"] },
+                "to_upstream": { "sly_data": ["__EVIDENCE_KEY__"] }
+            }
         }
     ]
 }

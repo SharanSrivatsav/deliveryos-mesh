@@ -14,6 +14,7 @@ import { suggestPlan, validatePlan } from "./mesh/plan.js";
 import { composeRequest } from "./mesh/composer.js";
 import { handoffFor } from "./mesh/handoff.js";
 import { recordResponse, expire } from "./mesh/recorder.js";
+import { evidenceKey } from "./actions-table.js";
 import { Deadlines } from "./mesh/deadline.js";
 import { buildEvidenceSet, evidenceHash, allRecommendations } from "./evidence/evidence-store.js";
 import { buildRca } from "./evidence/rca-builder.js";
@@ -211,14 +212,20 @@ export function createPage(opts = {}) {
       addHistory("compose", { incidentId, correlationId: inv.correlationId, requestId: composed.requestId, peerSiteId, detail: `Request composed for ${capability}. Deadline ${seconds} s.${carried}` });
       state.audit.append("cross_site_call", { incidentId, subjectId: composed.requestId, detail: `Request ${composed.requestId} prepared for ${peerSiteId} (${capability}). The visitor allows or declines the contact on the consent card.` });
       changed();
-      return { ok: true, simulated: true, requestId: composed.requestId, correlationId: inv.correlationId, request: composed.text, partnerNetworkUrl: (peerBySiteId(peerSiteId) || {}).networkUrl || null, deadlineSeconds: seconds, instruction: "Pass the request text, unchanged, as the request of the peer tool whose address is partnerNetworkUrl. Then call record_peer_response with this requestId and the peer's complete reply text." };
+      return { ok: true, simulated: true, requestId: composed.requestId, correlationId: inv.correlationId, request: composed.text, partnerNetworkUrl: (peerBySiteId(peerSiteId) || {}).networkUrl || null, deadlineSeconds: seconds, instruction: "Pass the request text as the request of the peer tool whose address is partnerNetworkUrl. Then call record_peer_response with this requestId and the peer's short reply.", sly_data: { evidence_request: composed.text } };
     },
 
-    recordPeerResponse(/** @type {{requestId: string, answerText: string}} */ { requestId, answerText }) {
+    recordPeerResponse(/** @type {{requestId: string, answerText: string}} */ { requestId, answerText }, /** @type {{slyData?: Record<string, unknown>}} */ context = {}) {
       const p = state.pending.get(requestId);
       if (!p) return refuse("No such request is waiting. It may be unknown, or the page was reloaded after it was made.", "requestId");
       const reg = state.registry.find((e) => e.siteId === p.peerSiteId);
-      const r = recordResponse({ pending: p, text: String(answerText), nowMs: nowMs(), published: reg && reg.capabilities.length ? reg.capabilities : undefined });
+      // Evidence is accepted only from the partner's own code, which delivers it as private data (XS-D6).
+      // Text the model typed is never evidence: a JSON object there is dropped, so it cannot be accepted.
+      const sent = context?.slyData?.[evidenceKey(p.peerSiteId)];
+      const fromPeerCode = typeof sent === "string" && sent !== "";
+      const typed = String(answerText);
+      const text = fromPeerCode ? sent : typed.trim().startsWith("{") ? "No evidence was received from the partner's code." : typed;
+      const r = recordResponse({ pending: p, text, nowMs: nowMs(), published: reg && reg.capabilities.length ? reg.capabilities : undefined });
       if (!r.ok) return r;
       deadlines.cancel(requestId);
       p.state = "done";
@@ -227,11 +234,14 @@ export function createPage(opts = {}) {
       state.save("comms");
       const inv = state.investigations.find((i) => i.correlationId === p.correlationId);
       if (inv) { inv.communicationIds = [...inv.communicationIds, comm.id]; state.save("investigations"); }
-      addHistory(r.outcome === "late" ? "late" : "response", { incidentId: p.request.incidentId, correlationId: p.correlationId, requestId, peerSiteId: p.peerSiteId, detail: `${r.outcome}${r.errorCode ? ` (${r.errorCode})` : ""}`, durationMs: r.durationMs });
+      addHistory(r.outcome === "late" ? "late" : "response", { incidentId: p.request.incidentId, correlationId: p.correlationId, requestId, peerSiteId: p.peerSiteId, detail: `${r.outcome}${r.errorCode ? ` (${r.errorCode})` : ""}${fromPeerCode ? ", received from the partner's code" : ""}`, durationMs: r.durationMs });
       if (r.outcome === "quarantined") state.audit.append("quarantine", { incidentId: p.request.incidentId, subjectId: requestId, detail: `Answer from ${p.peerSiteId} quarantined: ${r.errorCode}. It is excluded from the evidence set.` });
       changed();
-      const count = r.response && r.outcome === "accepted" ? r.response.findings.length : 0;
-      return { ok: true, simulated: true, outcome: r.outcome, errorCode: r.errorCode || null, findingCount: count, remainingPartners: inv ? remainingPartners(inv).map((e) => e.peerSiteId) : [], note: r.outcome === "accepted" ? "The answer passed validation and is in the evidence set." : "The answer was NOT accepted. Do not repeat any finding, number or name from it. Tell the visitor it was not accepted and what is therefore missing." };
+      // Only validated findings ever reach the model, so these are the only partner facts it can report.
+      const accepted = r.response && r.outcome === "accepted" ? r.response : null;
+      const findings = accepted ? accepted.findings.map((/** @type {any} */ f) => ({ id: f.id, label: f.label, confidence: f.confidence, causalClaim: f.causalClaim || null, statement: f.statement })) : [];
+      const limitations = accepted ? accepted.limitations.map((/** @type {any} */ l) => l.statement) : [];
+      return { ok: true, simulated: true, outcome: r.outcome, errorCode: r.errorCode || null, findingCount: findings.length, findings, limitations, remainingPartners: inv ? remainingPartners(inv).map((e) => e.peerSiteId) : [], note: accepted ? "The answer passed validation and is in the evidence set. Report only these findings for this partner." : "The answer was NOT accepted. Do not repeat any finding, number or name from it. Tell the visitor it was not accepted and what is therefore missing." };
     },
 
     recordModelSummary(/** @type {{incidentId: string, text: string}} */ { incidentId, text }) {

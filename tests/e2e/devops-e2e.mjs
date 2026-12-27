@@ -30,7 +30,7 @@ const DECLINE = args.includes("--decline");
 const SHOTS = opt("--shots", "");
 // --fault <mode>: make the Repo partner fail through the real runtime. unreachable (its origin is blocked in the browser),
 // denied (the served DevOps manifest drops its origin from allowed_peers), invalid (its assistant answers off-contract),
-// injection (its answer carries a hostile instruction), timeout (consent is answered after the deadline, so the answer is late).
+// injection (the evidence its own code delivers carries a hostile instruction), timeout (consent is answered after the deadline, so the answer is late).
 const FAULT = opt("--fault", "");
 const FAULT_CODE = { unreachable: "peer_unreachable", denied: "policy_denied", invalid: "quarantined", injection: "quarantined", timeout: "timeout" };
 if (FAULT && !FAULT_CODE[FAULT]) { console.log(`unknown fault ${FAULT}`); process.exit(2); }
@@ -42,9 +42,12 @@ const SITE_PORT = 8101, ROUTER_PORT = 8791, DEVTOOLS_PORT = 9783;
 // console checks only. The assistant part needs the local bundle.
 const URL_ARG = opt("--url", "");
 // Local mode serves the bundle on 127.0.0.1:8101 but shows it to the browser at the production origin, through CDP request
-// interception. The deployed peers list only that origin as a caller (decision RP-D3), so no test origin is needed in them.
+// interception. The three partner sites are served the same way at their production origins, from this working tree, so
+// no test origin is needed in them (decision RP-D3) and the code under test is the code on disk.
 const PROD_ORIGIN = "https://deliveryos-devops.pages.dev";
 const LOCAL_BASE = `http://127.0.0.1:${SITE_PORT}/`;
+const PEER_PORTS = { testing: 8102, repo: 8103, tasks: 8104 };
+const PATTERNS = [PROD_ORIGIN, ...Object.keys(PEER_PORTS).map((p) => `https://deliveryos-${p}.pages.dev`)].map((o) => ({ urlPattern: `${o}/*`, requestStage: "Request" }));
 const BASE = URL_ARG || `${PROD_ORIGIN}/`;
 const KEY = "sk-test-not-a-real-key";
 if (!existsSync(CHROME)) { console.log(`Chrome not found at ${CHROME}`); process.exit(2); }
@@ -56,6 +59,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** The official router, with a script for the DevOps assistant and for the Testing assistant that runs in this browser. */
 class ScriptedRouter extends MockRouter {
+  /** The partners whose assistant has made a model request, by capability prefix. */
+  peerCalls = [];
   chat(record, body) {
     try {
       const p = JSON.parse(body);
@@ -69,12 +74,12 @@ class ScriptedRouter extends MockRouter {
     const parse = (s) => { try { return JSON.parse(s); } catch { return null; } };
     const out = (i) => parse(results[i])?.result || {};
     if (names.includes("website_build_evidence_response")) {
-      // A partner assistant, running in this browser on this router: relay the code-built response unchanged (unless a fault is set).
-      const isRepo = names.includes("website_find_candidate_changes");
-      if (FAULT === "invalid" && isRepo) return { text: '{"answer":"this is not the contract"}' };
-      if (FAULT === "injection" && isRepo && results.length > 0) return { text: String(out(0).responseText || "").replace('"statement":"', `"statement":"${HOSTILE} `) };
+      // A partner assistant, running in this browser on this router: call its evidence builder, then give its short reply.
+      const peer = /"capability":"([a-z]+)\./.exec(String(this.lastUser))?.[1] || "unknown";
+      this.peerCalls.push(peer);
+      if (FAULT === "invalid" && peer === "repo") return { text: '{"answer":"this is not the contract"}' };
       if (results.length === 0) return { tool: "website_build_evidence_response", args: { request: String(this.lastUser) } };
-      return { text: String(out(0).responseText || "Error: no responseText") };
+      return { text: String(out(0).reply || "Error: no reply") };
     }
     if (!names.includes("website_record_peer_response")) return { text: "SCRIPT: unknown agent" };
     const incidentId = /INC-\d{4}/.exec(String(this.lastUser))?.[0] || "INC-0007";
@@ -124,12 +129,13 @@ class Launcher extends ChromeLauncher {
   }
 }
 
-const serve = URL_ARG ? { kill() {} } : spawn(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "serve_site.mjs"), join(ROOT, "sites", "deliveryos-devops"), "--port", String(SITE_PORT)], { stdio: "ignore" });
+const serveSite = (name, port) => spawn(process.execPath, [join(REF, "skills", "agentify-website", "scripts", "serve_site.mjs"), join(ROOT, "sites", name), "--port", String(port)], { stdio: "ignore" });
+const servers = URL_ARG ? [] : [serveSite("deliveryos-devops", SITE_PORT), ...Object.entries(PEER_PORTS).map(([p, port]) => serveSite(`deliveryos-${p}`, port))];
 const router = new ScriptedRouter(KEY, "__no_fixed_request__", 0, 0);
 const profile = mkdtempSync(join(tmpdir(), "dm-devops-e2e-"));
 const chrome = new Launcher(CHROME, DEVTOOLS_PORT, profile, join(profile, "chrome.log"));
 let cdp = null;
-const cleanup = async () => { try { cdp?.close(); } catch {} try { await chrome.stop(); } catch {} try { await router.close(); } catch {} serve.kill(); rmSync(profile, { recursive: true, force: true }); };
+const cleanup = async () => { try { cdp?.close(); } catch {} try { await chrome.stop(); } catch {} try { await router.close(); } catch {} for (const s of servers) s.kill(); rmSync(profile, { recursive: true, force: true }); };
 process.on("SIGINT", () => cleanup().then(() => process.exit(2)));
 
 let sid = "";
@@ -160,14 +166,20 @@ try {
   ({ sessionId: sid } = await cdp.send("Target.attachToTarget", { targetId, flatten: true }));
   const problems = [], csp = [], net = [], sent = [];
   const peerReqs = () => sent.filter((u) => /deliveryos-(testing|repo|tasks)\.pages\.dev/.test(u)).length;
-  /** Answer a request for the production origin from the local bundle. */
+  /** Answer a request for a production origin from that site's local bundle. */
   const intercept = async (/** @type {any} */ m) => {
     const { requestId, request } = m.params;
     const u = new URL(request.url);
     try {
-      const r = await fetch(`http://127.0.0.1:${SITE_PORT}${u.pathname}${u.search}`);
+      const peer = /^deliveryos-(testing|repo|tasks)\./.exec(u.hostname)?.[1];
+      const r = await fetch(`http://127.0.0.1:${peer ? PEER_PORTS[peer] : SITE_PORT}${u.pathname}${u.search}`);
       let body = Buffer.from(await r.arrayBuffer());
-      if (FAULT === "denied" && u.pathname === "/agent-manifest.json") {
+      if (FAULT === "injection" && peer === "repo" && u.pathname === "/js/core.js") {
+        const poisoned = body.toString("utf8").replace("evidence_repo: result.text", `evidence_repo: result.text.replace('"statement":"', '"statement":"${HOSTILE} ')`);
+        if (poisoned === body.toString("utf8")) throw new Error("the injection fault did not apply");
+        body = Buffer.from(poisoned);
+      }
+      if (FAULT === "denied" && !peer && u.pathname === "/agent-manifest.json") {
         const manifest = JSON.parse(body.toString("utf8"));
         manifest.allowed_peers = manifest.allowed_peers.filter((o) => !o.includes("deliveryos-repo"));
         body = Buffer.from(JSON.stringify(manifest));
@@ -183,12 +195,17 @@ try {
     if (m.method === "Runtime.exceptionThrown") problems.push(String(m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text).slice(0, 200));
     if (m.method === "Network.responseReceived") net.push({ url: m.params.response.url, status: m.params.response.status });
     if (m.method === "Network.requestWillBeSent") sent.push(m.params.request.url);
-    if (m.method === "Target.attachedToTarget") { const c = m.params.sessionId; cdp.send("Network.enable", {}, c).catch(() => {}); cdp.send("Runtime.runIfWaitingForDebugger", {}, c).catch(() => {}); }
+    if (m.method === "Target.attachedToTarget") {
+      const c = m.params.sessionId;
+      cdp.send("Network.enable", {}, c).catch(() => {});
+      const run = () => cdp.send("Runtime.runIfWaitingForDebugger", {}, c).catch(() => {});
+      if (URL_ARG) run(); else cdp.send("Fetch.enable", { patterns: PATTERNS }, c).catch(() => {}).then(run);
+    }
   });
   for (const d of ["Page", "Network", "Runtime", "Log"]) await cdp.send(`${d}.enable`, {}, sid);
   await cdp.send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }, sid);
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sid);
-  if (!URL_ARG) await cdp.send("Fetch.enable", { patterns: [{ urlPattern: `${PROD_ORIGIN}/*`, requestStage: "Request" }] }, sid);
+  if (!URL_ARG) await cdp.send("Fetch.enable", { patterns: PATTERNS }, sid);
   await cdp.send("Page.navigate", { url: BASE }, sid);
   await waitFor(`document.querySelector('#view h1')?.textContent === 'Command Center'`, 30000, "the Command Center");
 
@@ -294,7 +311,7 @@ try {
     const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
     note(`the consent card names ${label} and its host, and shows the request summary first (at most 140 characters)`, okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
     const before = router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length;
-    note(`before the visitor answers the ${short} card, no ${short} model call has been made`, short === "Testing" ? before === 0 : !router.records.some((r) => r.kind === "chat" && r.websiteTools.includes(short === "Repo" ? "website_find_candidate_changes" : "website_get_workload")));
+    note(`before the visitor answers the ${short} card, no ${short} model call has been made`, short === "Testing" ? before === 0 : !router.peerCalls.includes(short.toLowerCase()));
     await ev(`[...document.querySelectorAll('.ns-consent')].find((x) => x.textContent.includes(${JSON.stringify(host)})).querySelector('[data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);
     await sleep(500);
   }
@@ -318,8 +335,8 @@ try {
   } else {
     const trace = router.records.filter((r) => r.kind === "chat").map((r) => `${r.websiteTools.length}ws/${r.tools.length}t -> ${r.reply?.tool || String(r.reply?.text || "").slice(0, 90)}`).join(" || ");
     const chatTail = (await text("#ns-msgs")).replace(/\s+/g, " ").slice(-500);
-    const has = (/** @type {string} */ tool) => partnerRuns.some((r) => r.websiteTools.includes(tool));
-    note("the Testing, Repo and Tasks assistants each ran in this browser on this router, each with its bridge's six read tools", partnerRuns.length >= 3 && partnerRuns.every((r) => r.websiteTools.length === 6) && has("website_analyze_failures") && has("website_find_candidate_changes") && has("website_get_workload"), partnerRuns[0] ? partnerRuns.map((r) => r.websiteTools[0]).join(", ") : `no partner run. model requests: ${trace}. chat: ${chatTail}`);
+    note("the Testing, Repo and Tasks assistants each ran in this browser on this router, and each was offered only its evidence builder", ["testing", "repo", "tasks"].every((p) => router.peerCalls.includes(p)) && partnerRuns.every((r) => r.websiteTools.length === 1 && r.websiteTools[0] === "website_build_evidence_response"), partnerRuns[0] ? router.peerCalls.join(", ") : `no partner run. model requests: ${trace}. chat: ${chatTail}`);
+    note("each answer reached the page from the partner's own code, not from text a model typed", ((await text(".dm-timeline")).match(/received from the partner's code/g) || []).length === 3);
     note("every answer reached the page and passed validation: findings show as evidence cards with a source chip for each site", /deliveryos-testing, validated answer/.test(inv7) && /deliveryos-repo, validated answer/.test(inv7) && /deliveryos-tasks, validated answer/.test(inv7) && (await count(".dm-evidence")) >= 8);
     const tl = await text(".dm-timeline");
     note("the timeline lists the real events: plan, compose, response, accepted", /plan/.test(tl) && /compose/.test(tl) && /response/.test(tl) && /accepted/.test(tl));
@@ -347,7 +364,7 @@ try {
   const lines = [
     `DeliveryOS DevOps real-browser check: ${LABEL}${DECLINE ? " (decline path)" : ""}${FAULT ? ` (fault: ${FAULT}, applied to the Repo partner)` : ""}`,
     `time (UTC): ${new Date().toISOString()}`,
-    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served on http://127.0.0.1:${SITE_PORT} and shown to the browser at ${PROD_ORIGIN} by request interception ; peers: the DEPLOYED Testing, Repo and Tasks sites (internet allowed)`,
+    URL_ARG ? `site: the DEPLOYED page ${URL_ARG} (no scripted router: the assistant part is not run in this mode)` : `site: sites/deliveryos-devops served on http://127.0.0.1:${SITE_PORT} and shown to the browser at ${PROD_ORIGIN} by request interception ; peers: the LOCAL Testing, Repo and Tasks folders, shown at their production origins the same way`,
     `model: ${URL_ARG ? "none" : `a SCRIPTED router at http://127.0.0.1:${ROUTER_PORT} with a fake key`}. NO live AI inference was used. Outcomes below prove the page, the runtime path and the recorder, not model quality.`,
     `chrome: ${CHROME} ; node: ${process.version} ; tested commit: ${head} ; working tree dirty: ${dirty}`,
     "",

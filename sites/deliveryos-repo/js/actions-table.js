@@ -55,7 +55,8 @@ export function readActions(wrap, extra = {}) {
     },
     {
       name: "build_evidence_response",
-      description: "Answer a request from another DeliveryOS site. Pass the request text exactly as you received it, unchanged. It returns responseText, a finished evidence response. Reply with exactly that text and nothing else. Never write evidence yourself.",
+      description: "Answer a request from another DeliveryOS site. Pass the request text exactly as you received it. The finished evidence goes to that site as private data: you never see it or write it. Reply with exactly the value of reply and nothing else.",
+      slyData: { reads: ["evidence_request"], writes: ["evidence_repo"] },
       inputSchema: { type: "object", ...NO_MORE, required: ["request"], properties: { request: { type: "string", minLength: 2, maxLength: 2048, description: "The request text, copied exactly." } } },
       execute: wrap("buildEvidenceResponse"),
     },

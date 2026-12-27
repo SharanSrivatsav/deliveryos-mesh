@@ -10,8 +10,11 @@ const NO_MORE = { additionalProperties: false };
 const INCIDENT_ID = { type: "string", minLength: 3, maxLength: 32, description: "An incident id from list_incidents, such as INC-0007." };
 const PEER_IDS = PEERS.map((p) => p.siteId);
 
+/** The private-data field a peer's own code uses for its answer (decision XS-D6). @param {string} siteId */
+export const evidenceKey = (siteId) => `evidence_${siteId.replace("deliveryos-", "")}`;
+
 /**
- * @param {(method: string) => (args: any) => any} wrap how an execute function is called
+ * @param {(method: string) => (args: any, context?: any) => any} wrap how an execute function is called
  * @returns {Record<string, any>[]}
  */
 export function agentActions(wrap) {
@@ -39,12 +42,14 @@ export function agentActions(wrap) {
       name: "compose_peer_request", effect: "write",
       description: "Build the request for one peer you marked consult. It returns the request text with fresh ids. Pass that text, unchanged, as the request of the peer's tool. Then call record_peer_response. At most one request per peer and 3 per investigation.",
       inputSchema: { type: "object", ...NO_MORE, required: ["incidentId", "peerSiteId", "capability"], properties: { incidentId: INCIDENT_ID, peerSiteId: { type: "string", enum: PEER_IDS }, capability: { type: "string", minLength: 5, maxLength: 60 } } },
+      slyData: { writes: ["evidence_request"] },
       execute: wrap("composePeerRequest"),
     },
     {
       name: "record_peer_response", effect: "write",
-      description: "Record the peer's complete reply for a request you composed, copied exactly. The page validates it. The text you pass is relayed by you, so it is not proof of the peer's exact words. A reply that fails validation is quarantined and excluded. If the peer declined, was skipped or returned an error, pass that message as it is.",
+      description: "Record the outcome of a request you composed, after calling the peer. Pass the peer's short reply or error message as answerText. The evidence itself reaches the page privately from the peer's own code: you never write or copy it, and text you write is never evidence. It returns the validated findings. Report only those.",
       inputSchema: { type: "object", ...NO_MORE, required: ["requestId", "answerText"], properties: { requestId: { type: "string", minLength: 12, maxLength: 40 }, answerText: { type: "string", minLength: 1, maxLength: 20000 } } },
+      slyData: { reads: PEERS.map((p) => evidenceKey(p.siteId)) },
       execute: wrap("recordPeerResponse"),
     },
     {

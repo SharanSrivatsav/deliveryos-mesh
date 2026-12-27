@@ -9,7 +9,7 @@ Live: https://deliveryos-testing.pages.dev (Cloudflare Pages, decision H-7).
 - A page with the 16 simulated test runs, run details, failures over time (SVG charts with a table alternative), and the recurring and flaky tests with the runs used. A run is **recurring** when its test failed in at least 3 of its last 4 runs, and **flaky** when it both passed and failed on one commit. Counts, joins and these patterns are computed by code.
 - An assistant in the page. The visitor brings an AI provider key (BYOK) and enters it in the settings panel. The key stays in the browser and goes only to the provider the visitor picks.
 - A network `deliveryos_testing` with one front agent, `quality_analyst`, and six read-only actions. This site has **no write and no irreversible action**, so no confirmation dialog can open here.
-- Evidence for other DeliveryOS sites. When DevOps asks, the agent returns one JSON object that follows `specs/evidence-contract.md` v1.0.0. **That object is built by code from the records, and the model relays it unchanged** (decision TS-D1). It is rule-based analysis, not model analysis.
+- Evidence for other DeliveryOS sites. When DevOps asks, the agent returns one JSON object that follows `specs/evidence-contract.md` v1.0.0. **That object is built by code from the records, and it travels to DevOps as private data, so no model copies it** (decisions TS-D1, XS-D6). It is rule-based analysis, not model analysis.
 
 ## Network URL and what a caller gets
 
@@ -51,12 +51,12 @@ Cloudflare Pages. `_headers` removes the platform's default CORS header everywhe
 ## Limits, stated plainly
 
 - Simulated data only. Nothing here measures real tests.
-- A model relays the evidence text. A live model could change it. The caller validates the text before using it and quarantines what fails, but a harmless-looking change in wording would pass.
+- The evidence travels as private data between the two sites' code (XS-D6), so a model cannot change it. The calling page still validates it and quarantines what fails.
 - The page CSP allows these model providers only: api.otari.ai, otari.ai, openrouter.ai, api.anthropic.com, api.openai.com, generativelanguage.googleapis.com. A key for another provider is blocked by the browser on this site.
 - The "requests served" view shows no number, because a request served to another site runs in that site's visitor's browser and this site has no server to count it.
 - The bridge page redirects once (`bridge/action-bridge.html` to `bridge/action-bridge`), a Cloudflare Pages behavior that cannot be turned off. The runtime and `check_partner.mjs` follow it (`docs/validation/2026-12-15-e2e-linking-deployed.txt`).
 - Cloudflare's bot check blocks Python's default `urllib` user-agent on this host (error 1010). curl, Node `fetch` and browsers are not blocked.
-- Whether a live model reliably relays the evidence unchanged is not measured yet (open item A-1).
+- A calling model still has to run the steps in order. It can skip one, and then no evidence arrives.
 
 ## Attribution
 
