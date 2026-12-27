@@ -34,7 +34,7 @@ Record the entrant's live results, then the release report. Drafts: `docs/submis
 | --- | --- | --- |
 | **SPIKE-1** | Pages versus Workers | DONE 2026-12-15; Pages chosen (H-7) |
 | **BYOK-1** | Two providers with a reply and a tool call, plus one partner call | PASSED (observed 2026-12-26) |
-| **RULES-1** | Live rules re-capture. The fetch returned HTTP 403 on 2026-12-15. | PENDING: entrant to paste the page text |
+| **RULES-1** | Live rules re-capture | CLOSED 2026-12-27: the entrant's saved page matches our copy (`docs/validation/2026-12-27-rules-live.txt`) |
 | **Otari credits** | None received. Declaration corrected 2026-12-27. | CLOSED |
 | H-4 | Custom domain. Accepted as written ("your call"), but whether to buy one was not stated. ASSUMPTION: none is bought. | Entrant to confirm |
 | H-7 | Cloudflare product | DECIDED by the entrant: Pages (2026-12-15) |

@@ -1,0 +1,20 @@
+RULES-1: the official rules page compared with docs/hackathon-rules.md
+
+Date: 2026-12-27
+Source: the entrant saved the rules page's HTML (282,930 bytes) on their own machine. The HTML is not stored in this
+repository, because a saved page can carry account details.
+command: node <TEMP>\rules-cmp.mjs (strips the HTML to text, then compares the rules text sentence by sentence)
+working directory: d:\deliveryos-mesh
+tested commit: e6a1b81
+exit code: 0 (the script reached its end)
+output:
+
+page bytes: 282930 ; extracted characters: 34593 ; rules start found: true
+end of our copy found in the live page: true ; live rules characters: 32480 ; our characters: 32480
+
+IN THE LIVE PAGE, NOT IN OUR COPY (0):
+
+IN OUR COPY, NOT IN THE LIVE PAGE (0):
+
+Comparison ignores whitespace, quote and dash styles, and markdown marks.
+Result: no difference found. It covers the page as the entrant saved it; the rules can change later.
