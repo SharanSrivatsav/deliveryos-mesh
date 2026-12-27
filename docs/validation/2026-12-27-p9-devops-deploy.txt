@@ -1,0 +1,27 @@
+DeliveryOS devops deploy to Cloudflare Pages (Direct Upload, decision H-2a), approved by the entrant
+time of this check (UTC): 2026-12-27T01:17:41.152Z ; node v24.18.0
+commit: 3218e72fe6441a5064901acd6207dc7c75c518c2 ; working tree dirty at staging: False
+step 1 (working directory d:\deliveryos-mesh): node tools/stage-deploy.mjs --site deliveryos-devops --out <TEMP>\stage-devops-3218e72
+step 2 (that folder): npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-devops --branch release --commit-hash 3218e72fe6441a5064901acd6207dc7c75c518c2 --commit-dirty=false
+deploy exit code: 0
+
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-devops --branch release --commit-hash 3218e72fe6441a5064901acd6207dc7c75c518c2 --commit-dirty=false
+
+ ⛅️ wrangler 4.173.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Uploading... (88/93)
+Uploading... (89/93)
+Uploading... (91/93)
+Uploading... (93/93)
+✨ Success! Uploaded 5 files (88 already uploaded) (1.85 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://4a243b6e.deliveryos-devops.pages.dev
+
+The staged files carry CRLF line endings (core.autocrlf), so the comparison ignores carriage returns.
+live https://deliveryos-devops.pages.dev/js/page.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/js/actions-table.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/site-actions.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/deliveryos_devops.network.json equals the committed file (carriage returns ignored): true

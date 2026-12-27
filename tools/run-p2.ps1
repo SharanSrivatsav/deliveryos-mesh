@@ -22,7 +22,7 @@ $text = $output -join "`n"
 if ($text.Contains($key)) { Write-Output 'The output contained the key, so nothing was saved. Tell the assistant.'; exit 3 }
 $key = $null
 $stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
-$file = "$repo\docs\validation\$stamp-p7-p2-gemini.txt"
+$file = "$repo\docs\validation\$stamp-p2-gemini-$(git -C $repo rev-parse --short HEAD).txt"
 $head = @(
   'Official Stage One check with a real model request (P2)',
   "time (UTC): $((Get-Date).ToUniversalTime().ToString('o'))",
