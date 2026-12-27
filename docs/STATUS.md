@@ -7,7 +7,7 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 - **Phases 1 to 6 are DONE and PUSHED** (origin/main `fe8e87a`).
 - **Phase 7 (release readiness) is IN PROGRESS. NOT pushed.** All four sites are deployed from `9e3132a` and verified (matrix section S, `docs/validation/2026-12-27-p7-*`).
 - **Do NOT push or submit without the entrant.**
-- **Waiting on the entrant:** P2 (`tools/run-p2.ps1`), one live three-partner run (else one partner per message), the Devpost rules text.
+- **Official Stage One PASS including P2** (real `gemini-3.5-flash-lite` request, 2026-12-27). **Waiting on the entrant:** one live three-partner run (else one partner per message), the Devpost rules text.
 - **BYOK-1 PASSED (observed).** Default provider Google AI Studio, `gemini-3.5-flash-lite`. No live three-partner run has succeeded.
 - Live: https://deliveryos-devops.pages.dev (to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified.
@@ -24,7 +24,7 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 
 ## Next step
 
-Record the entrant's P2 and live results, then the release report. Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, licence, eligibility, weekly uptime checks.
+Record the entrant's live results, then the release report. Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, licence, eligibility, weekly uptime checks.
 
 ## Open items
 
