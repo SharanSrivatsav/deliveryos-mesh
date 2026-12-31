@@ -1,0 +1,10 @@
+Shared copies match their source
+time (UTC): 2026-12-31T12:34:03.236Z
+working directory: D:/deliveryos-mesh
+command: node tools/sync-shared.mjs --check
+node: v24.18.0
+tested commit: 5ea170a
+exit code: 0
+output:
+
+shared/ copies match for 4 site(s), 14 file(s) each.

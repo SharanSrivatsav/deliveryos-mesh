@@ -1,0 +1,27 @@
+Automated accessibility check
+time (UTC): 2026-12-31T12:34:25.836Z
+working directory: D:/deliveryos-mesh
+command: node tools/a11y-check.mjs
+node: v24.18.0
+tested commit: 5ea170a
+exit code: 0
+output:
+
+Automated accessibility check (headless Chrome, local serve). NOT a screen-reader test.
+time (UTC): 2026-12-31T12:34:25.824Z
+PASS  deliveryos-devops #/command
+PASS  deliveryos-devops #/deployments
+PASS  deliveryos-devops #/incidents
+PASS  deliveryos-devops #/investigation/INC-0007
+PASS  deliveryos-devops #/mesh
+PASS  deliveryos-devops #/audit
+PASS  deliveryos-devops #/settings
+PASS  deliveryos-devops provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+PASS  deliveryos-testing /
+PASS  deliveryos-testing provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+PASS  deliveryos-repo /
+PASS  deliveryos-repo provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+PASS  deliveryos-tasks /
+PASS  deliveryos-tasks provider defaults: Google key -> https://generativelanguage.googleapis.com/v1beta/openai models/gemini-3.5-flash-lite; OpenRouter key -> https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+
+14 screens clean, 0 findings
