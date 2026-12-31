@@ -42,6 +42,8 @@ h1[tabindex="-1"]:focus { outline: 0; }
 select, button, input { border-radius: 8px; }
 button { background: var(--dm-bg-overlay); border-color: var(--dm-border); font-weight: 500; }
 button:hover { background: var(--dm-bg-raised); border-color: var(--dm-border-strong); }
+/* A dialog has the same grey as a button's fill, so its buttons need a visible edge. */
+body > dialog button { border-color: var(--dm-border-strong); }
 
 /* The runtime prints the private fields a chat kept as raw JSON. This site's only private fields are the
    evidence answers, which the pages already show in readable form, so the raw block is hidden. */

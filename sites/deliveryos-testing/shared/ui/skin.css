@@ -1,4 +1,4 @@
-/* copied from shared/ui/skin.css sha256:c136a4627ce7a7b41bcb87408b4a364e89e39583e9ff2371058b13c733ea7e68 by tools/sync-shared.mjs. Do not edit; edit the source. */
+/* copied from shared/ui/skin.css sha256:afcc214a01140750dacc738e2f798ce7bc2daa704a05bd44c383f84f39dc13d1 by tools/sync-shared.mjs. Do not edit; edit the source. */
 /* DeliveryOS console skin (decision UI-1): flat graphite panels, compact type, striped tables and pill
    navigation, in the spirit of dark coding-practice sites. Loaded after each site's styles.css. Colours come
    from tokens.css and each site's own :root overrides, so this file holds shape and spacing only. */
@@ -43,6 +43,8 @@ h1[tabindex="-1"]:focus { outline: 0; }
 select, button, input { border-radius: 8px; }
 button { background: var(--dm-bg-overlay); border-color: var(--dm-border); font-weight: 500; }
 button:hover { background: var(--dm-bg-raised); border-color: var(--dm-border-strong); }
+/* A dialog has the same grey as a button's fill, so its buttons need a visible edge. */
+body > dialog button { border-color: var(--dm-border-strong); }
 
 /* The runtime prints the private fields a chat kept as raw JSON. This site's only private fields are the
    evidence answers, which the pages already show in readable form, so the raw block is hidden. */
