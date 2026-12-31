@@ -1,0 +1,41 @@
+DeliveryOS devops deploy to Cloudflare Pages (Direct Upload, decision H-2a), approved by the entrant
+time of this check (UTC): 2026-12-31T17:21:12.788Z ; node v24.18.0
+commit: 18f60a41c4e61ba097e54d3078b7cf37a4faa5d6 ; working tree dirty at staging: False
+step 1 (working directory d:\deliveryos-mesh): node tools/stage-deploy.mjs --site deliveryos-devops --out <TEMP>\stage-devops-18f60a4
+step 2 (that folder): npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-devops --branch release --commit-hash 18f60a41c4e61ba097e54d3078b7cf37a4faa5d6 --commit-dirty=false
+
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+Uploading... (94/95)
+Uploading... (95/95)
+✨ Success! Uploaded 1 files (94 already uploaded) (0.84 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://d189d38e.deliveryos-devops.pages.dev
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-devops --branch release --commit-hash 18f60a41c4e61ba097e54d3078b7cf37a4faa5d6 --commit-dirty=false
+
+exit code: 0
+
+secret-shape scan of the uploaded folder:
+secret-shape scan
+mode: folder C:\Users\VICTUS\AppData\Local\Temp\stage-devops-18f60a4
+files scanned: 96 ; lines scanned: 15029
+patterns: otk_, sk-or-, sk-, AIza, AQ., ghp_, github_pat_, Bearer literal
+matches: 0
+
+exit code: 0
+
+The staged files carry CRLF line endings (core.autocrlf), so the comparison ignores carriage returns.
+live https://deliveryos-devops.pages.dev/site.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/styles.css equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/shared/ui/skin.css equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/shared/plain-reply.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/index.html equals the committed file (carriage returns ignored): true
+live https://deliveryos-devops.pages.dev/deliveryos_devops.network.json equals the committed file (carriage returns ignored): true
+
+Files of the DevOps site that differ from the deployment the last P2 ran on (git diff --stat 4a2fe85 18f60a4):
+sites/deliveryos-devops/shared/ui/skin.css | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)

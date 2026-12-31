@@ -6,9 +6,9 @@ Accurate as of Phase 7 work on 2026-12-31 (IST). The hash of the latest commit i
 
 - **Phases 1 to 6 are DONE and PUSHED** (origin/main `fe8e87a`).
 - **Phase 7 (release readiness) is IN PROGRESS. NOT pushed.** Do NOT push or submit without the entrant.
-- **Live now: all four sites from `bfe3c90`**, deployed 2026-12-31 with the entrant's approval: graphite redesign (UI-1), plain chat replies (UI-2), private partner fields (XS-D6), 180 s per message on DevOps (XS-D7).
+- **Live now: DevOps from `18f60a4`** (one CSS rule for dialog buttons), **Testing, Repo, Tasks from `bfe3c90`**, deployed 2026-12-31 with the entrant's approval: graphite redesign (UI-1), plain chat replies (UI-2), private partner fields (XS-D6), 180 s per message on DevOps (XS-D7).
 - Checks on the live sites (`docs/validation/2026-12-31-p14-*`): files equal the commit, deployed checks and official Stage One without a key exit 0 on all four; DevOps browser runs exit 0 (scripted model).
-- **P2 PASSED on this deployment** with a real Gemini request (`2026-12-31-p2-gemini-4a2fe85.txt`). Still to do by the entrant: the one-message live test.
+- **P2 PASSED with a real Gemini request** on the DevOps deployment before the button fix (`2026-12-31-p2-gemini-4a2fe85.txt`). Not rerun since; the only site change is that CSS rule, and the no-key Stage One check passes on the current one (`2026-12-31-p15-*`). **The one-message live test has not been run on the redesigned sites**; the entrant said they cannot do it now (2026-12-31).
 - **BYOK-1 PASSED (observed).** Default: Google AI Studio, `gemini-3.5-flash-lite`.
 - **Live run 4 PASSED: one message, all three partners accepted** (`2026-12-27-p7-live-runs.txt`; chat and page screenshots). RCA confidence high, PR-LED-87 likely cause, nothing missing. One success only; runs 1 to 3 failed or partly failed.
 - **Entrant reports testing all four sites individually, all fine** (2026-12-27). Their report only; no output saved.
@@ -27,7 +27,7 @@ Accurate as of Phase 7 work on 2026-12-31 (IST). The hash of the latest commit i
 
 ## Next step
 
-1. Entrant: run the one-message live test on the new deployment.
+1. Entrant, when able: the one-message live test (the instructions changed with UI-2), then P2.
 2. Entrant: review `docs/submission-drafts.md`, record the video, take new screenshots, confirm eligibility, fill the Devpost form.
 3. Ask before pushing or deploying. Internal deadline January 4, 2027.
 
