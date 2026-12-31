@@ -37,7 +37,7 @@ Derived from `docs/hackathon-rules.md` §4, §6 and §8. Updated 2026-12-27 (IST
 - [ ] Employee Entrant: Employee Prize only. Entrant confirms eligible jurisdiction.
 - [ ] Originality and sole ownership; no employer code, data or resources. Declaration in `docs/organizer-qa.md` (corrected: no Otari credits received).
 - [ ] Upstream licences: `runtime/LICENSE.txt` and NOTICE files kept (checked by the site suites).
-- [ ] Our own code's licence: entrant's decision, open.
+- [x] Our own code's licence: Apache-2.0 (`LICENSE`, decision LIC-1).
 - [ ] Provider terms: the entrant accepts Google's and any other provider's terms for their own key.
 - [x] RULES-1: the entrant's saved rules page matches our copy (`docs/validation/2026-12-27-rules-live.txt`).
 - [ ] Winner verification forms only if selected.

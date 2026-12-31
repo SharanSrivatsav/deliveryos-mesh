@@ -36,6 +36,10 @@ deliveryos-mesh/
 - `docs/` contains project-wide documentation.
 - `specs/` contains specifications and design documents, both for each site and for how the sites work together.
 
+## Licence
+
+DeliveryOS Mesh is licensed under the Apache License, Version 2.0 (`LICENSE`). Each site's `runtime/` folder is third-party software under the same licence; see its `runtime/LICENSE.txt` and the site's `NOTICE.txt` for the source.
+
 ## Status
 
 The project is in its initial setup phase. Implementation details and technology choices are still being finalized and will be documented here as they are decided.

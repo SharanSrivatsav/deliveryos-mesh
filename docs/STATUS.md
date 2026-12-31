@@ -27,10 +27,10 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 
 ## Next step
 
-1. Entrant: decide the licence, review `docs/submission-drafts.md`, record the video, save screenshots, confirm eligibility, fill the Devpost form.
+1. Entrant: review `docs/submission-drafts.md`, record the video, save screenshots, confirm eligibility, fill the Devpost form.
 2. Ask before pushing or deploying. Internal deadline January 4, 2027.
 
-Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, licence, eligibility, weekly uptime checks.
+Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, eligibility, weekly uptime checks.
 
 ## Open items
 
@@ -89,4 +89,4 @@ Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. 
 
 ## Resume note
 
-Re-read this file and `docs/master-prompt.md`, then wait for the entrant. Standing items: H-2a (Direct Upload, name the commit on every deploy, never delete or recreate a project); the licence for our own code is DEFERRED; health score and scripted mode stay cut; the "No cruse block" build warning is expected; the analysis on the sites is rule-based, never call it AI analysis; DevOps `max_steps` is 20 (RT-D2); keyboard and screen-reader checks are not done.
+Re-read this file and `docs/master-prompt.md`, then wait for the entrant. Standing items: H-2a (Direct Upload, name the commit on every deploy, never delete or recreate a project); our own code is Apache-2.0 (LIC-1); health score and scripted mode stay cut; the "No cruse block" build warning is expected; the analysis on the sites is rule-based, never call it AI analysis; DevOps `max_steps` is 20 (RT-D2); keyboard and screen-reader checks are not done.

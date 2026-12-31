@@ -82,6 +82,6 @@ No key field, key ending or personal browser content in any image.
 
 Record the partner step live. If it is quarantined, either show that honestly or record again. Do not splice a result from another run.
 
-## Licence for our own code (your decision, still open)
+## Licence
 
-Recommendation: **Apache-2.0** for the whole repository. It matches the runtime we build on, includes a patent grant and lets others reuse the evidence contract, which helps the Potential Impact criterion. Keep `runtime/LICENSE.txt` and the NOTICE files either way.
+Our own code is under **Apache-2.0** (`LICENSE` at the repository root, decided 2026-12-27). `runtime/LICENSE.txt` and the NOTICE files stay.

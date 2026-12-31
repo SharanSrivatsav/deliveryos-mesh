@@ -326,7 +326,7 @@ Source: the entrant's review message at STOP POINT 3. All are ACCEPTED instructi
 - **Phase 2 accepted as substantially complete, BYOK-1 OPEN.** BYOK-1 must pass before the final submission. It does not block Phase 3.
 - **No purchases.** Do not buy API credits or paid services. Free alternatives are investigated later.
 - **No CSP widening and no weaker security control** without the entrant's explicit approval. The Testing page CSP stays as deployed. Consequence: a key for a provider outside api.otari.ai, otari.ai, openrouter.ai, api.anthropic.com and api.openai.com is blocked on our pages, so the free-tier Google AI Studio and Groq paths stay closed until the entrant approves a change.
-- **Licence for our own code stays deferred.** All upstream licences and attributions are preserved (`runtime/LICENSE.txt`, `NOTICE.txt`).
+- **Licence for our own code stays deferred.** All upstream licences and attributions are preserved (`runtime/LICENSE.txt`, `NOTICE.txt`). **Superseded 2026-12-27 (LIC-1):** the entrant chose Apache-2.0 for our own code (`LICENSE` at the repository root). Reason: same licence as the runtime, includes a patent grant, lets others reuse the evidence contract. Rejected: leaving the code unlicensed, which gives others no right to reuse it.
 - **All earlier architectural decisions are unchanged.**
 - **Phase 3 may start at once, and Phase 2 may be pushed after the final checks.** Phase 3 is not pushed without the entrant's approval.
 - **Optional, built last:** the delivery health engine and the scripted inference mode.
