@@ -11,6 +11,7 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 - **P2 PASSED on this deployment** with a real Gemini request (`2026-12-27-p2-gemini-bf0e0f4.txt`). Still waiting: the entrant's one-message live test.
 - **BYOK-1 PASSED (observed).** Default: Google AI Studio, `gemini-3.5-flash-lite`.
 - **Live run 4 PASSED: one message, all three partners accepted** (`2026-12-27-p7-live-runs.txt`; chat and page screenshots). RCA confidence high, PR-LED-87 likely cause, nothing missing. One success only; runs 1 to 3 failed or partly failed.
+- **Entrant reports testing all four sites individually, all fine** (2026-12-27). Their report only; no output saved.
 - Live URLs: https://deliveryos-devops.pages.dev (to submit), https://deliveryos-testing.pages.dev, https://deliveryos-repo.pages.dev, https://deliveryos-tasks.pages.dev
 - Runtime: upstream `3655714f0182f834c561b78ba012a9c604b569c1`, unmodified.
 ## Done, with commits
