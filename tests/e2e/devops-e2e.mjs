@@ -326,9 +326,9 @@ try {
     if (cardText === "NO CARD") { note(`fault ${FAULT}: no consent card was shown for ${label}, so nothing was offered to allow`, true); continue; }
     if (FAULT === "timeout" && short === "Repo") await sleep(16000);
     const quoted = /“([^”]*)”/.exec(cardText);
-    const okCard = cardText.includes(label) && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith(`{"summary":"${short}: evidence for incident INC-0007`);
+    const okCard = cardText.includes(label) && !!quoted && quoted[1].length <= 140 && quoted[1].startsWith(`${short}: evidence for incident INC-0007`) && !quoted[1].includes("{");
     const composeResult = okCard ? "" : ` | tool results seen: ${router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_record_peer_response")).map((r) => String(r.lastToolResult || "").replace(/\s+/g, " ").slice(0, 260)).slice(-3).join(" || ")}`;
-    note(`the consent card names ${label} and its host, and shows the request summary first (at most 140 characters)`, okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
+    note(`the consent card names ${label} and its host, and shows the request summary as a plain sentence (at most 140 characters)`, okCard, (quoted ? `${quoted[1].length} characters` : cardText.slice(0, 160)) + composeResult);
     const before = router.records.filter((r) => r.kind === "chat" && r.websiteTools.includes("website_build_evidence_response")).length;
     note(`before the visitor answers the ${short} card, no ${short} model call has been made`, short === "Testing" ? before === 0 : !router.peerCalls.includes(short.toLowerCase()));
     await ev(`[...document.querySelectorAll('.ns-consent')].find((x) => x.textContent.includes(${JSON.stringify(host)})).querySelector('[data-d="${DECLINE ? "decline" : "allow"}"]').click(); 'answered'`);

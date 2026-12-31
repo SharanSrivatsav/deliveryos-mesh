@@ -1,0 +1,48 @@
+/* DeliveryOS console skin (decision UI-1): flat graphite panels, compact type, striped tables and pill
+   navigation, in the spirit of dark coding-practice sites. Loaded after each site's styles.css. Colours come
+   from tokens.css and each site's own :root overrides, so this file holds shape and spacing only. */
+body { font-size: 14.5px; }
+main { max-width: 1180px; padding-top: 16px; }
+h1 { font-size: 24px; margin: 8px 0 4px; }
+h2 { font-size: 18px; margin: 32px 0 12px; }
+h3 { font-size: 16px; margin: 20px 0 8px; }
+
+.dm-header { padding: 8px 24px; gap: 8px 20px; background: var(--dm-bg-surface); }
+.dm-brand { font-size: 17px; color: var(--dm-text-primary); }
+.dm-brand svg { color: var(--dm-accent-text); }
+.dm-role { font-size: 13px; }
+.dm-badge { font-size: 11px; border-radius: 6px; }
+.dm-header nav ul { gap: 2px; }
+.dm-header nav a { padding: 5px 12px; border-radius: 8px; border-bottom: 2px solid transparent; }
+.dm-header nav a:hover { background: var(--dm-bg-raised); text-decoration: none; }
+.dm-header nav a[aria-current="page"] { background: var(--dm-bg-raised); border-bottom-color: var(--dm-accent-text); }
+
+/* A page title is focused by code after a screen change, so that it is announced. It is not a control. */
+h1[tabindex="-1"]:focus { outline: 0; }
+
+.dm-card, .dm-tile { background: var(--dm-bg-surface); border-radius: 8px; }
+.dm-card > :empty { display: none; }
+.dm-card > :first-child, .dm-card > :empty + * { margin-top: 0; }
+.dm-chart { max-width: 560px; }
+.dm-bar-fail { fill: color-mix(in srgb, var(--dm-danger) 75%, var(--dm-bg-surface)); }
+.dm-tile strong { font-size: 26px; }
+.dm-approval, .dm-error { border-radius: 8px; }
+
+.dm-table { background: transparent; border-radius: 8px; }
+.dm-table th { background: var(--dm-bg-surface); color: var(--dm-text-secondary); font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--dm-border); }
+.dm-table th, .dm-table td { padding: 10px 14px; }
+.dm-table td { border-top: 0; }
+.dm-table tbody tr:nth-child(odd) td { background: var(--dm-bg-surface); }
+.dm-table tbody tr:hover td { background: var(--dm-bg-raised); }
+
+/* Status is coloured text with its icon and word, without an outline. */
+.dm-status { border-color: transparent; padding: 1px 0; }
+.dm-chip { background: var(--dm-bg-raised); border-color: transparent; border-radius: 6px; font-size: 12px; }
+
+select, button, input { border-radius: 8px; }
+button { background: var(--dm-bg-overlay); border-color: var(--dm-border); font-weight: 500; }
+button:hover { background: var(--dm-bg-raised); border-color: var(--dm-border-strong); }
+
+/* The runtime prints the private fields a chat kept as raw JSON. This site's only private fields are the
+   evidence answers, which the pages already show in readable form, so the raw block is hidden. */
+#agent-app .ns-private-note { display: none; }

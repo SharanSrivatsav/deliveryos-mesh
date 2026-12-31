@@ -2,21 +2,21 @@
    Contrast ratios in that file were computed with the WCAG formula. tests/foundation/contrast.test.mjs
    recomputes them from this file, so a token change cannot silently regress. */
 :root {
-  --dm-bg-canvas: #0b1018;
-  --dm-bg-surface: #111826;
-  --dm-bg-raised: #172033;
-  --dm-bg-overlay: #1d2840;
-  --dm-border: #2a3650;
-  --dm-border-strong: #6479a1;
+  --dm-bg-canvas: #1a1a1a;
+  --dm-bg-surface: #262626;
+  --dm-bg-raised: #2f2f2f;
+  --dm-bg-overlay: #383838;
+  --dm-border: #3d3d3d;
+  --dm-border-strong: #8a8a8a;
   --dm-focus: #ffd166;
-  --dm-text-primary: #e8edf5;
-  --dm-text-secondary: #a9b6cb;
-  --dm-text-muted: #8e9db6;
-  --dm-ok: #4cc38a;
-  --dm-warn: #e6b34d;
-  --dm-danger: #ff7a7a;
-  --dm-info: #7fb0ff;
-  --dm-predict: #b9a2ff;
+  --dm-text-primary: #eff1f6;
+  --dm-text-secondary: #bfc2c8;
+  --dm-text-muted: #a6a9b0;
+  --dm-ok: #46d37a;
+  --dm-warn: #ffc01e;
+  --dm-danger: #ff8f8a;
+  --dm-info: #7cb7ff;
+  --dm-predict: #c0a9ff;
   --dm-space-1: 4px;
   --dm-space-2: 8px;
   --dm-space-3: 12px;

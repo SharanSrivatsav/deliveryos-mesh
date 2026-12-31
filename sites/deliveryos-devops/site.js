@@ -181,12 +181,34 @@ export class AssistantMount {
   static async consent(info) {
     // defaultConsent() adds the card at once. The card has no role, and the stylesheet
     // hides the status line while it waits, so name the card and focus its title.
-    const answer = AssistantMount.defaultConsent(info);
+    const answer = AssistantMount.defaultConsent(AssistantMount.readableConsent(info));
     AssistantMount.focusConsentCard();
     const decision = await answer;
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
     return decision;
+  }
+
+  /**
+   * Make the consent card readable. An evidence request is JSON, and the card would show its
+   * first characters as code. Show the request's own summary sentence instead. This changes a
+   * copy for the card only: the partner receives the request the runtime already holds. Any
+   * other text is shown unchanged.
+   *
+   * :param info: What the card shows.
+   * :return: The same information, with a plain sentence as the request text when it can be.
+   */
+  static readableConsent(info) {
+    let request = null;
+    try {
+      request = JSON.parse(info.requestText);
+    } catch {
+      return info;
+    }
+    if (!request || request.messageType !== "request" || typeof request.summary !== "string") {
+      return info;
+    }
+    return { ...info, requestText: `${request.summary.slice(0, 110)} Sent with record IDs.` };
   }
 
   /**

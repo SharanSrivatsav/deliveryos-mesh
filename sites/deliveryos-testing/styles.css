@@ -1,5 +1,6 @@
 /* DeliveryOS Testing. Tokens come from shared/ui/tokens.css. System fonts only (D-12). */
-:root { --dm-accent: #0e7a62; --dm-accent-text: #3fd0ac; }
+/* This site's accent and its shade of grey (green-grey). */
+:root { --dm-accent: #18733f; --dm-accent-text: #46d989; --dm-bg-canvas: #161c19; --dm-bg-surface: #202824; --dm-bg-raised: #29322d; --dm-bg-overlay: #333d37; --dm-border: #3a453f; }
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
 body { margin: 0; background: var(--dm-bg-canvas); color: var(--dm-text-primary); font: 16px/1.5 var(--dm-font); }
@@ -68,8 +69,8 @@ pre { background: var(--dm-bg-surface); padding: 12px; border-radius: var(--dm-r
   --ns-font: var(--dm-font);
   --ns-bg: var(--dm-bg-surface);
   --ns-fg: var(--dm-text-primary);
-  --ns-primary: #0e7a62;
-  --ns-accent: #0e7a62;
+  --ns-primary: var(--dm-accent);
+  --ns-accent: var(--dm-accent);
   --ns-border: var(--dm-border-strong);
   --ns-panelbg: var(--dm-bg-surface);
   --ns-msgbg: var(--dm-bg-raised);
@@ -117,5 +118,5 @@ body > dialog button { margin-right: 8px; }
 #agent-app .ns-mact { background: var(--dm-bg-raised); }
 /* The settings panel's hints and links are below 4.5:1 on the dark surface in the runtime's own colours. */
 #agent-app .ns-hint { color: var(--dm-text-secondary); }
-#agent-app a { color: #3fd0ac; }
+#agent-app a { color: var(--dm-accent-text); }
 #agent-app a span { color: inherit; }

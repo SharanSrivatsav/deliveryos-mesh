@@ -30,12 +30,19 @@ test("AC-mesh-foundation-7.2 component borders and the focus ring reach 3:1 on e
   for (const t of ["border-strong", "focus"]) for (const s of SURFACES) assert.ok(ratio(tok[t], tok[s]) >= 3, `${t} on ${s}: ${ratio(tok[t], tok[s]).toFixed(2)}`);
 });
 
-test("AC-mesh-foundation-7.2 the Testing accent: white on its fill and its text colour on a surface", () => {
-  assert.ok(ratio("#ffffff", "#0e7a62") >= 4.5, `white on #0e7a62: ${ratio("#ffffff", "#0e7a62").toFixed(2)}`);
-  assert.ok(ratio("#3fd0ac", tok["bg-surface"]) >= 4.5);
+test("AC-mesh-foundation-7.2 each site: its own greys keep every token readable, and its accent works", () => {
+  for (const site of ["devops", "testing", "repo", "tasks"]) {
+    const own = readFileSync(join(ROOT, "sites", `deliveryos-${site}`, "styles.css"), "utf8");
+    const local = { ...tok, ...Object.fromEntries([.../:root \{[^}]*\}/.exec(own)[0].matchAll(/--dm-([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]])) };
+    for (const s of SURFACES) {
+      for (const t of ["text-primary", "text-secondary", "text-muted", "ok", "warn", "danger", "info", "predict", "accent-text"]) assert.ok(ratio(local[t], local[s]) >= 4.5, `${site}: ${t} on ${s}: ${ratio(local[t], local[s]).toFixed(2)}`);
+      for (const t of ["border-strong", "focus"]) assert.ok(ratio(local[t], local[s]) >= 3, `${site}: ${t} on ${s}: ${ratio(local[t], local[s]).toFixed(2)}`);
+    }
+    assert.ok(ratio("#ffffff", local.accent) >= 4.5, `${site}: white on ${local.accent}: ${ratio("#ffffff", local.accent).toFixed(2)}`);
+  }
 });
 
 test("AC-mesh-foundation-7.2 the measured values match the document (spot check)", () => {
-  assert.ok(Math.abs(ratio(tok["text-primary"], tok["bg-canvas"]) - 16.22) < 0.05);
-  assert.ok(Math.abs(ratio(tok["border-strong"], tok["bg-raised"]) - 3.71) < 0.05);
+  assert.ok(Math.abs(ratio(tok["text-primary"], tok["bg-canvas"]) - 15.40) < 0.05);
+  assert.ok(Math.abs(ratio(tok["border-strong"], tok["bg-raised"]) - 3.88) < 0.05);
 });
