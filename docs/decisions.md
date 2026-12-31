@@ -519,3 +519,9 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Costs, stated plainly.** It wraps a private engine method (`_makeCtx`) of commit `3655714`, so the runtime's behavior is changed even though its files are not; check it after any runtime update. The runtime's out-of-time message still says 90 seconds. Partner networks run on DevOps's runtime, so only DevOps needs it. The page's own per-partner deadline is unchanged.
 - **Not solved.** A longer limit does not stop a model from skipping a step or inventing text.
 - **Alternatives rejected.** Editing the runtime files (breaks the unmodified copy). Keeping 90 seconds (one message did not finish). Removing the limit (against the spec).
+
+## UI-1. Graphite redesign and a readable consent card (entrant's request, 2026-12-31)
+
+- **Decision.** The four sites use a flat, dark, compact look in the spirit of dark coding-practice sites. No name, logo or asset of another product is used. Each site has its own shade of grey and accent: DevOps neutral graphite with orange, Testing green-grey with green, Repo blue slate with blue, Tasks plum-grey with violet. Shape and spacing live in `shared/ui/skin.css`; colours in `shared/ui/tokens.css` and each site's `:root`. This replaces the palette tables in the UI steering file.
+- **Chat.** The consent card shows the evidence request's summary sentence instead of raw JSON; the request sent is unchanged. The runtime's "Private to you" block, which prints private fields as JSON, is hidden by CSS. The runtime files are not edited.
+- **Rejected.** Third-party design skills or CSS frameworks: not needed for this look.

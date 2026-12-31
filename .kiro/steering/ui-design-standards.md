@@ -11,6 +11,8 @@ Shared identity across the four sites: the same tokens, the same evidence card, 
 
 ## 1. Design tokens
 
+**Superseded 2026-12-31 (decision UI-1).** The colours in the tables below are the earlier palette. Current values are in `shared/ui/tokens.css` and each site's `:root`; `tests/foundation/contrast.test.mjs` checks them.
+
 Custom properties use the `--dm-` prefix and live in one shared stylesheet (`shared/ui/tokens.css`, PLANNED in `mesh-foundation`). The runtime owns the `ns-` prefix.
 
 Contrast ratios below were **computed** with the WCAG relative-luminance formula for this document (run on 2026-12-14). Required: 4.5:1 for text, 3:1 for UI components and focus indicators.
