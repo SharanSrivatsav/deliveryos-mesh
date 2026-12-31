@@ -5,6 +5,8 @@
 // so the runtime would never ask about it. If anything ever did call it through the runtime, reviewDetails()
 // refuses before any dialog opens. The person's own Approve button shows its own dialog on the page.
 
+import { showPlainReplies } from "./shared/plain-reply.js";
+
 /**
  * Boots the browser runtime in the page's assistant section.
  *
@@ -83,6 +85,7 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      showPlainReplies(booted.engine);
       AssistantMount.extendMessageTime(booted.engine);
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;

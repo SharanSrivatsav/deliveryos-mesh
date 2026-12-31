@@ -3,6 +3,8 @@
 // The page needs the mount markup from assistant-section.html.
 // The Testing site has no irreversible action, so reviewDetails() needs no page object.
 
+import { showPlainReplies } from "./shared/plain-reply.js";
+
 /**
  * Boots the browser runtime in the page's assistant section.
  *
@@ -39,6 +41,7 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      showPlainReplies(booted.engine);
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;

@@ -525,3 +525,16 @@ Recorded while building `sites/deliveryos-repo/`. Labels as in `docs/architectur
 - **Decision.** The four sites use a flat, dark, compact look in the spirit of dark coding-practice sites. No name, logo or asset of another product is used. Each site has its own shade of grey and accent: DevOps neutral graphite with orange, Testing green-grey with green, Repo blue slate with blue, Tasks plum-grey with violet. Shape and spacing live in `shared/ui/skin.css`; colours in `shared/ui/tokens.css` and each site's `:root`. This replaces the palette tables in the UI steering file.
 - **Chat.** The consent card shows the evidence request's summary sentence instead of raw JSON; the request sent is unchanged. The runtime's "Private to you" block, which prints private fields as JSON, is hidden by CSS. The runtime files are not edited.
 - **Rejected.** Third-party design skills or CSS frameworks: not needed for this look.
+
+## UI-1. Graphite redesign and a readable consent card (entrant's request, 2026-12-31)
+
+- **Decision.** The four sites use a flat, dark, compact look in the spirit of dark coding-practice sites. No name, logo or asset of another product is used. Each site has its own shade of grey and accent: DevOps neutral graphite with orange, Testing green-grey with green, Repo blue slate with blue, Tasks plum-grey with violet. Shape and spacing live in `shared/ui/skin.css`; colours in `shared/ui/tokens.css` and each site's `:root`. This replaces the palette tables in the UI steering file.
+- **Chat.** The consent card shows the evidence request's summary sentence instead of raw JSON; the request sent is unchanged. The runtime's "Private to you" block, which prints private fields as JSON, is hidden by CSS. The runtime files are not edited.
+- **Rejected.** Third-party design skills or CSS frameworks: not needed for this look.
+
+## UI-2. Plain chat replies (entrant's request, 2026-12-31)
+
+- **Problem.** The chat shows whatever the model writes, and the DevOps instructions asked for finding ids, so replies carried codes and could carry raw JSON.
+- **Decision.** All four front agents are told to write plain sentences without JSON, code or field names; DevOps no longer asks for finding ids. `shared/plain-reply.js` also removes JSON and contract codes from the final reply before it is shown. Evidence, the page's analysis and partner answers are unaffected.
+- **Not covered.** The runtime's per-agent activity pop-up, opened by clicking an agent card, still shows the first characters of each request as sent.
+- **Rejected.** Editing the runtime files.

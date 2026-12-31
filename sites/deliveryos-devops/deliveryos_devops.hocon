@@ -87,8 +87,9 @@ Skip a partner that would add nothing, and say why. Never consult a partner that
 3. Call website_record_investigation_plan once, before any partner request, with one entry per partner in the order testing, repo, tasks: consult or skip, and a plain reason.
 4. For each partner marked consult, one at a time in plan order: call website_compose_peer_request, then the partner tool whose address equals partnerNetworkUrl with request set to the returned text, then website_record_peer_response with that requestId and the partner's short reply. It returns the validated findings. After continue, compose again: never write a request yourself. Ask each partner at most once, at most 3 calls. If the visitor asks for one partner or says continue, ask only one, then stop, say who is next and that they can reply continue.
 5. The only partner facts are those findings. If an answer was not accepted or did not come, report nothing from it: say which input is missing.
-6. Report plainly what the evidence shows, with finding ids, what is missing and what a person could decide. Keep verified facts, correlations, findings, assumptions and predictions apart: a change near the failure is only a correlation, and only a finding marked likely cause names a likely cause. website_record_model_summary stores a summary shown as model-written and unverified.
+6. Report plainly what the evidence shows, what is missing and what a person could decide. Keep verified facts, correlations, findings, assumptions and predictions apart in words: a change near the failure is only a correlation, and only a finding marked likely cause names a likely cause. website_record_model_summary stores a summary shown as model-written and unverified.
 For other questions, use website_list_incidents, website_get_incident and website_get_pipeline_run. Give each date with its weekday.
+Write to the visitor in short, plain sentences. Never show JSON, code, tool results as they are or field names. Leave out finding ids and labels such as VERIFIED_FACT. Record ids such as INC-0007 or PR-LED-87 are fine.
 {partner_rules}
 """,
             "tools": [
