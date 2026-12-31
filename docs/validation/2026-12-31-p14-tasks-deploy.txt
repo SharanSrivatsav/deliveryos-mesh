@@ -1,0 +1,40 @@
+DeliveryOS tasks deploy to Cloudflare Pages (Direct Upload, decision H-2a), approved by the entrant
+time of this check (UTC): 2026-12-31T12:49:48.209Z ; node v24.18.0
+commit: bfe3c9028d8900b11ff3ebfab940debda858d720 ; working tree dirty at staging: False
+step 1 (working directory d:\deliveryos-mesh): node tools/stage-deploy.mjs --site deliveryos-tasks --out <TEMP>\stage-tasks-bfe3c90
+step 2 (that folder): npx --yes wrangler@4.173.1 pages deploy . --project-name deliveryos-tasks --branch release --commit-hash bfe3c9028d8900b11ff3ebfab940debda858d720 --commit-dirty=false
+
+
+ ⛅️ wrangler 4.173.1 (update available 4.177.0)
+───────────────────────────────────────────────
+Uploading... (69/78)
+Uploading... (72/78)
+Uploading... (75/78)
+Uploading... (78/78)
+✨ Success! Uploaded 9 files (69 already uploaded) (1.38 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://04da393f.deliveryos-tasks.pages.dev
+npm notice run npx
+npm notice run ^"wrangler^" pages deploy . --project-name deliveryos-tasks --branch release --commit-hash bfe3c9028d8900b11ff3ebfab940debda858d720 --commit-dirty=false
+
+exit code: 0
+
+secret-shape scan of the uploaded folder:
+secret-shape scan
+mode: folder C:\Users\VICTUS\AppData\Local\Temp\stage-tasks-bfe3c90
+files scanned: 79 ; lines scanned: 13547
+patterns: otk_, sk-or-, sk-, AIza, AQ., ghp_, github_pat_, Bearer literal
+matches: 0
+
+exit code: 0
+
+The staged files carry CRLF line endings (core.autocrlf), so the comparison ignores carriage returns.
+live https://deliveryos-tasks.pages.dev/site.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-tasks.pages.dev/styles.css equals the committed file (carriage returns ignored): true
+live https://deliveryos-tasks.pages.dev/shared/ui/skin.css equals the committed file (carriage returns ignored): true
+live https://deliveryos-tasks.pages.dev/shared/ui/tokens.css equals the committed file (carriage returns ignored): true
+live https://deliveryos-tasks.pages.dev/shared/plain-reply.js equals the committed file (carriage returns ignored): true
+live https://deliveryos-tasks.pages.dev/index.html equals the committed file (carriage returns ignored): true
+live https://deliveryos-tasks.pages.dev/deliveryos_tasks.network.json equals the committed file (carriage returns ignored): true

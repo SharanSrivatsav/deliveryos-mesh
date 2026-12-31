@@ -1,16 +1,14 @@
 # DeliveryOS Mesh: project status
 
-Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins.
+Accurate as of Phase 7 work on 2026-12-31 (IST). The hash of the latest commit is in `git log -1`. If this file disagrees with the rules or a source file, the source file wins.
 
 ## Phase and pass
 
 - **Phases 1 to 6 are DONE and PUSHED** (origin/main `fe8e87a`).
 - **Phase 7 (release readiness) is IN PROGRESS. NOT pushed.** Do NOT push or submit without the entrant.
-- **Live now: DevOps from `594ede7`; Testing, Repo, Tasks from `3218e72`** (XS-D6: partner requests and evidence travel as named private fields, so no model copies them).
-- **XS-D7 DEPLOYED (DevOps only), approved by the entrant:** each visitor message gets 180 s instead of the runtime's 90 s (`site.js`; runtime files unmodified). On the live DevOps site: deployed checks 25/25, official Stage One PASS without a key; with a scripted model, the local copy of the same files against the deployed partners ran one message for 127 s and passed 49/49 (`docs/validation/2026-12-27-p11-*`). **Never tried with a live model.**
-- **P2 PASSED on this deployment** with a real Gemini request (`2026-12-27-p2-gemini-bf0e0f4.txt`). Still waiting: the entrant's one-message live test.
-- **UI-2 plain chat replies committed (`5ea170a`), NOT deployed:** no JSON or finding codes in replies (instructions plus `shared/plain-reply.js`). Local checks pass (`2026-12-31-p13-*`). Never tried with a live model; the networks changed, so the live run must be repeated.
-- **UI-1 redesign committed (`d7ac65f`), NOT deployed** (2026-12-31). Graphite look with a grey shade per site; the consent card shows a plain sentence instead of JSON. Local checks pass (`docs/validation/2026-12-31-p12-*`). Preview pictures in `preview/` (not in git). Waiting for the entrant's approval of the look. Deploying it means all four sites, then deployed checks, P2 and one live run again.
+- **Live now: all four sites from `bfe3c90`**, deployed 2026-12-31 with the entrant's approval: graphite redesign (UI-1), plain chat replies (UI-2), private partner fields (XS-D6), 180 s per message on DevOps (XS-D7).
+- Checks on the live sites (`docs/validation/2026-12-31-p14-*`): files equal the commit, deployed checks and official Stage One without a key exit 0 on all four; DevOps browser runs exit 0 (scripted model).
+- **To redo by the entrant on this deployment:** P2 (`tools/run-p2.ps1`) and the one-message live test. Both passed on the earlier deployment only.
 - **BYOK-1 PASSED (observed).** Default: Google AI Studio, `gemini-3.5-flash-lite`.
 - **Live run 4 PASSED: one message, all three partners accepted** (`2026-12-27-p7-live-runs.txt`; chat and page screenshots). RCA confidence high, PR-LED-87 likely cause, nothing missing. One success only; runs 1 to 3 failed or partly failed.
 - **Entrant reports testing all four sites individually, all fine** (2026-12-27). Their report only; no output saved.
@@ -29,8 +27,9 @@ Accurate as of Phase 7 work on 2026-12-27 (IST). The hash of the latest commit i
 
 ## Next step
 
-1. Entrant: review `docs/submission-drafts.md`, record the video, save screenshots, confirm eligibility, fill the Devpost form.
-2. Ask before pushing or deploying. Internal deadline January 4, 2027.
+1. Entrant: run P2 and the one-message live test on the new deployment.
+2. Entrant: review `docs/submission-drafts.md`, record the video, take new screenshots, confirm eligibility, fill the Devpost form.
+3. Ask before pushing or deploying. Internal deadline January 4, 2027.
 
 Drafts: `docs/submission-drafts.md`; checklist: `docs/submission-checklist.md`. Entrant: video, screenshots, form, eligibility, weekly uptime checks.
 
